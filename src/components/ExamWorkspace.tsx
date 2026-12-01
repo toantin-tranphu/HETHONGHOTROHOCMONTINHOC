@@ -236,7 +236,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                       id={`mc-${qIndex}`}
                       className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
                     >
-                      <p className="text-base font-semibold leading-relaxed text-[#182B49]">
+                      <p className="whitespace-pre-line text-base font-semibold leading-relaxed text-[#182B49]">
                         <span className="mono-font mr-1.5 text-sm font-bold text-[#205B8D]">
                           Câu {qIndex + 1}.
                         </span>
@@ -559,7 +559,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                         </span>
                       </div>
 
-                      <p className="mt-2 font-semibold text-[#182B49]">
+                      <p className="mt-2 whitespace-pre-line font-semibold text-[#182B49]">
                         {detail.question}
                       </p>
 

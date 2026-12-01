@@ -533,6 +533,553 @@ export const GRADE_12_LESSONS: LessonDefinition[] = [
     ]
   },
   {
+    id: "grade12lesson13",
+    grade: "12",
+    order: 13,
+    kicker: "Bài 13 · Tin học 12",
+    title: "Bài 13: Khái niệm, vai trò của CSS",
+    subtitle: "Khối 12 · Chủ đề: Khái niệm CSS, cấu trúc CSS, 3 cách nhúng CSS và vai trò của CSS",
+    summary: "Khái niệm CSS, đặc điểm phân biệt HTML vs CSS, cấu trúc CSS (bộ chọn và vùng mô tả), 3 cách nhúng CSS và vai trò, ý nghĩa của CSS.",
+    essay:
+      "Câu 1 (Nhận biết): Trình bày khái niệm mẫu định dạng CSS và cấu trúc tổng quát của một mẫu định dạng CSS (nêu rõ hai thành phần chính và các quy tắc cú pháp cơ bản).\n\n" +
+      "Câu 2 (Thông hiểu): Phân tích 3 vai trò và ý nghĩa quan trọng nhất của việc sử dụng CSS trong thiết kế trang web so với việc chỉ định dạng trực tiếp bằng thuộc tính của các thẻ HTML.\n\n" +
+      "Câu 3 (Vận dụng): Viết đoạn mã CSS trong (internal CSS) đặt giữa cặp thẻ <style>...</style> thuộc phần <head> của trang web để thực hiện đồng thời các yêu cầu định dạng sau:\n" +
+      "1. Đổi màu chữ của tất cả các thẻ <h1> thành màu xanh lá cây (green).\n" +
+      "2. Thiết lập cho tất cả các thẻ <p> có dòng đầu tiên thụt vào 15px và màu chữ là màu xanh dương (blue).",
+    essayAnswerGuide:
+      "• Câu 1 (1,0 điểm - Nhận biết):\n" +
+      "- Khái niệm CSS: CSS (Cascading Style Sheets) là tập hợp các mẫu định dạng viết độc lập với chuẩn HTML, dùng để thiết lập các mẫu định dạng cho các phần tử HTML tương ứng trong trang web. (0,5 đ)\n" +
+      "- Cấu trúc tổng quát: Gồm 2 phần: Bộ chọn (selector) chỉ ra thẻ HTML áp dụng; Vùng mô tả (declaration block) chứa các quy định dạng { thuộc tính : giá trị ; }. Giữa thuộc tính và giá trị cách bởi dấu ':', kết thúc quy định bằng dấu ';'. (0,5 đ)\n\n" +
+      "• Câu 2 (1,0 điểm - Thông hiểu):\n" +
+      "- Tách biệt nội dung và hình thức: Tách việc nhập nội dung bằng thẻ HTML và việc định dạng hình thức bằng CSS thành 2 công việc độc lập, giúp việc thiết kế chuyên nghiệp và khoa học hơn. (0,35 đ)\n" +
+      "- Định nghĩa một lần, sử dụng nhiều lần: Giúp định dạng một kiểu chung thống nhất cho toàn bộ trang web hoặc cả website, tiết kiệm thời gian nhập mã. (0,35 đ)\n" +
+      "- Thuận tiện bảo trì và nâng cấp: Khi cần thay đổi hình thức trang web chỉ cần chỉnh sửa trong tệp CSS mà không làm ảnh hưởng đến nội dung mã HTML. (0,30 đ)\n\n" +
+      "• Câu 3 (1,0 điểm - Vận dụng):\n" +
+      "- Mã nguồn CSS trong chuẩn:\n" +
+      "<style>\n" +
+      "  h1 {\n" +
+      "    color: green;\n" +
+      "  }\n" +
+      "  p {\n" +
+      "    text-indent: 15px;\n" +
+      "    color: blue;\n" +
+      "  }\n" +
+      "</style>\n" +
+      "- Thang điểm chi tiết: Viết đúng cặp thẻ <style>...</style> đặt trong <head>: 0,2 đ.\n" +
+      "Viết đúng bộ chọn h1 với màu chữ xanh lá color: green;: 0,4 đ.\n" +
+      "Viết đúng bộ chọn p với thụt lề text-indent: 15px; và màu chữ blue;: 0,4 đ.",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Cụm từ CSS trong lĩnh vực thiết kế và phát triển trang web là viết tắt của thuật ngữ tiếng Anh nào?",
+        options: [
+          "Computer Style Sheets",
+          "Cascading Style Sheets",
+          "Creative Style Sheets",
+          "Cascading System Sheets"
+        ],
+        answer: 1,
+        explain: "Đáp án B – CSS là viết tắt của Cascading Style Sheets (SGK Tin học 12 trang 72)."
+      },
+      {
+        q: "Cấu trúc tổng quát của một mẫu định dạng CSS bao gồm hai phần cơ bản nào?",
+        options: [
+          "Thẻ mở và thẻ đóng",
+          "Tên tệp và đường dẫn tệp",
+          "Bộ chọn và vùng mô tả",
+          "Thuộc tính và giá trị"
+        ],
+        answer: 2,
+        explain: "Đáp án C – Cấu trúc tổng quát của CSS gồm hai phần: Bộ chọn (selector) và Vùng mô tả (declaration block) (SGK Tin học 12 trang 72)."
+      },
+      {
+        q: "Trong cấu trúc cú pháp tổng quát của CSS, các quy định định dạng bên trong vùng mô tả (declaration block) bắt buộc phải được đặt giữa cặp dấu nào?",
+        options: [
+          "Cặp dấu ngoặc đơn ( )",
+          "Cặp dấu ngoặc nhọn { }",
+          "Cặp dấu ngoặc vuông [ ]",
+          "Cặp dấu ngoặc nhọn < >"
+        ],
+        answer: 1,
+        explain: "Đáp án B – Vùng mô tả bao gồm một hay nhiều quy định được đặt trong cặp dấu ngoặc nhọn { } (SGK Tin học 12 trang 72)."
+      },
+      {
+        q: "Để kết nối một tệp CSS ngoài (external CSS) vào trang web HTML, thẻ <link> bắt buộc phải được đặt bên trong phần tử nào của tệp HTML?",
+        options: [
+          "Phần tử <body>",
+          "Phần tử <head>",
+          "Phần tử <footer>",
+          "Phần tử <title>"
+        ],
+        answer: 1,
+        explain: "Đáp án B – Thẻ <link href='styles.css' rel='stylesheet' type='text/css'> được đặt trong vùng <head> của trang web (SGK Tin học 12 trang 73)."
+      },
+      {
+        q: "Phương pháp thiết lập CSS nội tuyến (inline CSS) sử dụng thuộc tính nào trực tiếp bên trong thẻ của phần tử HTML cần định dạng?",
+        options: [
+          "Thuộc tính style",
+          "Thuộc tính class",
+          "Thuộc tính type",
+          "Thuộc tính href"
+        ],
+        answer: 0,
+        explain: "Đáp án A – CSS nội tuyến định dạng trực tiếp bên trong thẻ của phần tử HTML bằng cách chỉ ra các thuộc tính và giá trị cho thuộc tính style (SGK Tin học 12 trang 74)."
+      },
+      {
+        q: "Phát biểu nào sau đây phản ánh đúng sự khác biệt về bản chất và chức năng giữa ngôn ngữ HTML và ngôn ngữ CSS?",
+        options: [
+          "HTML và CSS trùng nhau hoàn toàn về chức năng xây dựng nội dung và giao diện trang web.",
+          "Ngôn ngữ HTML hướng đến định hình nội dung và cấu trúc, còn ngôn ngữ CSS tập trung vào trình bày bố cục và hình thức trang web.",
+          "HTML dùng để tạo các hiệu ứng động phức tạp, còn CSS dùng để lưu trữ dữ liệu người dùng trên máy chủ.",
+          "Ngôn ngữ CSS dùng để tạo nội dung văn bản, còn ngôn ngữ HTML dùng để liên kết các tệp hình ảnh bên ngoài."
+        ],
+        answer: 1,
+        explain: "Đáp án B – HTML hướng đến định hình nội dung và cấu trúc của trang web, còn CSS tập trung vào trình bày bố cục và hình thức trong trang web (SGV Tin học 12 trang 87, Slide trang 8)."
+      },
+      {
+        q: "Một website gồm 50 trang web muốn áp dụng cùng một kiểu định dạng phông chữ và màu sắc giao diện thống nhất. Phương pháp thiết lập CSS nào là tối ưu nhất để tiết kiệm thời gian và thuận tiện cho việc chỉnh sửa sau này?",
+        options: [
+          "Thiết lập CSS nội tuyến trực tiếp trên từng thẻ HTML của cả 50 trang web.",
+          "Viết đoạn mã CSS bên trong cặp thẻ <style> thuộc phần <head> của từng trang web độc lập.",
+          "Viết các mẫu định dạng trong một tệp CSS ngoài độc lập và kết nối tệp đó với cả 50 trang web.",
+          "Chèn trực tiếp các thuộc tính định dạng màu sắc vào thuộc tính align của từng phần tử HTML."
+        ],
+        answer: 2,
+        explain: "Đáp án C – CSS ngoài cho phép viết các mẫu định dạng trong tệp .css riêng biệt và kết nối với nhiều trang web. Khi cần thay đổi định dạng thì chỉ cần sửa một lần trong tệp CSS (SGK Tin học 12 trang 73-74)."
+      },
+      {
+        q: "Cho đoạn mã định dạng CSS sau:\nh1, h2, h3 { border: 2px solid red; }\nĐoạn mã trên thực hiện chức năng định dạng nào cho trang web?",
+        options: [
+          "Thiết lập khung viền màu đỏ, nét liền, độ dày 2 pixel chỉ cho riêng phần tử <h1>.",
+          "Thiết lập khung viền màu đỏ, nét liền, độ dày 2 pixel đồng thời cho tất cả các phần tử <h1>, <h2> và <h3>.",
+          "Thiết lập màu chữ đỏ, kiểu chữ đậm và cỡ chữ 2 pixel cho phần tử <h1> và <h3>.",
+          "Thiết lập màu nền đỏ, độ rộng 2 pixel cho phần tử <h2> và <h3>."
+        ],
+        answer: 1,
+        explain: "Đáp án B – Bộ chọn có thể chứa nhiều thẻ HTML cách nhau bởi dấu phẩy ','. Do đó h1, h2, h3 { border: 2px solid red; } sẽ áp dụng khung viền đỏ 2px nét liền cho cả 3 thẻ h1, h2 và h3 (SGK Tin học 12 trang 73, SGV trang 89)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Cho các phát biểu sau đây về khái niệm và đặc điểm cấu trúc cú pháp cơ bản của mẫu định dạng CSS:",
+        q: "CSS là tập hợp các mẫu định dạng viết độc lập với chuẩn HTML, dùng để thiết lập các mẫu định dạng cho các phần tử HTML tương ứng.",
+        answer: true,
+        explain: "Đúng: CSS là tập hợp mẫu định dạng độc lập với HTML (SGK tr. 72)."
+      },
+      {
+        context: "Cho các phát biểu sau đây về khái niệm và đặc điểm cấu trúc cú pháp cơ bản của mẫu định dạng CSS:",
+        q: "Vùng mô tả (declaration block) của một mẫu định dạng CSS gồm một hoặc nhiều quy định được đặt trong cặp dấu ngoặc nhọn { }.",
+        answer: true,
+        explain: "Đúng: Vùng mô tả được đặt giữa cặp dấu ngoặc nhọn { } (SGK tr. 72)."
+      },
+      {
+        context: "Cho các phát biểu sau đây về khái niệm và đặc điểm cấu trúc cú pháp cơ bản của mẫu định dạng CSS:",
+        q: "Trong vùng mô tả của CSS, giữa thuộc tính và giá trị được ngăn cách bởi dấu bằng (=).",
+        answer: false,
+        explain: "Sai: Giữa thuộc tính và giá trị ngăn cách bởi dấu hai chấm (:), không phải dấu bằng (=) (SGK tr. 72)."
+      },
+      {
+        context: "Cho các phát biểu sau đây về khái niệm và đặc điểm cấu trúc cú pháp cơ bản của mẫu định dạng CSS:",
+        q: "Mỗi quy định định dạng bên trong vùng mô tả của CSS được kết thúc bằng dấu chấm phẩy (;).",
+        answer: true,
+        explain: "Đúng: Mỗi quy định định dạng kết thúc bằng dấu chấm phẩy (;) (SGK tr. 72)."
+      },
+      {
+        context: "Một nhà phát triển web đang phân tích các phương pháp thiết lập CSS để áp dụng cho dự án website của trường học:",
+        q: "Thiết lập CSS trong (internal CSS) áp dụng các mẫu định dạng cho toàn bộ tệp HTML hiện thời có chứa đoạn mã CSS đó.",
+        answer: true,
+        explain: "Đúng: Internal CSS chỉ áp dụng cho tệp HTML hiện thời có chứa đoạn mã đó (SGK tr. 73)."
+      },
+      {
+        context: "Một nhà phát triển web đang phân tích các phương pháp thiết lập CSS để áp dụng cho dự án website của trường học:",
+        q: "Phương pháp thiết lập CSS nội tuyến (inline CSS) giúp việc quản lý, bảo trì giao diện toàn bộ website diễn ra nhanh chóng và thống nhất nhất.",
+        answer: false,
+        explain: "Sai: Inline CSS tạo và chỉnh sửa rất chậm, không thống nhất trong trang web (SGK tr. 74, SGV tr. 89). External CSS mới giúp quản lý nhanh và thống nhất nhất."
+      },
+      {
+        context: "Một nhà phát triển web đang phân tích các phương pháp thiết lập CSS để áp dụng cho dự án website của trường học:",
+        q: "Thiết lập CSS ngoài (external CSS) cho phép định dạng một lần và áp dụng đồng thời cho nhiều trang web trong cùng một website.",
+        answer: true,
+        explain: "Đúng: External CSS cho phép định dạng một lần áp dụng cho nhiều trang web (SGK tr. 73-74)."
+      },
+      {
+        context: "Một nhà phát triển web đang phân tích các phương pháp thiết lập CSS để áp dụng cho dự án website của trường học:",
+        q: "Khi sử dụng CSS ngoài, tệp .css có thể được kết nối với tệp HTML bằng thẻ <link> hoặc lệnh @import đặt trong phần <head>.",
+        answer: true,
+        explain: "Đúng: Có thể dùng thẻ <link> hoặc lệnh @import trong phần tử <head> để liên kết tệp CSS ngoài (SGK tr. 73-74)."
+      }
+    ]
+  },
+  {
+    id: "grade12lesson14",
+    grade: "12",
+    order: 14,
+    kicker: "Bài 14 · Tin học 12",
+    title: "Bài 14: Định dạng văn bản bằng CSS",
+    subtitle: "Khối 12 · Chủ đề: Định dạng phông chữ, cỡ chữ, dòng văn bản, kế thừa và thứ tự ưu tiên CSS",
+    summary: "Thuộc tính phông chữ (font-family, font-size, font-style, font-weight), định dạng dòng văn bản (line-height, text-align, text-decoration, text-indent), tính kế thừa và thứ tự ưu tiên.",
+    essay:
+      "Câu 1 (Nhận biết): Em hãy trình bày tên và tác dụng của 4 thuộc tính CSS liên quan đến định dạng dòng văn bản gồm: line-height, text-align, text-decoration và text-indent. Trong 4 thuộc tính này, thuộc tính nào có đặc điểm lưu ý quan trọng là KHÔNG có tính kế thừa?\n\n" +
+      "Câu 2 (Thông hiểu): Trình bày nguyên tắc kế thừa CSS trong mô hình cây HTML và quy tắc xử lý của trình duyệt khi có nhiều mẫu CSS trùng bộ chọn cùng áp dụng cho một phần tử. Kí hiệu bộ chọn * và kí hiệu !important ảnh hưởng như thế nào đến thứ tự ưu tiên này?\n\n" +
+      "Câu 3 (Vận dụng): Em hãy viết đoạn mã CSS hoàn chỉnh (đặt trong cặp thẻ <style>...</style>) để thiết lập giao diện cho trang web thỏa mãn đồng thời các yêu cầu định dạng sau:\n" +
+      "- Các tiêu đề <h1> và <h2>: Phông chữ không chân (sans-serif), cỡ chữ 18px, màu chữ đỏ (red), căn lề giữa (center).\n" +
+      "- Các đoạn văn bản <p>: Phông chữ có chân (serif), cỡ chữ 16px, màu chữ đen (black), thụt lề dòng đầu tiên 2em, căn đều hai bên (justify).",
+    essayAnswerGuide:
+      "• Câu 1 (1.0 điểm):\n" +
+      "- Tác dụng 4 thuộc tính (0.75đ): line-height (chiều cao dòng), text-align (căn lề ngang), text-decoration (trang trí đường kẻ ngang), text-indent (thụt lề dòng đầu).\n" +
+      "- Thuộc tính đặc biệt không kế thừa (0.25đ): text-decoration.\n\n" +
+      "• Câu 2 (1.0 điểm):\n" +
+      "- Nguyên tắc kế thừa (0.25đ): Phần tử con, cháu tự động kế thừa thuộc tính CSS từ phần tử cha.\n" +
+      "- Quy tắc thứ tự (0.25đ): Trùng bộ chọn thì quy tắc viết sau cùng ghi đè quy tắc viết trước.\n" +
+      "- Kí hiệu * (0.25đ): Áp dụng cho mọi phần tử chưa có mẫu khác, mức ưu tiên thấp nhất.\n" +
+      "- Kí hiệu !important (0.25đ): Mức ưu tiên cao nhất, ghi đè các quy tắc khác.\n\n" +
+      "• Câu 3 (1.0 điểm): Mã CSS chuẩn:\n" +
+      "<style>\n" +
+      "  h1, h2 {\n" +
+      "    font-family: sans-serif;\n" +
+      "    font-size: 18px;\n" +
+      "    color: red;\n" +
+      "    text-align: center;\n" +
+      "  }\n" +
+      "  p {\n" +
+      "    font-family: serif;\n" +
+      "    font-size: 16px;\n" +
+      "    color: black;\n" +
+      "    text-indent: 2em;\n" +
+      "    text-align: justify;\n" +
+      "  }\n" +
+      "</style>\n" +
+      "(Viết đúng thẻ style & bộ chọn h1, h2: 0.5đ; viết đúng định dạng thẻ p: 0.5đ).",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Trong ngôn ngữ CSS, thuộc tính nào sau đây được sử dụng để thiết lập họ phông chữ cho văn bản?",
+        options: ["font-size", "font-family", "font-style", "font-weight"],
+        answer: 1,
+        explain: "Đáp án B – Thuộc tính font-family dùng để chọn phông chữ (SGK tr.76-77)."
+      },
+      {
+        q: "Cỡ chữ mặc định của trình duyệt web (khi chưa thiết lập lại trong thẻ html hoặc body) tương ứng với giá trị tên cỡ chữ nào sau đây?",
+        options: ["small", "medium", "large", "x-large"],
+        answer: 1,
+        explain: "Đáp án B – Cỡ chữ mặc định của trình duyệt web là medium (tương đương 16px) (SGK tr.77)."
+      },
+      {
+        q: "Khi thiết lập thuộc tính font-weight bằng các giá trị số từ 100 đến 900, các mức độ nét chữ được trình duyệt thể hiện dạng viết đậm (bold) bắt đầu từ giá trị nào trở lên?",
+        options: [
+          "Từ 100 trở lên.",
+          "Từ 300 trở lên.",
+          "Từ 500 trở lên.",
+          "Từ 700 trở lên."
+        ],
+        answer: 2,
+        explain: "Đáp án C – Thuộc tính font-weight đặt từ 500 trở lên thể hiện nét chữ đậm (bold) (SGK tr.77)."
+      },
+      {
+        q: "Đường ngang mà các chữ cái đứng thẳng trên nó trong khối văn bản được gọi là gì?",
+        options: [
+          "Chiều cao dòng (line-height).",
+          "Lề treo (hanging indent).",
+          "Đường cơ sở (baseline).",
+          "Đường trang trí (text-decoration)."
+        ],
+        answer: 2,
+        explain: "Đáp án C – Đường cơ sở (baseline) là đường ngang mà các chữ cái đứng thẳng trên nó (SGK tr.78)."
+      },
+      {
+        q: "Thuộc tính CSS nào sau đây được sử dụng để căn lề ngang cho các phần tử văn bản (trái, phải, giữa, căn đều)?",
+        options: ["text-indent", "text-decoration", "text-align", "line-height"],
+        answer: 2,
+        explain: "Đáp án C – Thuộc tính text-align dùng để căn lề ngang (left, center, right, justify) (SGK tr.78)."
+      },
+      {
+        q: "Cho mẫu định dạng CSS: p { line-height: 1.5em; }. Nếu cỡ chữ mặc định của trang web đang là 16px, chiều cao dòng của các đoạn văn bản <p> sẽ có kích thước bằng bao nhiêu pixel?",
+        options: ["16px", "20px", "24px", "32px"],
+        answer: 2,
+        explain: "Đáp án C – Cỡ chữ mặc định 16px x 1.5em = 24px (SGK tr.78; Slide/Video Bài 14)."
+      },
+      {
+        q: "Phát biểu nào sau đây là ĐÚNG về nguyên tắc kế thừa và thứ tự ưu tiên áp dụng mẫu định dạng trong CSS?",
+        options: [
+          "Thuộc tính text-decoration tự động kế thừa từ phần tử cha sang các phần tử con.",
+          "Mức độ ưu tiên của bộ chọn kí hiệu đại diện * là cao nhất trong tất cả các quy tắc.",
+          "Khi một phần tử có nhiều mẫu CSS trùng bộ chọn, trình duyệt sẽ áp dụng mẫu định dạng được viết sau cùng.",
+          "Kí hiệu !important phải luôn được đặt ở cuối cùng của tệp CSS để có hiệu lực cao nhất."
+        ],
+        answer: 2,
+        explain: "Đáp án C – Khi trùng bộ chọn, mẫu CSS viết sau cùng sẽ được áp dụng (SGK tr.80)."
+      },
+      {
+        q: "Cho đoạn mã CSS nhúng trên trang web như sau:\n<style>\n  body { color: blue; }\n  h1 { text-align: center !important; color: red; }\n  h1 { text-align: left; }\n  * { font-family: serif; }\n</style>\nKhi hiển thị trên trình duyệt, tiêu đề <h1> sẽ được căn lề (text-align) và có màu chữ (color) như thế nào?",
+        options: [
+          "Căn giữa (center) và chữ màu đỏ (red).",
+          "Căn trái (left) và chữ màu đỏ (red).",
+          "Căn giữa (center) và chữ màu xanh (blue).",
+          "Căn trái (left) và chữ màu xanh (blue)."
+        ],
+        answer: 0,
+        explain: "Đáp án A – text-align: center !important có ưu tiên cao nhất nên đè left; color: red áp dụng trực tiếp cho h1 (SGK tr.80-81)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Trong quá trình học tập về các thuộc tính định dạng phông chữ và phân loại phông chữ trong CSS, các phát biểu sau đây đúng hay sai?",
+        q: "Thuộc tính font-family cho phép khai báo một danh sách các tên phông chữ phân cách nhau bởi dấu phẩy, trình duyệt sẽ tìm và chọn phông lần lượt từ trái sang phải.",
+        answer: true,
+        explain: "Đúng: duyệt từ trái sang phải (SGK tr.76-77)."
+      },
+      {
+        context: "Trong quá trình học tập về các thuộc tính định dạng phông chữ và phân loại phông chữ trong CSS, các phát biểu sau đây đúng hay sai?",
+        q: "Nếu tên phông chữ có chứa dấu cách (như Times New Roman hoặc Courier New), tên phông đó bắt buộc phải đặt trong cặp dấu nháy kép hoặc nháy đơn.",
+        answer: true,
+        explain: "Đúng: tên có khoảng trắng phải đóng ngoặc nháy (SGK tr.76-77)."
+      },
+      {
+        context: "Trong quá trình học tập về các thuộc tính định dạng phông chữ và phân loại phông chữ trong CSS, các phát biểu sau đây đúng hay sai?",
+        q: "Năm loại phông chữ cơ bản trong CSS bao gồm: serif (chữ có chân), sans-serif (chữ không chân), monospace (chữ có chiều rộng đều nhau), cursive (chữ viết tay) và fantasy (chữ nghệ thuật).",
+        answer: true,
+        explain: "Đúng: 5 loại phông cơ bản (SGK tr.76-77)."
+      },
+      {
+        context: "Trong quá trình học tập về các thuộc tính định dạng phông chữ và phân loại phông chữ trong CSS, các phát biểu sau đây đúng hay sai?",
+        q: "Phông chữ Times New Roman là ví dụ tiêu biểu thuộc loại phông không chân (sans-serif).",
+        answer: false,
+        explain: "Sai: Times New Roman thuộc loại chữ có chân serif, không phải sans-serif (SGK tr.76-77)."
+      },
+      {
+        context: "Xét đoạn mã HTML và CSS được khai báo trong một trang web như sau. Cho các nhận xét sau về kết quả hiển thị trên trình duyệt, hãy xác định Đúng hoặc Sai cho mỗi nhận xét:",
+        code:
+          "<style>\n" +
+          "  body { color: blue; font-size: 16px; }\n" +
+          "  h1 { color: red; text-decoration: underline; }\n" +
+          "  p { text-indent: 2em; }\n" +
+          "</style>\n" +
+          "<body>\n" +
+          "  <h1>Tiêu đề chính</h1>\n" +
+          "  <p>Đoạn văn bản thứ nhất.</p>\n" +
+          "</body>",
+        q: "Tiêu đề <h1> hiển thị chữ màu đỏ và có đường gạch dưới chân chữ.",
+        answer: true,
+        explain: "Đúng: h1 nhận color: red và underline (SGK tr.78-80)."
+      },
+      {
+        context: "Xét đoạn mã HTML và CSS được khai báo trong một trang web như sau. Cho các nhận xét sau về kết quả hiển thị trên trình duyệt, hãy xác định Đúng hoặc Sai cho mỗi nhận xét:",
+        code:
+          "<style>\n" +
+          "  body { color: blue; font-size: 16px; }\n" +
+          "  h1 { color: red; text-decoration: underline; }\n" +
+          "  p { text-indent: 2em; }\n" +
+          "</style>\n" +
+          "<body>\n" +
+          "  <h1>Tiêu đề chính</h1>\n" +
+          "  <p>Đoạn văn bản thứ nhất.</p>\n" +
+          "</body>",
+        q: "Đoạn văn bản <p> kế thừa thuộc tính color: blue từ phần tử cha body nên có chữ màu xanh dương.",
+        answer: true,
+        explain: "Đúng: kế thừa color: blue từ body (SGK tr.78-80)."
+      },
+      {
+        context: "Xét đoạn mã HTML và CSS được khai báo trong một trang web như sau. Cho các nhận xét sau về kết quả hiển thị trên trình duyệt, hãy xác định Đúng hoặc Sai cho mỗi nhận xét:",
+        code:
+          "<style>\n" +
+          "  body { color: blue; font-size: 16px; }\n" +
+          "  h1 { color: red; text-decoration: underline; }\n" +
+          "  p { text-indent: 2em; }\n" +
+          "</style>\n" +
+          "<body>\n" +
+          "  <h1>Tiêu đề chính</h1>\n" +
+          "  <p>Đoạn văn bản thứ nhất.</p>\n" +
+          "</body>",
+        q: "Đoạn văn bản <p> tự động kế thừa thuộc tính gạch chân text-decoration: underline từ tiêu đề <h1>.",
+        answer: false,
+        explain: "Sai: text-decoration KHÔNG có tính kế thừa (SGK tr.78-80)."
+      },
+      {
+        context: "Xét đoạn mã HTML và CSS được khai báo trong một trang web như sau. Cho các nhận xét sau về kết quả hiển thị trên trình duyệt, hãy xác định Đúng hoặc Sai cho mỗi nhận xét:",
+        code:
+          "<style>\n" +
+          "  body { color: blue; font-size: 16px; }\n" +
+          "  h1 { color: red; text-decoration: underline; }\n" +
+          "  p { text-indent: 2em; }\n" +
+          "</style>\n" +
+          "<body>\n" +
+          "  <h1>Tiêu đề chính</h1>\n" +
+          "  <p>Đoạn văn bản thứ nhất.</p>\n" +
+          "</body>",
+        q: "Dòng đầu tiên của đoạn văn <p> được thụt lề vào một khoảng chính xác bằng 32px.",
+        answer: true,
+        explain: "Đúng: 2em x 16px = 32px (SGK tr.78-80)."
+      }
+    ]
+  },
+  {
+    id: "grade12lesson15",
+    grade: "12",
+    order: 15,
+    kicker: "Bài 15 · Tin học 12",
+    title: "Bài 15: Tạo màu cho chữ và nền",
+    subtitle: "Khối 12 · Chủ đề: Định dạng màu sắc chữ, màu nền, hệ màu RGB/HSL, kế thừa và bộ chọn tổ hợp CSS",
+    summary: "Thuộc tính color, background-color, border; hệ màu RGB/HSL và mã hex; tính kế thừa của màu sắc và các bộ chọn tổ hợp (E F, E > F, E + F, E ~ F).",
+    essay:
+      "Câu 1 (Nhận biết): Trình bày các cách biểu diễn màu sắc trong CSS bằng hệ màu RGB (gồm dạng số nguyên rgb(r,g,b) và dạng mã hexadecimal #rrggbb). Nêu cụ thể giá trị biểu diễn cho màu đen tuyệt đối và màu trắng tuyệt đối trong hệ màu RGB.\n\n" +
+      "Câu 2 (Thông hiểu): So sánh sự khác nhau về phạm vi tác dụng giữa bộ chọn con cháu (E F) và bộ chọn con trực tiếp (E > F). Cho một ví dụ cấu trúc HTML đơn giản và giải thích trường hợp phần tử con/cháu nhận định dạng từ E F nhưng không nhận định dạng từ E > F.\n\n" +
+      "Câu 3 (Vận dụng): Cho đoạn mã HTML của một trang web tin tức như sau:\n\n" +
+      "<!DOCTYPE html>\n" +
+      "<html>\n" +
+      "<head>\n" +
+      "  <title>Trang tin tức</title>\n" +
+      "</head>\n" +
+      "<body>\n" +
+      "  <h1>Tin tức công nghệ</h1>\n" +
+      "  <div class=\"content\">\n" +
+      "    <h2>Trí tuệ nhân tạo</h2>\n" +
+      "    <p>AI đang phát triển rất nhanh chóng trong kỷ nguyên số.</p>\n" +
+      "    <p>Ứng dụng AI giúp tối ưu hóa công việc hàng ngày.</p>\n" +
+      "  </div>\n" +
+      "</body>\n" +
+      "</html>\n\n" +
+      "Hãy viết đoạn mã CSS (đặt trong cặp thẻ <style>) thực hiện các yêu cầu định dạng sau:\n" +
+      "1. Định dạng màu chữ cho toàn bộ trang web là màu xám đậm (#333333).\n" +
+      "2. Thẻ <h1> có màu chữ xanh dương (#0000FF) và màu nền vàng nhạt (#FFFFCC).\n" +
+      "3. Sử dụng bộ chọn anh em liền kề để định dạng cho duy nhất đoạn văn <p> đứng ngay sau thẻ <h2> có màu chữ đỏ (red) và khung viền nét liền màu xám rộng 1px (1px solid gray).",
+    essayAnswerGuide:
+      "• Câu 1 (1.0 điểm):\n" +
+      "- Biểu diễn hệ màu RGB: Cú pháp `rgb(r,g,b)` với r,g,b là số nguyên từ 0 đến 255; hoặc mã hexadecimal `#rrggbb` gồm 6 chữ số hexa (0-9, A-F). [0.5đ]\n" +
+      "- Mã màu đại diện: Màu đen tuyệt đối là `rgb(0,0,0)` hoặc `#000000`; Màu trắng tuyệt đối là `rgb(255,255,255)` hoặc `#ffffff`. [0.5đ]\n\n" +
+      "• Câu 2 (1.0 điểm):\n" +
+      "- So sánh: `E F` tác dụng lên tất cả phần tử F là con hoặc cháu (mọi cấp hậu duệ) nằm trong E. Trong khi `E > F` chỉ tác dụng lên phần tử F là con trực tiếp (cấp 1) của E. [0.5đ]\n" +
+      "- Ví dụ & Giải thích: Cấu trúc `<div><article><p>Văn bản</p></article></div>`. Ở đây `<p>` là cháu của `<div>`. Bộ chọn `div p` có tác dụng đổi màu `<p>`, nhưng `div > p` KHÔNG đổi màu `<p>` vì `<p>` không phải con trực tiếp của `<div>` (con trực tiếp là `<article>`). [0.5đ]\n\n" +
+      "• Câu 3 (1.0 điểm):\n" +
+      "- Đoạn mã CSS hoàn chỉnh:\n" +
+      "<style>\n" +
+      "  body { color: #333333; }\n" +
+      "  h1 { color: #0000FF; background-color: #FFFFCC; }\n" +
+      "  h2 + p { color: red; border: 1px solid gray; }\n" +
+      "</style> [1.0đ\n" +
+      "(Đúng ý 1: 0.25đ; Đúng ý 2: 0.35đ; Đúng ý 3: 0.40đ)]",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Trong CSS, thuộc tính nào sau đây được sử dụng để định dạng màu chữ cho phần tử HTML?",
+        options: ["background-color", "color", "border-color", "text-style"],
+        answer: 1,
+        explain: "Đáp án B. Thuộc tính `color` dùng để thiết lập màu chữ (màu nổi) cho phần tử HTML. (`background-color` là màu nền, `border-color` là màu viền)."
+      },
+      {
+        q: "Trong CSS, thuộc tính nào sau đây dùng để thiết lập màu nền cho phần tử HTML?",
+        options: ["color", "font-color", "background-color", "background-image"],
+        answer: 2,
+        explain: "Đáp án C. Thuộc tính `background-color` dùng để thiết lập màu nền cho phần tử HTML."
+      },
+      {
+        q: "Trong hệ màu RGB của CSS, mỗi tham số màu Red, Green, Blue được biểu diễn bằng một số nguyên nằm trong khoảng nào sau đây?",
+        options: ["Từ 0 đến 100.", "Từ 0 đến 255.", "Từ 0 đến 360.", "Từ 1 đến 512."],
+        answer: 1,
+        explain: "Đáp án B. Trong hệ RGB, 3 tham số Red, Green, Blue nhận giá trị số nguyên từ 0 đến 255 (tương ứng với 8 bit cho mỗi kênh màu)."
+      },
+      {
+        q: "Trong hệ màu HSL của CSS, tham số Hue (H) được xác định theo vòng tròn màu sắc có giá trị trong khoảng nào sau đây?",
+        options: ["Từ 0% đến 100%.", "Từ 0 đến 255.", "Từ 0 đến 360.", "Từ 0 đến 180."],
+        answer: 2,
+        explain: "Đáp án C. Tham số Hue (H) trong hệ màu HSL là góc màu trên vòng tròn màu sắc từ 0 đến 360 (0°/360°: Đỏ, 120°: Xanh lá, 240°: Xanh dương)."
+      },
+      {
+        q: "Cú pháp bộ chọn tổ hợp E > F trong CSS áp dụng kiểu định dạng cho các phần tử F có mối quan hệ như thế nào với phần tử E?",
+        options: [
+          "Phần tử F là con trực tiếp của phần tử E.",
+          "Phần tử F là con hoặc cháu (hậu duệ) của phần tử E.",
+          "Phần tử F là anh em đứng ngay liền kề sau phần tử E.",
+          "Phần tử F là tất cả các phần tử anh em đứng sau phần tử E."
+        ],
+        answer: 0,
+        explain: "Đáp án A. Bộ chọn `E > F` là bộ chọn con trực tiếp, chỉ áp dụng kiểu định dạng cho các phần tử F là con trực tiếp cấp 1 của E."
+      },
+      {
+        q: "Phát biểu nào sau đây là đúng khi nói về tính kế thừa của các thuộc tính định dạng màu sắc trong CSS?",
+        options: [
+          "Thuộc tính color và background-color không có tính kế thừa, còn border có tính kế thừa.",
+          "Thuộc tính color và background-color có tính kế thừa từ phần tử cha sang phần tử con, trong khi border không có tính kế thừa.",
+          "Cả 3 thuộc tính color, background-color và border đều tự động kế thừa từ phần tử cha sang phần tử con.",
+          "Cả 3 thuộc tính color, background-color và border đều không có tính kế thừa trong mô hình cây HTML."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK tr. 85 & SGV tr. 96-97, thuộc tính `color` và `background-color` có tính kế thừa từ phần tử cha sang phần tử con, còn thuộc tính `border` KHÔNG có tính kế thừa."
+      },
+      {
+        q: "Cho hai bộ chọn tổ hợp trong CSS là E + F và E ~ F. Điểm khác biệt cơ bản về phạm vi tác dụng giữa hai bộ chọn này là gì?",
+        options: [
+          "E + F áp dụng cho tất cả phần tử F đứng sau E, còn E ~ F chỉ áp dụng cho 1 phần tử F đứng ngay liền kề sau E.",
+          "E + F chỉ áp dụng cho 1 phần tử F đứng ngay liền kề sau E, còn E ~ F áp dụng cho tất cả phần tử F đứng sau E có cùng phần tử cha.",
+          "E + F áp dụng cho phần tử F là con trực tiếp của E, còn E ~ F áp dụng cho phần tử F là con hoặc cháu của E.",
+          "E + F áp dụng cho phần tử F nằm bên trong E, còn E ~ F áp dụng cho phần tử F nằm bên ngoài E."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Bộ chọn anh em liền kề `E + F` chỉ áp dụng cho duy nhất 1 phần tử F đứng ngay liền kề sau E; trong khi bộ chọn anh em `E ~ F` áp dụng cho tất cả các phần tử F đứng sau E có cùng cha."
+      },
+      {
+        q: "Cho đoạn mã HTML và CSS sau:\n\nMã HTML:\n<div class=\"main\">\n  <p>Đoạn văn 1</p>\n  <div>\n    <p>Đoạn văn 2</p>\n  </div>\n  <span>Đoạn văn 3</span>\n</div>\n\nMã CSS:\n.main > p {\n  color: red;\n}\n\nKết quả hiển thị màu chữ của các đoạn văn trên trang web như thế nào?",
+        options: [
+          "Cả \"Đoạn văn 1\", \"Đoạn văn 2\" và \"Đoạn văn 3\" đều có chữ màu đỏ.",
+          "Chỉ có \"Đoạn văn 1\" và \"Đoạn văn 2\" có chữ màu đỏ, \"Đoạn văn 3\" không có màu đỏ.",
+          "Chỉ có \"Đoạn văn 1\" có chữ màu đỏ, \"Đoạn văn 2\" và \"Đoạn văn 3\" không đổi màu.",
+          "Chỉ có \"Đoạn văn 2\" có chữ màu đỏ, \"Đoạn văn 1\" và \"Đoạn văn 3\" không đổi màu."
+        ],
+        answer: 2,
+        explain: "Đáp án C. Bộ chọn `.main > p` chỉ tác dụng lên phần tử `<p>` là con trực tiếp của `.main`. `Đoạn văn 1` là con trực tiếp của `.main` nên có màu đỏ. `Đoạn văn 2` nằm trong `<div>` nên là cháu của `.main` (không đổi màu). `Đoạn văn 3` là thẻ `<span>` (không phải `<p>`)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Một học sinh tìm hiểu về hệ thống màu sắc và các thuộc tính tô màu trong CSS. Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Hệ màu RGB trong CSS sử dụng 3 tham số số nguyên trong khoảng 0–255 đại diện cho mức độ kết hợp của ba màu Red (Đỏ), Green (Xanh lá), Blue (Xanh dương).",
+        answer: true,
+        explain: "Đúng: Hệ màu RGB kết hợp 3 kênh màu Red, Green, Blue với giá trị từ 0 đến 255."
+      },
+      {
+        context: "Một học sinh tìm hiểu về hệ thống màu sắc và các thuộc tính tô màu trong CSS. Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Trong hệ màu HSL, tham số Lightness (L) biểu diễn độ sáng của màu, trong đó giá trị 0% ứng với màu trắng tuyệt đối và 100% ứng với màu đen tuyệt đối.",
+        answer: false,
+        explain: "Sai: Trong hệ HSL, Lightness 0% là màu đen tuyệt đối, 100% mới là màu trắng tuyệt đối (đặt 50% là màu đúng)."
+      },
+      {
+        context: "Một học sinh tìm hiểu về hệ thống màu sắc và các thuộc tính tô màu trong CSS. Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Tên màu có sẵn trong CSS (như red, blue, green) bắt buộc phải viết bằng chữ hoa, nếu viết chữ thường trình duyệt sẽ bị lỗi định dạng.",
+        answer: false,
+        explain: "Sai: Tên màu có sẵn trong CSS không phân biệt chữ hoa hay chữ thường (ví dụ: `red`, `Red`, `RED` đều hợp lệ)."
+      },
+      {
+        context: "Một học sinh tìm hiểu về hệ thống màu sắc và các thuộc tính tô màu trong CSS. Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Thuộc tính border trong CSS cho phép thiết lập đồng thời màu sắc, độ rộng và kiểu viền cho khung viền của phần tử HTML.",
+        answer: true,
+        explain: "Đúng: Thuộc tính `border` cho phép khai báo gộp đồng thời màu sắc, độ rộng và kiểu đường viền."
+      },
+      {
+        context: "Khi phân tích quy tắc kế thừa định dạng và cơ chế hoạt động của các bộ chọn tổ hợp trong CSS, các phát biểu sau đây Đúng hay Sai?",
+        q: "Khi áp dụng thuộc tính color: blue; cho thẻ <body>, các thẻ con như <h1>, <p> nằm bên trong <body> sẽ mặc định nhận màu chữ xanh dương nhờ tính kế thừa.",
+        answer: true,
+        explain: "Đúng: Thuộc tính `color` có tính kế thừa nên các thẻ con trong `<body>` tự động nhận màu chữ xanh nếu không định dạng riêng."
+      },
+      {
+        context: "Khi phân tích quy tắc kế thừa định dạng và cơ chế hoạt động của các bộ chọn tổ hợp trong CSS, các phát biểu sau đây Đúng hay Sai?",
+        q: "Thuộc tính border có tính kế thừa tự động, do đó nếu thẻ cha <div> có đường viền thì tất cả các thẻ con <p> bên trong cũng tự động xuất hiện đường viền tương tự.",
+        answer: false,
+        explain: "Sai: Thuộc tính `border` KHÔNG có tính kế thừa. Thẻ cha có viền không làm cho các thẻ con tự xuất hiện viền."
+      },
+      {
+        context: "Khi phân tích quy tắc kế thừa định dạng và cơ chế hoạt động của các bộ chọn tổ hợp trong CSS, các phát biểu sau đây Đúng hay Sai?",
+        q: "Bộ chọn tổ hợp div p sẽ áp dụng kiểu định dạng màu sắc cho tất cả các thẻ <p> nằm bên trong thẻ <div>, không phân biệt thẻ <p> đó là con trực tiếp hay cháu.",
+        answer: true,
+        explain: "Đúng: Bộ chọn con cháu `div p` tác dụng lên tất cả thẻ `<p>` nằm trong `<div>`, kể cả con trực tiếp hay cháu."
+      },
+      {
+        context: "Khi phân tích quy tắc kế thừa định dạng và cơ chế hoạt động của các bộ chọn tổ hợp trong CSS, các phát biểu sau đây Đúng hay Sai?",
+        q: "Bộ chọn tổ hợp h2 + p sẽ áp dụng kiểu định dạng cho mọi thẻ <p> xuất hiện trên trang web nằm sau thẻ <h2>, bất kể khoảng cách giữa chúng.",
+        answer: false,
+        explain: "Sai: Bộ chọn `h2 + p` là bộ chọn anh em liền kề, chỉ tác dụng lên duy nhất 1 thẻ `<p>` đứng NGAY LIỀN KỀ sau `<h2>`."
+      }
+    ]
+  },
+  {
     id: "grade12assessment1",
     grade: "12",
     order: 101,
