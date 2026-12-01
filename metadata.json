@@ -1,0 +1,6 @@
+{
+  "name": "Hệ Thống Hỗ Trợ Môn Tin Học",
+  "description": "Hệ thống ôn tập, thực hành và kiểm tra đánh giá môn Tin học THPT cho học sinh Khối 10, Khối 11 và Khối 12.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

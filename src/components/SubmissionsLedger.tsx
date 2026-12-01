@@ -1,0 +1,304 @@
+import React, { useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  Download,
+  FileText,
+  Search,
+  Trash2
+} from "lucide-react";
+import type { GradeKey, SubmissionRecord } from "../types/curriculum";
+
+interface SubmissionsLedgerProps {
+  records: SubmissionRecord[];
+  onExportCsv: () => void;
+  onDeleteRecord: (id: string) => void;
+  onClearAll: () => void;
+  onBackToGate: () => void;
+}
+
+export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
+  records,
+  onExportCsv,
+  onDeleteRecord,
+  onClearAll,
+  onBackToGate
+}) => {
+  const [gradeFilter, setGradeFilter] = useState<"all" | GradeKey>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
+
+  const filtered = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return records.filter((item) => {
+      if (gradeFilter !== "all" && item.grade !== gradeFilter) return false;
+      if (!query) return true;
+      return (
+        item.student_name.toLowerCase().includes(query) ||
+        item.student_class.toLowerCase().includes(query) ||
+        item.lesson_title.toLowerCase().includes(query)
+      );
+    });
+  }, [records, gradeFilter, searchQuery]);
+
+  const stats = useMemo(() => {
+    const total = records.length;
+    const uniqueStudents = new Set(
+      records.map((r) => `${r.student_class}:${r.student_name}`)
+    ).size;
+    const assessments = records.filter((r) =>
+      r.lesson_id.includes("assessment")
+    ).length;
+    const avgPct =
+      total > 0
+        ? Math.round(
+            (records.reduce(
+              (acc, r) => acc + (r.total_possible > 0 ? r.score / r.total_possible : 0),
+              0
+            ) /
+              total) *
+              100
+          )
+        : 0;
+    return { total, uniqueStudents, assessments, avgPct };
+  }, [records]);
+
+  return (
+    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:py-10">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#205B8D]">
+            Lưu trữ kết quả học tập
+          </p>
+          <h1 className="display-font mt-1 text-3xl font-bold text-[#182B49]">
+            Bảng kết quả đã lưu
+          </h1>
+          <p className="mt-1.5 text-sm text-slate-600">
+            Theo dõi điểm số trắc nghiệm, bài tự luận của học sinh và xuất dữ liệu ra tệp CSV.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onBackToGate}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Chọn bài học</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onExportCsv}
+            disabled={records.length === 0}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#205B8D] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17476F] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 whitespace-nowrap"
+          >
+            <Download className="h-4 w-4" />
+            <span>Xuất CSV</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Summary KPI Row */}
+      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-semibold text-slate-500">Tổng lượt nộp bài</p>
+          <p className="mono-font mt-1 text-2xl font-bold text-[#182B49] tabular-nums">
+            {stats.total}
+          </p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-semibold text-slate-500">Số học sinh đã làm</p>
+          <p className="mono-font mt-1 text-2xl font-bold text-[#182B49] tabular-nums">
+            {stats.uniqueStudents}
+          </p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-semibold text-slate-500">Tỷ lệ đạt trung bình</p>
+          <p className="mono-font mt-1 text-2xl font-bold text-[#205B8D] tabular-nums">
+            {stats.avgPct}%
+          </p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-semibold text-slate-500">Lượt kiểm tra ĐGTX</p>
+          <p className="mono-font mt-1 text-2xl font-bold text-[#182B49] tabular-nums">
+            {stats.assessments}
+          </p>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center gap-2">
+          {(
+            [
+              ["all", "Tất cả khối"],
+              ["10", "Khối 10"],
+              ["11", "Khối 11"],
+              ["12", "Khối 12"]
+            ] as ["all" | GradeKey, string][]
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setGradeFilter(key)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                gradeFilter === key
+                  ? "bg-[#182B49] text-white"
+                  : "bg-slate-100 text-slate-600 hover:text-[#182B49]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative min-w-[240px] flex-1 sm:flex-initial">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Tìm tên học sinh, lớp, bài học..."
+              aria-label="Tìm kiếm kết quả đã lưu"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-[#182B49] focus:border-[#205B8D] focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          {records.length > 0 && !confirmClearAll && (
+            <button
+              type="button"
+              onClick={() => setConfirmClearAll(true)}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 whitespace-nowrap"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>Xóa tất cả</span>
+            </button>
+          )}
+
+          {confirmClearAll && (
+            <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-1.5">
+              <span className="text-xs font-semibold text-red-800">Xác nhận xóa?</span>
+              <button
+                type="button"
+                onClick={() => {
+                  onClearAll();
+                  setConfirmClearAll(false);
+                }}
+                className="rounded-md bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700"
+              >
+                Xóa
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmClearAll(false)}
+                className="rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-300"
+              >
+                Hủy
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Table */}
+      {filtered.length === 0 ? (
+        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <FileText className="mx-auto h-9 w-9 text-slate-400" />
+          <p className="mt-3 text-base font-semibold text-[#182B49]">
+            Chưa có bài làm nào được lưu
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            Sau khi học sinh hoàn thành và nộp bài, kết quả sẽ hiển thị tại đây để tra cứu và xuất CSV.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                <th className="px-4 py-3.5">Học sinh</th>
+                <th className="px-4 py-3.5">Lớp</th>
+                <th className="px-4 py-3.5">Bài học / Đánh giá</th>
+                <th className="px-4 py-3.5 text-right">Phần I</th>
+                <th className="px-4 py-3.5 text-right">Phần II</th>
+                <th className="px-4 py-3.5 text-right">Tổng điểm</th>
+                <th className="px-4 py-3.5">Thời gian</th>
+                <th className="px-4 py-3.5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {filtered.map((item) => {
+                const isExpanded = expandedId === item.id;
+                return (
+                  <React.Fragment key={item.id}>
+                    <tr className="hover:bg-slate-50/70">
+                      <td className="px-4 py-3.5 font-semibold text-[#182B49]">
+                        {item.student_name}
+                      </td>
+                      <td className="px-4 py-3.5 text-slate-600 whitespace-nowrap">
+                        {item.student_class}
+                      </td>
+                      <td className="px-4 py-3.5 text-slate-700 max-w-xs">
+                        {item.lesson_title}
+                      </td>
+                      <td className="mono-font px-4 py-3.5 text-right text-slate-700 tabular-nums whitespace-nowrap">
+                        {item.part1_correct}/{item.part1_total}
+                      </td>
+                      <td className="mono-font px-4 py-3.5 text-right text-slate-700 tabular-nums whitespace-nowrap">
+                        {item.part2_correct}/{item.part2_total}
+                      </td>
+                      <td className="mono-font px-4 py-3.5 text-right font-bold text-[#205B8D] tabular-nums whitespace-nowrap">
+                        {item.score}/{item.total_possible}
+                      </td>
+                      <td className="px-4 py-3.5 text-xs text-slate-500 tabular-nums whitespace-nowrap">
+                        {new Date(item.submitted_at).toLocaleString("vi-VN")}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-2">
+                          {item.essay_answer && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedId(isExpanded ? null : item.id)
+                              }
+                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-[#205B8D] hover:bg-sky-50"
+                            >
+                              {isExpanded ? "Ẩn tự luận" : "Xem tự luận"}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onDeleteRecord(item.id)}
+                            aria-label={`Xóa bài của ${item.student_name}`}
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    {isExpanded && item.essay_answer && (
+                      <tr className="bg-amber-50/40">
+                        <td colSpan={8} className="px-5 py-4">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Bài làm tự luận của {item.student_name}
+                          </p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#182B49] whitespace-pre-line">
+                            {item.essay_answer}
+                          </p>
+                        </td>
+                      </tr>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+};

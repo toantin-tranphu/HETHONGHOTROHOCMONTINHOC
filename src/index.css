@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #182b49;
+    --cobalt: #205b8d;
+    --gold: #d9a441;
+    --canvas: #f8fafc;
+    --line: #e2e8f0;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.display-font {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.mono-font {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
