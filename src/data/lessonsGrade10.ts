@@ -343,6 +343,161 @@ export const GRADE_10_LESSONS: LessonDefinition[] = [
     ]
   },
   {
+    id: "grade10lesson16",
+    grade: "10",
+    order: 16,
+    kicker: "Bài 16 · Tin học 10",
+    title: "Bài 16: Ngôn ngữ lập trình bậc cao Python",
+    subtitle: "Khối 10 · Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    summary: "Ngôn ngữ lập trình bậc cao, môi trường IDLE (chế độ gõ lệnh trực tiếp và soạn thảo chương trình), lệnh print() và các phép toán số học trong Python.",
+    essay:
+      "Câu 1 (Nhận biết): Em hãy nêu khái niệm ngôn ngữ lập trình bậc cao. Vì sao chương trình viết bằng ngôn ngữ lập trình bậc cao phải sử dụng chương trình dịch trước khi máy tính có thể thực thi?\n\n" +
+      "Câu 2 (Thông hiểu): Trình bày sự khác nhau cơ bản giữa \"Chế độ gõ lệnh trực tiếp\" và \"Chế độ soạn thảo chương trình\" trong môi trường lập trình Python (về mục đích sử dụng, màn hình làm việc/dấu nhắc và cách thức thực thi lệnh).\n\n" +
+      "Câu 3 (Vận dụng): Viết các câu lệnh Python tương ứng để thực hiện các yêu cầu sau:\n" +
+      "a) In ra màn hình dòng chữ: Chào mừng bạn đến với Ngôn ngữ lập trình Python!\n" +
+      "b) Tính và in ra màn hình kết quả của biểu thức toán học A = 2¹⁰ - 100 x 3 + (155 chia lấy phần dư cho 7).",
+    essayAnswerGuide:
+      "• Câu 1 (1,0 điểm):\n" +
+      "+ Khái niệm NNLT bậc cao: Ngôn ngữ lập trình bậc cao là ngôn ngữ có các câu lệnh được viết gần với ngôn ngữ tự nhiên (tiếng Anh), giúp người lập trình dễ đọc, dễ hiểu, dễ viết và dễ bảo trì chương trình. (0,5 điểm)\n" +
+      "+ Vì sao cần chương trình dịch: Máy tính chỉ có thể hiểu và trực tiếp thực thi ngôn ngữ máy (mã nhị phân 0 và 1). Do đó, chương trình viết bằng ngôn ngữ bậc cao bắt buộc phải thông qua chương trình dịch để chuyển đổi thành ngôn ngữ máy trước khi máy tính thực thi. (0,5 điểm)\n\n" +
+      "• Câu 2 (1,0 điểm):\n" +
+      "+ Mục đích sử dụng: Chế độ gõ lệnh trực tiếp dùng để tính toán và kiểm tra nhanh các lệnh đơn lẻ. Chế độ soạn thảo dùng để viết các chương trình hoàn chỉnh gồm nhiều dòng lệnh. (0,33 điểm)\n" +
+      "+ Màn hình & Dấu nhắc: Chế độ trực tiếp có dấu nhắc chính >>> ở đầu dòng. Chế độ soạn thảo là cửa sổ văn bản không có dấu nhắc >>>. (0,33 điểm)\n" +
+      "+ Cách thức thực thi: Chế độ trực tiếp thực thi câu lệnh ngay lập tức khi nhấn phím Enter. Chế độ soạn thảo gõ nhiều dòng lệnh, cần lưu lại thành tệp (.py) rồi nhấn F5 (hoặc chọn Run -> Run Module) để chạy toàn bộ chương trình. (0,34 điểm)\n\n" +
+      "• Câu 3 (1,0 điểm):\n" +
+      "+ Ý a (0,5 điểm): Câu lệnh in dòng chữ:\n" +
+      "print(\"Chào mừng bạn đến với Ngôn ngữ lập trình Python!\")\n" +
+      "+ Ý b (0,5 điểm): Câu lệnh tính biểu thức A = 2¹⁰ - 100 x 3 + (155 % 7):\n" +
+      "print(2**10 - 100 * 3 + 155 % 7)\n" +
+      "(Giải thích thêm: 2**10 = 1024; 100 * 3 = 300; 155 % 7 = 1. Kết quả in ra màn hình là 725).",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Phát biểu nào sau đây là đúng khi nói về ngôn ngữ lập trình bậc cao?",
+        options: [
+          "Là ngôn ngữ mà máy tính có thể trực tiếp hiểu và thực hiện được ngay không cần dịch.",
+          "Là ngôn ngữ có các câu lệnh được viết gần với ngôn ngữ tự nhiên, giúp người lập trình dễ đọc, dễ hiểu.",
+          "Là ngôn ngữ chỉ sử dụng các dãy mã nhị phân gồm 0 và 1 để viết chương trình.",
+          "Là ngôn ngữ chỉ dùng các từ viết tắt tiếng Anh (hợp ngữ) để thực hiện tính toán."
+        ],
+        answer: 1,
+        explain: "Đáp án B: Theo SGK Tin học 10 tr. 86: Ngôn ngữ lập trình bậc cao có các câu lệnh được viết gần với ngôn ngữ tự nhiên giúp người lập trình dễ đọc, dễ hiểu. Máy tính không thể trực tiếp hiểu ngôn ngữ bậc cao mà phải thông qua chương trình dịch."
+      },
+      {
+        q: "Tác giả sáng tạo ra ngôn ngữ lập trình Python là ai và ra mắt lần đầu vào năm nào?",
+        options: [
+          "Dennis Ritchie, ra mắt năm 1972.",
+          "James Gosling, ra mắt năm 1995.",
+          "Guido van Rossum, ra mắt năm 1991.",
+          "Bjarne Stroustrup, ra mắt năm 1983."
+        ],
+        answer: 2,
+        explain: "Đáp án C: Theo SGK Tin học 10 tr. 87: Python được tạo ra bởi Guido van Rossum (người Hà Lan) và ra mắt lần đầu tiên vào năm 1991."
+      },
+      {
+        q: "Trong môi trường IDLE của Python, dấu nhắc chính ở chế độ gõ lệnh trực tiếp có dạng kí hiệu nào?",
+        options: [">>>", "<<<", "...", "--->"],
+        answer: 0,
+        explain: "Đáp án A: Theo SGK Tin học 10 tr. 87: Dấu nhắc chính trong màn hình tương tác lệnh trực tiếp của Python có dạng >>>."
+      },
+      {
+        q: "Để mở cửa sổ soạn thảo chương trình mới trong môi trường Python IDLE, người dùng thực hiện thao tác nào sau đây?",
+        options: [
+          "Chọn File -> Save As.",
+          "Chọn File -> New File.",
+          "Chọn Edit -> Cut.",
+          "Chọn Run -> Run Module."
+        ],
+        answer: 1,
+        explain: "Đáp án B: Theo SGK Tin học 10 tr. 88: Để mở cửa sổ soạn thảo chương trình mới, từ cửa sổ làm việc IDLE chọn File -> New File."
+      },
+      {
+        q: "Tệp chương trình Python khi lưu lại mặc định có phần mở rộng (đuôi tệp) là gì?",
+        options: [".doc", ".pas", ".cpp", ".py"],
+        answer: 3,
+        explain: "Đáp án D: Theo SGK Tin học 10 tr. 88: Tệp chương trình Python lưu trên đĩa mặc định có đuôi mở rộng là .py."
+      },
+      {
+        q: "Trong môi trường Python, câu lệnh print(12 + 8, \"Kết quả\") khi thực thi sẽ xuất ra màn hình kết quả nào dưới đây?",
+        options: ["12 + 8 Kết quả", "20Kết quả", "20 Kết quả", "12 + 8Kết quả"],
+        answer: 2,
+        explain: "Đáp án C: Theo SGK Tin học 10 tr. 89: Lệnh print(12 + 8, \"Kết quả\") sẽ tự động tính biểu thức 12 + 8 = 20, sau đó in giá trị 20 và chuỗi \"Kết quả\", phân cách mặc định bởi 1 dấu cách => \"20 Kết quả\"."
+      },
+      {
+        q: "Phép toán chia / trong Python có đặc điểm nào sau đây về kiểu dữ liệu của kết quả trả về?",
+        options: [
+          "Luôn trả về kết quả là một số nguyên.",
+          "Luôn trả về kết quả là một số thực.",
+          "Trả về số nguyên nếu phép chia chia hết, trả về số thực nếu phép chia có dư.",
+          "Luôn trả về xâu ký tự biểu diễn kết quả phép chia."
+        ],
+        answer: 1,
+        explain: "Đáp án B: Theo SGK Tin học 10 tr. 88 và SGV tr. 91: Trong Python, phép toán chia / luôn trả về kết quả là kiểu số thực (float), ví dụ 10/2 trả về 5.0."
+      },
+      {
+        q: "Để tính biểu thức toán học P = 5³ + [17 / 4] (trong đó [17 / 4] là phần nguyên của phép chia 17 cho 4) và in kết quả ra màn hình trong Python, câu lệnh nào sau đây là đúng?",
+        options: [
+          "print(5^3 + 17/4)",
+          "print(5**3 + 17//4)",
+          "print(5*3 + 17%4)",
+          "print(5**3 + 17%4)"
+        ],
+        answer: 1,
+        explain: "Đáp án B: Theo SGK Tin học 10 tr. 88: Trong Python, phép tính lũy thừa 5³ biểu diễn là 5**3, phép chia lấy phần nguyên [17 / 4] biểu diễn là 17//4. Do đó câu lệnh đúng là print(5**3 + 17//4)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Khi tìm hiểu về các chế độ làm việc và kí hiệu quy ước trong môi trường lập trình Python IDLE, các phát biểu sau đây đúng hay sai?",
+        q: "Chế độ gõ lệnh trực tiếp cho phép người dùng gõ từng câu lệnh sau dấu nhắc >>> và nhận ngay kết quả sau khi nhấn Enter.",
+        answer: true,
+        explain: "Đúng: Chế độ trực tiếp nhận lệnh sau dấu nhắc >>> và thực thi ngay khi nhấn Enter (SGK tr. 87)."
+      },
+      {
+        context: "Khi tìm hiểu về các chế độ làm việc và kí hiệu quy ước trong môi trường lập trình Python IDLE, các phát biểu sau đây đúng hay sai?",
+        q: "Dấu nhắc >>> trong cửa sổ tương tác của Python chính là con trỏ soạn thảo của màn hình viết chương trình.",
+        answer: false,
+        explain: "Sai: SGV tr. 90 lưu ý giáo viên cần nhấn mạnh: Dấu nhắc >>> không phải là con trỏ soạn thảo chương trình."
+      },
+      {
+        context: "Khi tìm hiểu về các chế độ làm việc và kí hiệu quy ước trong môi trường lập trình Python IDLE, các phát biểu sau đây đúng hay sai?",
+        q: "Để lưu tệp chương trình trong cửa sổ soạn thảo, người dùng có thể sử dụng tổ hợp phím tắt Ctrl + S.",
+        answer: true,
+        explain: "Đúng: Tổ hợp phím Ctrl + S dùng để lưu tệp trong cửa sổ soạn thảo (SGK tr. 88)."
+      },
+      {
+        context: "Khi tìm hiểu về các chế độ làm việc và kí hiệu quy ước trong môi trường lập trình Python IDLE, các phát biểu sau đây đúng hay sai?",
+        q: "Kí hiệu # được dùng để đánh dấu bắt đầu của dòng chú thích, Python sẽ bỏ qua và không thực thi nội dung sau kí hiệu này trên dòng đó.",
+        answer: true,
+        explain: "Đúng: Kí hiệu # bắt đầu dòng chú thích, Python bỏ qua không thực hiện nội dung sau dấu # (SGK tr. 89)."
+      },
+      {
+        context: "Cho các câu lệnh và biểu thức được thực hiện trong môi trường Python. Hãy xác định tính Đúng/Sai của các phát biểu sau:",
+        q: "Lệnh print(\"Tin học\", 10) sẽ in ra màn hình chuỗi Tin học10 (các giá trị dính liền nhau, không có dấu cách ở giữa).",
+        answer: false,
+        explain: "Sai: Lệnh print(\"Tin học\", 10) in các giá trị phân cách nhau bởi 1 dấu cách mặc định, kết quả ra 'Tin học 10' (SGK tr. 89)."
+      },
+      {
+        context: "Cho các câu lệnh và biểu thức được thực hiện trong môi trường Python. Hãy xác định tính Đúng/Sai của các phát biểu sau:",
+        q: "Kết quả của phép toán 19 // 5 trong Python trả về giá trị số nguyên là 3.",
+        answer: true,
+        explain: "Đúng: Phép chia lấy phần nguyên 19 // 5 bằng 3 (SGK tr. 88)."
+      },
+      {
+        context: "Cho các câu lệnh và biểu thức được thực hiện trong môi trường Python. Hãy xác định tính Đúng/Sai của các phát biểu sau:",
+        q: "Lệnh print(10/2) sẽ xuất ra màn hình giá trị là 5 (kiểu số nguyên).",
+        answer: false,
+        explain: "Sai: Phép chia / trong Python luôn trả về số thực (float), nên 10/2 ra 5.0 chứ không phải 5 kiểu số nguyên (SGV tr. 91)."
+      },
+      {
+        context: "Cho các câu lệnh và biểu thức được thực hiện trong môi trường Python. Hãy xác định tính Đúng/Sai của các phát biểu sau:",
+        q: "Để thực thi một chương trình được viết trong cửa sổ soạn thảo Python, người dùng nhấn phím F5 hoặc chọn menu Run -> Run Module.",
+        answer: true,
+        explain: "Đúng: Phím F5 hoặc menu Run -> Run Module dùng để thực thi tệp chương trình trong cửa sổ soạn thảo (SGK tr. 88)."
+      }
+    ]
+  },
+  {
     id: "grade10assessment1",
     grade: "10",
     order: 101,
