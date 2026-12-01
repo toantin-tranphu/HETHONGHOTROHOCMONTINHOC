@@ -38,8 +38,18 @@ class ErrorBoundary extends React.Component<
   }
 }
 
-createRoot(document.getElementById('root')!).render(
-  <ErrorBoundary>
-    <App />
-  </ErrorBoundary>,
-);
+(window as unknown as {__clearBootTimer?: () => void}).__clearBootTimer?.();
+
+const rootEl = document.getElementById('root');
+if (rootEl) {
+  try {
+    createRoot(rootEl).render(
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>,
+    );
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Lỗi khởi chạy ứng dụng';
+    rootEl.textContent = `Không thể khởi chạy ứng dụng: ${msg}`;
+  }
+}

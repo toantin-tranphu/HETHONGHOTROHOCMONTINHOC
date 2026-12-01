@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hệ Thống Hỗ Trợ Môn Tin Học</title>
+    <meta name="description" content="Hệ thống ôn tập, thực hành và kiểm tra đánh giá môn Tin học THPT cho học sinh Khối 10, Khối 11 và Khối 12." />
+    <meta property="og:title" content="Hệ Thống Hỗ Trợ Môn Tin Học" />
+    <meta property="og:description" content="Hệ thống ôn tập, thực hành và kiểm tra đánh giá môn Tin học THPT cho học sinh Khối 10, Khối 11 và Khối 12." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-BOP-guZt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DoOM0-WR.css">
+  </head>
+  <body>
+    <div id="root">
+      <div
+        id="boot-fallback"
+        style="display:none;max-width:640px;margin:48px auto;padding:24px;font-family:system-ui,-apple-system,sans-serif;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;color:#182b49;line-height:1.6;"
+      >
+        <h1 style="margin:0 0 8px;font-size:20px;font-weight:700;">
+          Hệ Thống Hỗ Trợ Môn Tin Học
+        </h1>
+        <p id="boot-msg" style="margin:0 0 12px;font-size:14px;color:#475569;">
+          Trang web đang mở từ mã nguồn gốc chưa biên dịch trên GitHub Pages (nhánh <code>main</code> thư mục <code>/ (root)</code>).
+        </p>
+        <p id="boot-hint" style="margin:0 0 16px;font-size:14px;color:#475569;">
+          Vui lòng bấm nút bên dưới để mở bản đã biên dịch, hoặc vào GitHub <strong>Settings &rarr; Pages</strong> và chọn thư mục <strong><code>/docs</code></strong> (hoặc nguồn <strong>GitHub Actions</strong>).
+        </p>
+        <a
+          id="boot-docs-link"
+          href="./docs/"
+          style="display:inline-block;padding:10px 18px;background:#205b8d;color:#ffffff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:600;"
+        >
+          Mở ứng dụng (./docs/)
+        </a>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var baseDir = path.endsWith('/')
+          ? path
+          : path.endsWith('.html')
+            ? path.slice(0, path.lastIndexOf('/') + 1)
+            : path + '/';
+        var docsUrl = baseDir + 'docs/';
+        var linkEl = document.getElementById('boot-docs-link');
+        if (linkEl) linkEl.setAttribute('href', docsUrl);
+
+        var timer = setTimeout(function () {
+          var fallback = document.getElementById('boot-fallback');
+          if (!fallback) return;
+          var hasRawTsx = !!document.querySelector('script[src*="/src/main.tsx"]');
+          var isLocal =
+            window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1';
+          if (hasRawTsx && !isLocal) {
+            fetch(docsUrl + 'index.html', { method: 'HEAD' })
+              .then(function (res) {
+                if (res.ok) {
+                  window.location.replace(docsUrl);
+                } else {
+                  fallback.style.display = 'block';
+                }
+              })
+              .catch(function () {
+                fallback.style.display = 'block';
+              });
+          } else {
+            if (!hasRawTsx) {
+              var msgEl = document.getElementById('boot-msg');
+              var hintEl = document.getElementById('boot-hint');
+              if (msgEl) msgEl.textContent = 'Không thể tải tệp JavaScript của ứng dụng trên trình duyệt.';
+              if (hintEl) hintEl.textContent = 'Vui lòng tải lại trang (Ctrl+F5) hoặc kiểm tra lại đường dẫn triển khai.';
+              if (linkEl) linkEl.style.display = 'none';
+            }
+            fallback.style.display = 'block';
+          }
+        }, 1200);
+
+        window.__clearBootTimer = function () {
+          clearTimeout(timer);
+        };
+      })();
+    </script>
+  </body>
+</html>
+
