@@ -498,6 +498,782 @@ export const GRADE_10_LESSONS: LessonDefinition[] = [
     ]
   },
   {
+    id: "grade10lesson17",
+    grade: "10",
+    order: 17,
+    kicker: "Bài 17 · Tin học 10",
+    title: "Bài 17: Biến và lệnh gán",
+    subtitle: "Khối 10 · Chủ đề: Biến, lệnh gán, từ khóa, quy tắc đặt tên biến và các phép toán Python",
+    summary: "Khái niệm biến, cú pháp lệnh gán và gán đồng thời, từ khóa và quy tắc đặt tên biến, các phép toán số học (/, //, %, **) và xử lý xâu trong Python.",
+    essay:
+      "Câu 11 (Nhận biết): Em hãy nêu 3 quy tắc quan trọng khi đặt tên biến trong ngôn ngữ lập trình Python. Trong các tên biến sau, tên nào KHÔNG HỢP LỆ và giải thích rõ lý do: tin_hoc, 2024_tin, True?\n\n" +
+      "Câu 12 (Thông hiểu): Trình bày sự khác nhau về bản chất và kiểu dữ liệu kết quả giữa phép chia thông thường / và phép chia lấy phần nguyên // trong Python. Cho ví dụ minh họa kết quả của hai phép chia này với hai số nguyên cụ thể a = 14 và b = 4.\n\n" +
+      "Câu 13 (Vận dụng): Viết đoạn chương trình Python thực hiện các việc sau:\n" +
+      "- Khai báo/gán giá trị bán kính R = 6 của một hình tròn và hằng số pi = 3.14.\n" +
+      "- Sử dụng lệnh gán và phép toán thích hợp để tính chu vi C và diện tích S của hình tròn đó.\n" +
+      "- In kết quả chu vi C và diện tích S ra màn hình.",
+    essayAnswerGuide:
+      "• Câu 11 (Tự luận - Nhận biết):\n" +
+      "1. Quy tắc đặt tên biến: (1) Chỉ gồm chữ cái tiếng Anh, chữ số 0-9 và gạch dưới `_`; (2) Không bắt đầu bằng chữ số; (3) Không trùng từ khóa của Python.\n" +
+      "2. Nhận diện tên không hợp lệ:\n" +
+      "- `2024_tin`: KHÔNG HỢP LỆ vì bắt đầu bằng chữ số (số 2).\n" +
+      "- `True`: KHÔNG HỢP LỆ vì trùng với từ khóa `True` trong Python.\n" +
+      "- `tin_hoc`: HỢP LỆ.\n\n" +
+      "• Câu 12 (Tự luận - Thông hiểu):\n" +
+      "- Phép chia `/`: Thực hiện phép chia số học thông thường, kết quả trả về LUÔN LÀ KIỂU SỐ THỰC (float), kể cả khi chia hết.\n" +
+      "- Phép chia `//`: Thực hiện phép chia lấy phần nguyên (bỏ phần thập phân), kết quả trả về là KIỂU SỐ NGUYÊN (int) khi cả hai toán tử là số nguyên.\n" +
+      "Ví dụ với `a = 14` và `b = 4`:\n" +
+      "- `a / b` cho kết quả `3.5` (số thực).\n" +
+      "- `a // b` cho kết quả `3` (số nguyên).\n\n" +
+      "• Câu 13 (Tự luận - Vận dụng):\n" +
+      "Mã nguồn Python chuẩn:\n" +
+      "R = 6\n" +
+      "pi = 3.14\n" +
+      "C = 2 * pi * R\n" +
+      "S = pi * R**2\n" +
+      "print('Chu vi hình tròn C =', C)\n" +
+      "print('Diện tích hình tròn S =', S)\n" +
+      "Kết quả khi chạy chương trình:\n" +
+      "- Chu vi C = 37.68\n" +
+      "- Diện tích S = 113.04",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Khái niệm nào sau đây mô tả đúng nhất về biến trong ngôn ngữ lập trình Python?",
+        options: [
+          "Biến là đại lượng có giá trị cố định và không thể thay đổi trong suốt quá trình thực hiện chương trình.",
+          "Biến là tên của một vùng nhớ dùng để lưu trữ dữ liệu và giá trị của biến có thể thay đổi khi chạy chương trình.",
+          "Biến là các từ khóa đặc biệt được ngôn ngữ lập trình quy định sẵn để thực hiện các lệnh điều khiển.",
+          "Biến là biểu thức toán học chứa các phép toán số học dùng để tính toán giá trị của dữ liệu."
+        ],
+        answer: 1,
+        explain: "Đáp án B: Theo SGK Tin học 10 Bài 17 trang 91, 'Biến là tên của một vùng nhớ dùng để lưu trữ dữ liệu và giá trị của biến có thể thay đổi trong quá trình thực hiện chương trình'."
+      },
+      {
+        q: "Trong Python, cú pháp của lệnh gán đơn giản là gì?",
+        options: [
+          "<giá trị> = <biến>",
+          "<biến> := <giá trị>",
+          "<biến> = <giá trị>",
+          "<biến> == <giá trị>"
+        ],
+        answer: 2,
+        explain: "Đáp án C: Theo SGK trang 92 và SGV trang 94, cú pháp lệnh gán đơn giản trong Python là `<biến> = <giá trị>` hoặc `<biến> = <biểu thức>`. Dấu `=` là toán tử gán."
+      },
+      {
+        q: "Ký hiệu nào sau đây được dùng để thực hiện phép toán chia lấy phần dư trong Python?",
+        options: ["/", "//", "%", "**"],
+        answer: 2,
+        explain: "Đáp án C: Theo SGK trang 93-94, toán tử `%` thực hiện phép chia lấy phần dư. Phép `/` thực hiện chia số thực, `//` chia lấy phần nguyên, và `**` thực hiện phép lũy thừa."
+      },
+      {
+        q: "Quy tắc nào sau đây là BẮT BUỘC khi đặt tên biến trong Python?",
+        options: [
+          "Tên biến phải bắt đầu bằng một chữ số từ 0 đến 9.",
+          "Tên biến không được chứa ký tự gạch dưới _.",
+          "Tên biến không được trùng với các từ khóa của ngôn ngữ Python.",
+          "Tên biến không phân biệt chữ hoa và chữ thường."
+        ],
+        answer: 2,
+        explain: "Đáp án C: Theo SGK trang 92 và 95, quy tắc bắt buộc khi đặt tên biến là không được trùng với các từ khóa của ngôn ngữ lập trình. Các phương án A, B, D sai vì tên biến không được bắt đầu bằng chữ số và có phân biệt chữ hoa/thường."
+      },
+      {
+        q: "Phép toán lặp xâu ký tự s * n trong Python yêu cầu thừa số n phải thuộc kiểu dữ liệu nào?",
+        options: [
+          "Số thực",
+          "Số nguyên",
+          "Xâu ký tự",
+          "Kiểu logic (Boolean)"
+        ],
+        answer: 1,
+        explain: "Đáp án B: Theo SGK trang 94, phép lặp xâu `s * n` tạo ra xâu mới lặp lại `n` lần xâu `s`, trong đó thừa số `n` bắt buộc phải là một số nguyên."
+      },
+      {
+        q: "Trong các tên biến sau đây, tên biến nào là HỢP LỆ trong Python?",
+        options: ["10_hocsinh", "diem trungbinh", "_chieu_cao", "if"],
+        answer: 2,
+        explain: "Đáp án C: Tên biến `_chieu_cao` hợp lệ vì bắt đầu bằng dấu gạch dưới `_`. `10_hocsinh` sai vì bắt đầu bằng chữ số; `diem trungbinh` sai vì chứa khoảng trắng; `if` sai vì trùng từ khóa (SGK trang 92, 95)."
+      },
+      {
+        q: "Cho đoạn mã lệnh Python sau:\nx = 17\ny = x // 5\nz = x % 5\nSau khi thực thi đoạn lệnh trên, giá trị của các biến y và z lần lượt là bao nhiêu?",
+        options: [
+          "y = 3.4 và z = 2",
+          "y = 3 và z = 2",
+          "y = 2 và z = 3",
+          "y = 3 và z = 3.4"
+        ],
+        answer: 1,
+        explain: "Đáp án B: Ta có `17 // 5 = 3` (phép chia lấy thương nguyên) nên `y = 3`. Phép `17 % 5 = 2` (phép chia lấy phần dư) nên `z = 2` (SGK trang 93-94)."
+      },
+      {
+        q: "Cho đoạn mã lệnh Python thực hiện lệnh gán đồng thời như sau:\na = 5\nb = 10\na, b = b, a + b\nSau khi thực hiện đoạn lệnh trên, giá trị của biến a và b lần lượt bằng bao nhiêu?",
+        options: [
+          "a = 10 và b = 15",
+          "a = 5 và b = 10",
+          "a = 10 và b = 5",
+          "a = 15 và b = 10"
+        ],
+        answer: 0,
+        explain: "Đáp án A: Với lệnh gán đồng thời `a, b = b, a + b`, Python sẽ tính giá trị của biểu thức vế phải trước: `b = 10` và `a + b = 5 + 10 = 15`. Sau đó gán đồng thời cho `a` và `b`. Do đó `a = 10` và `b = 15` (SGK trang 92)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Xét các quy định về từ khóa và đặt tên biến trong ngôn ngữ lập trình Python. Các phát biểu sau đây đúng hay sai?",
+        q: "Tên biến có thể gồm các chữ cái tiếng Anh, các chữ số từ 0 đến 9 và ký tự gạch dưới _.",
+        answer: true,
+        explain: "Ý a) ĐÚNG: Tên biến gồm chữ cái, chữ số và gạch dưới (SGK T.92)."
+      },
+      {
+        context: "Xét các quy định về từ khóa và đặt tên biến trong ngôn ngữ lập trình Python. Các phát biểu sau đây đúng hay sai?",
+        q: "Ngôn ngữ Python không phân biệt chữ hoa và chữ thường khi đặt tên biến, ví dụ abc và ABC là cùng một biến.",
+        answer: false,
+        explain: "Ý b) SAI: Python CÓ phân biệt chữ hoa và chữ thường (SGK T.92)."
+      },
+      {
+        context: "Xét các quy định về từ khóa và đặt tên biến trong ngôn ngữ lập trình Python. Các phát biểu sau đây đúng hay sai?",
+        q: "Từ khóa là các từ được ngôn ngữ lập trình sử dụng cho mục đích riêng, người lập trình không được đặt tên biến trùng từ khóa.",
+        answer: true,
+        explain: "Ý c) ĐÚNG: Không được đặt tên biến trùng từ khóa (SGK T.95)."
+      },
+      {
+        context: "Xét các quy định về từ khóa và đặt tên biến trong ngôn ngữ lập trình Python. Các phát biểu sau đây đúng hay sai?",
+        q: "Trong Python, tất cả các từ khóa đều được viết toàn bộ bằng chữ cái thường.",
+        answer: false,
+        explain: "Ý d) SAI: Hầu hết từ khóa viết thường, nhưng có 3 từ khóa viết hoa chữ cái đầu là True, False, None (SGV T.94)."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện tính toán số học và xử lý xâu như sau. Các nhận định sau đây về đoạn chương trình trên đúng hay sai?",
+        code:
+          "a = 15\n" +
+          "b = 4\n" +
+          "c = a / b\n" +
+          "s = \"Tin\" + \"10\"",
+        q: "Biến c sẽ nhận giá trị là 3.75 và có kiểu dữ liệu là số thực.",
+        answer: true,
+        explain: "Ý a) ĐÚNG: Phép chia `/` luôn cho kết quả là số thực `15 / 4 = 3.75` (SGK T.94)."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện tính toán số học và xử lý xâu như sau. Các nhận định sau đây về đoạn chương trình trên đúng hay sai?",
+        code:
+          "a = 15\n" +
+          "b = 4\n" +
+          "c = a / b\n" +
+          "s = \"Tin\" + \"10\"",
+        q: "Phép toán \"Tin\" + \"10\" là phép cộng số học cho kết quả xâu s là \"Tin10\".",
+        answer: false,
+        explain: "Ý b) SAI: Phép `+` trên hai xâu là phép nối xâu ký tự, không phải phép cộng số học (SGK T.94)."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện tính toán số học và xử lý xâu như sau. Các nhận định sau đây về đoạn chương trình trên đúng hay sai?",
+        code:
+          "a = 15\n" +
+          "b = 4\n" +
+          "c = a / b\n" +
+          "s = \"Tin\" + \"10\"",
+        q: "Nếu thay lệnh c = a / b bằng c = a // b thì giá trị của c bằng 3.",
+        answer: true,
+        explain: "Ý c) ĐÚNG: `15 // 4 = 3` (chia lấy thương nguyên) (SGK T.93)."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện tính toán số học và xử lý xâu như sau. Các nhận định sau đây về đoạn chương trình trên đúng hay sai?",
+        code:
+          "a = 15\n" +
+          "b = 4\n" +
+          "c = a / b\n" +
+          "s = \"Tin\" + \"10\"",
+        q: "Biểu thức a ** 2 // b sẽ cho kết quả bằng 56.",
+        answer: true,
+        explain: "Ý d) ĐÚNG: Lũy thừa thực hiện trước: `15 ** 2 = 225`. Sau đó `225 // 4 = 56` (SGK T.94)."
+      }
+    ]
+  },
+  {
+    id: "grade10lesson18",
+    grade: "10",
+    order: 18,
+    kicker: "Bài 18 · Tin học 10",
+    title: "Bài 18: Các lệnh vào ra đơn giản",
+    subtitle: "Khối 10 · Chủ đề 5: Lệnh input(), print(), type() và chuyển đổi kiểu dữ liệu trong Python",
+    summary: "Lệnh vào input(), lệnh ra print(), nhận biết kiểu dữ liệu với type(), các kiểu dữ liệu cơ bản (int, float, str, bool) và chuyển đổi kiểu dữ liệu.",
+    essay:
+      "Câu 1 (Mức độ: Nhận biết - 1,0 điểm): Hãy trình bày cú pháp và chức năng của lệnh input() và lệnh print() trong ngôn ngữ lập trình Python. Dữ liệu thu nhận trực tiếp từ lệnh input() mặc định thuộc kiểu dữ liệu nào?\n\n" +
+      "Câu 2 (Mức độ: Thông hiểu - 1,0 điểm): Giải thích tại sao khi muốn nhập một số nguyên hoặc số thực từ bàn phím để tính toán, chúng ta không thể sử dụng đơn thuần lệnh x = input(\"Nhập x: \") mà phải viết x = int(input(\"Nhập x: \")) hoặc x = float(input(\"Nhập x: \"))? Cho ví dụ minh họa về lỗi xảy ra nếu không thực hiện chuyển kiểu.\n\n" +
+      "Câu 3 (Mức độ: Vận dụng - 1,0 điểm): Viết chương trình Python nhập từ bàn phím chiều dài a và chiều rộng b của một hình chữ nhật (với a, b là các số thực dương). Tính và in ra màn hình chu vi và diện tích của hình chữ nhật đó kèm theo dòng thông báo rõ ràng.",
+    essayAnswerGuide:
+      "• Câu 1 (1,0 đ):\n" +
+      "- Lệnh print(): Cú pháp print(giá_trị_1, giá_trị_2, ...). Chức năng: Đưa dữ liệu ra thiết bị ra chuẩn (màn hình), cho phép in nhiều giá trị khác kiểu và in biểu thức (0,35đ).\n" +
+      "- Lệnh input(): Cú pháp <biến> = input(<Dòng thông báo>). Chức năng: Nhập dữ liệu từ bàn phím (0,35đ).\n" +
+      "- Bản chất dữ liệu: Dữ liệu thu nhận từ lệnh input() luôn là xâu ký tự (kiểu str) (0,30đ).\n\n" +
+      "• Câu 2 (1,0 đ):\n" +
+      "- Giải thích: Vì kết quả của lệnh input() luôn là xâu ký tự (str). Nếu không dùng int() hoặc float() để chuyển đổi kiểu dữ liệu thì biến sẽ lưu trữ xâu ký tự, dẫn đến các phép toán số học (+, *) bị hiểu nhầm thành phép xử lý xâu hoặc gây ra lỗi (0,5đ).\n" +
+      "- Ví dụ: Nếu nhập a = 5, b = 3 qua input(), lệnh print(a + b) sẽ ghép xâu cho kết quả '53'. Khi dùng a = int(input()) và b = int(input()), lệnh print(a + b) mới thực hiện phép cộng số học cho kết quả là 8 (0,5đ).\n\n" +
+      "• Câu 3 (1,0 đ):\n" +
+      "- Đoạn mã nguồn Python hoàn chỉnh:\n" +
+      "a = float(input(\"Nhập chiều dài: \"))\n" +
+      "b = float(input(\"Nhập chiều rộng: \")) (0,4đ)\n" +
+      "cv = (a + b) * 2\n" +
+      "dt = a * b (0,3đ)\n" +
+      "print(\"Chu vi hình chữ nhật là:\", cv)\n" +
+      "print(\"Diện tích hình chữ nhật là:\", dt) (0,3đ)",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Lệnh print() trong ngôn ngữ lập trình Python có chức năng nào sau đây?",
+        options: [
+          "Nhập dữ liệu từ bàn phím vào chương trình.",
+          "Chuyển đổi dữ liệu sang kiểu số nguyên.",
+          "Đưa dữ liệu ra thiết bị vào chuẩn.",
+          "Đưa dữ liệu ra thiết bị ra chuẩn, thường là màn hình."
+        ],
+        answer: 3,
+        explain: "Đáp án D: Theo SGK Tin học 10 tr.97 và SGV tr.96, lệnh print() có chức năng đưa dữ liệu ra thiết bị ra chuẩn, thường là màn hình."
+      },
+      {
+        q: "Kết quả của lệnh nhập dữ liệu input() trong Python luôn trả về dữ liệu thuộc kiểu nào?",
+        options: [
+          "Kiểu số nguyên (int).",
+          "Kiểu xâu ký tự (str).",
+          "Kiểu số thực (float).",
+          "Kiểu lôgic (bool)."
+        ],
+        answer: 1,
+        explain: "Đáp án B: SGK Tin học 10 tr.97 khẳng định: Lệnh input() nhập dữ liệu từ bàn phím và 'cho kết quả là một xâu kí tự' (kiểu str)."
+      },
+      {
+        q: "Trong Python, câu lệnh nào sau đây được sử dụng để nhận biết kiểu dữ liệu của biến hoặc giá trị?",
+        options: ["input()", "print()", "type()", "str()"],
+        answer: 2,
+        explain: "Đáp án C: SGK Tin học 10 tr.98 nêu rõ: 'Lệnh type() dùng để nhận biết kiểu dữ liệu của biến trong Python'."
+      },
+      {
+        q: "Kiểu dữ liệu lôgic trong Python chỉ nhận hai giá trị True hoặc False có tên kiểu là gì?",
+        options: ["bool", "boolean", "logic", "str"],
+        answer: 0,
+        explain: "Đáp án A: SGK Tin học 10 tr.98 quy định tên kiểu dữ liệu lôgic trong Python là 'bool', nhận hai giá trị True hoặc False."
+      },
+      {
+        q: "Để nhập dữ liệu từ bàn phím và chuyển ngay sang kiểu số nguyên cho biến n, cú pháp nào sau đây là đúng?",
+        options: [
+          "n = input(int(\"Nhập n: \"))",
+          "n = int(input(\"Nhập n: \"))",
+          "n = float(input(\"Nhập n: \"))",
+          "n = int(\"Nhập n: \")"
+        ],
+        answer: 1,
+        explain: "Đáp án B: SGK Tin học 10 tr.100 hướng dẫn cú pháp nhập số nguyên: <biến> = int(input(<Dòng thông báo>))."
+      },
+      {
+        q: "Cho lệnh Python sau: int(\"10.35\"). Phát biểu nào sau đây phản ánh đúng kết quả thực thi lệnh trên?",
+        options: [
+          "Trả về số nguyên 10.",
+          "Trả về số nguyên 10.35.",
+          "Trả về xâu ký tự \"10.35\".",
+          "Chương trình báo lỗi ValueError vì lệnh int() không chuyển đổi được xâu chứa số thực."
+        ],
+        answer: 3,
+        explain: "Đáp án D: SGK Tin học 10 tr.99 nhấn mạnh: Lệnh int() chỉ chuyển đổi được xâu chứa số nguyên trực tiếp (như int(\"123\")), không chuyển đổi được xâu chứa số thực (như int(\"10.35\")) và sẽ báo lỗi ValueError."
+      },
+      {
+        q: "Học sinh viết đoạn lệnh Python để tính tổng hai số a và b như sau:\na = input(\"Nhập a: \")\nb = input(\"Nhập b: \")\nprint(a + b)\nNếu người dùng nhập lần lượt a = 12 và b = 35, kết quả hiển thị ra màn hình sẽ là:",
+        options: ["47", "1235", "'47'", "Báo lỗi cú pháp."],
+        answer: 1,
+        explain: "Đáp án B: Do input() trả về dữ liệu kiểu xâu '12' và '35', toán tử + thực hiện phép nối hai xâu thành '1235'. Khi in ra màn hình sẽ hiển thị 1235."
+      },
+      {
+        q: "Để viết chương trình nhập số nguyên x từ bàn phím, sau đó tính và in ra giá trị của biểu thức f(x) = x^10 + x^5 + 1, đoạn mã nguồn nào sau đây là đúng chuẩn?",
+        options: [
+          "x = input(\"Nhập x = \")\nf = x^10 + x^5 + 1\nprint(\"Giá trị hàm f = \", f)",
+          "x = int(input(\"Nhập x = \"))\nf = x**10 + x**5 + 1\nprint(\"Giá trị hàm f = \", f)",
+          "x = float(input(\"Nhập x = \"))\nf = x*10 + x*5 + 1\nprint(\"Giá trị hàm f = \", f)",
+          "x = int(input(\"Nhập x = \"))\nf = x10 + x5 + 1\nprint(\"Giá trị hàm f = \", f)"
+        ],
+        answer: 1,
+        explain: "Đáp án B: Trong Python, toán tử lũy thừa là **. Để tính x^10 + x^5 + 1 ta viết x**10 + x**5 + 1. Nhập số nguyên dùng int(input()). (SGK tr.100, PDF Bài tập tr.3)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Trong ngôn ngữ lập trình Python, cho các phát biểu sau về các câu lệnh vào ra đơn giản và kiểu dữ liệu:",
+        q: "Lệnh print() có thể in ra màn hình đồng thời nhiều dữ liệu thuộc các kiểu dữ liệu khác nhau.",
+        answer: true,
+        explain: "a) Đúng (SGK tr.97)."
+      },
+      {
+        context: "Trong ngôn ngữ lập trình Python, cho các phát biểu sau về các câu lệnh vào ra đơn giản và kiểu dữ liệu:",
+        q: "Kết quả trả về của câu lệnh type(10 > 3) là <class 'int'>.",
+        answer: false,
+        explain: "b) Sai vì 10 > 3 là phép so sánh trả về kiểu bool, nên type(10 > 3) cho <class 'bool'>."
+      },
+      {
+        context: "Trong ngôn ngữ lập trình Python, cho các phát biểu sau về các câu lệnh vào ra đơn giản và kiểu dữ liệu:",
+        q: "Khi sử dụng lệnh input(\"Nhập họ tên: \"), dòng thông báo \"Nhập họ tên: \" sẽ hiển thị ra màn hình để hướng dẫn người dùng.",
+        answer: true,
+        explain: "c) Đúng (SGK tr.97)."
+      },
+      {
+        context: "Trong ngôn ngữ lập trình Python, cho các phát biểu sau về các câu lệnh vào ra đơn giản và kiểu dữ liệu:",
+        q: "Một số kiểu dữ liệu cơ bản trong Python bao gồm: int (số nguyên), float (số thực), str (xâu ký tự) và bool (lôgic).",
+        answer: true,
+        explain: "d) Đúng (SGK tr.98)."
+      },
+      {
+        context: "Cho đoạn mã lệnh Python xử lý dữ liệu nhập từ bàn phím và chuyển đổi kiểu dữ liệu như sau. Xét tính Đúng/Sai của các khẳng định sau:",
+        code:
+          "x = int(\"150\")\n" +
+          "y = float(\"12.56\")\n" +
+          "z = str(12 + 34)",
+        q: "Biến x nhận giá trị là số nguyên 150 và thuộc kiểu dữ liệu int.",
+        answer: true,
+        explain: "a) Đúng."
+      },
+      {
+        context: "Cho đoạn mã lệnh Python xử lý dữ liệu nhập từ bàn phím và chuyển đổi kiểu dữ liệu như sau. Xét tính Đúng/Sai của các khẳng định sau:",
+        code:
+          "x = int(\"150\")\n" +
+          "y = float(\"12.56\")\n" +
+          "z = str(12 + 34)",
+        q: "Biến y nhận giá trị là số thực 12.56 và thuộc kiểu dữ liệu float.",
+        answer: true,
+        explain: "b) Đúng."
+      },
+      {
+        context: "Cho đoạn mã lệnh Python xử lý dữ liệu nhập từ bàn phím và chuyển đổi kiểu dữ liệu như sau. Xét tính Đúng/Sai của các khẳng định sau:",
+        code:
+          "x = int(\"150\")\n" +
+          "y = float(\"12.56\")\n" +
+          "z = str(12 + 34)",
+        q: "Biến z nhận giá trị là xâu ký tự '46' và thuộc kiểu dữ liệu str.",
+        answer: true,
+        explain: "c) Đúng (str(12+34) tính 12+34=46 rồi đổi sang xâu '46')."
+      },
+      {
+        context: "Cho đoạn mã lệnh Python xử lý dữ liệu nhập từ bàn phím và chuyển đổi kiểu dữ liệu như sau. Xét tính Đúng/Sai của các khẳng định sau:",
+        code:
+          "x = int(\"150\")\n" +
+          "y = float(\"12.56\")\n" +
+          "z = str(12 + 34)",
+        q: "Nếu thay lệnh x = int(\"150\") bằng x = int(\"12+45\") thì lệnh vẫn thực hiện bình thường và gán x = 57.",
+        answer: false,
+        explain: "d) Sai vì int(\"12+45\") bị lỗi ValueError do int() không tính biểu thức dạng xâu (SGK tr.99)."
+      }
+    ]
+  },
+  {
+    id: "grade10lesson19",
+    grade: "10",
+    order: 19,
+    kicker: "Bài 19 · Tin học 10",
+    title: "Bài 19: Câu lệnh điều kiện if",
+    subtitle: "Khối 10 · Chủ đề 5: Biểu thức lôgic, kiểu bool, câu lệnh if và bài toán rẽ nhánh",
+    summary: "Biểu thức lôgic, kiểu dữ liệu bool, các phép so sánh/lôgic (and, or, not), câu lệnh if dạng thiếu/đủ, cú pháp lùi lề và bài toán rẽ nhánh.",
+    essay:
+      "Câu 1 (Mức độ: Nhận biết - 1,0 điểm): Em hãy trình bày cú pháp của câu lệnh điều kiện if dạng thiếu và dạng đủ trong ngôn ngữ lập trình Python. Nêu 2 quy tắc bắt buộc về mặt cú pháp khi viết khối lệnh rẽ nhánh trong Python.\n\n" +
+      "Câu 2 (Mức độ: Thông hiểu - 1,0 điểm): Cho đoạn chương trình Python sau:\n" +
+      "x = int(input(\"Nhập x: \"))\n" +
+      "y = int(input(\"Nhập y: \"))\n" +
+      "if x > y:\n" +
+      "    z = x - y\n" +
+      "else:\n" +
+      "    z = y - x\n" +
+      "print(z)\n" +
+      "Em hãy giải thích cơ chế hoạt động của đoạn chương trình trên khi thực hiện với hai trường hợp dữ liệu vào:\n" +
+      "• Trường hợp 1: Người dùng nhập x = 15, y = 8.\n" +
+      "• Trường hợp 2: Người dùng nhập x = 6, y = 10.\n" +
+      "Cho biết đoạn chương trình trên thực hiện công việc gì trong toán học?\n\n" +
+      "Câu 3 (Mức độ: Vận dụng - 1,0 điểm): Siêu thị bán cam có chính sách khuyến mại như sau: Nếu khối lượng cam mua dưới 5 kg thì giá bán là 12 000 đồng/kg; nếu khối lượng mua từ 5 kg trở lên thì giá bán giảm còn 10 000 đồng/kg. Em hãy viết chương trình Python nhập vào số lượng cam mua (tính theo kg, có thể là số thực) và tính tổng số tiền phải trả, sau đó in kết quả ra màn hình.",
+    essayAnswerGuide:
+      "Câu 1 (1,0 điểm):\n" +
+      "• Cú pháp dạng thiếu:\n" +
+      "if <điều kiện>:\n" +
+      "    <khối lệnh> (0,25đ)\n" +
+      "• Cú pháp dạng đủ:\n" +
+      "if <điều kiện>:\n" +
+      "    <khối lệnh 1>\n" +
+      "else:\n" +
+      "    <khối lệnh 2> (0,25đ)\n" +
+      "• 2 Quy tắc cú pháp bắt buộc (0,5đ):\n" +
+      "  1. Sau <điều kiện> và sau từ khóa else bắt buộc phải có dấu hai chấm \":\".\n" +
+      "  2. Khối lệnh rẽ nhánh phải được viết lùi vào (thụt lề mặc định 1 tab hoặc 4 dấu cách) và thẳng hàng nhau.\n\n" +
+      "Câu 2 (1,0 điểm):\n" +
+      "• Trường hợp 1 (x = 15, y = 8): Điều kiện x > y (15 > 8) là True. Chương trình thực hiện z = 15 - 8 = 7 và in ra: 7. (0,35đ)\n" +
+      "• Trường hợp 2 (x = 6, y = 10): Điều kiện x > y (6 > 10) là False. Chương trình chuyển sang khối else thực hiện z = 10 - 6 = 4 và in ra: 4. (0,35đ)\n" +
+      "• Ý nghĩa toán học: Đoạn chương trình tính và in ra giá trị tuyệt đối của hiệu hai số |x - y|. (0,30đ)\n\n" +
+      "Câu 3 (1,0 điểm):\n" +
+      "Đoạn mã chương trình Python hoàn chỉnh (1,0đ):\n" +
+      "c = float(input(\"Nhập khối lượng cam đã mua (kg): \"))\n" +
+      "if c < 5:\n" +
+      "    t = c * 12000\n" +
+      "else:\n" +
+      "    t = c * 10000\n" +
+      "print(\"Số tiền phải trả là:\", t, \"đồng\")\n" +
+      "• Nhập đúng kiểu dữ liệu float cho khối lượng c: (0,25đ)\n" +
+      "• Viết đúng cấu trúc rẽ nhánh if c < 5: và else:: (0,50đ)\n" +
+      "• Tính đúng công thức tiền t và in kết quả chuẩn: (0,25đ)",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Biểu thức lôgic là biểu thức như thế nào trong ngôn ngữ lập trình Python?.",
+        options: [
+          "Biểu thức chỉ nhận giá trị là các số nguyên hoặc số thực.",
+          "Biểu thức chỉ nhận một trong hai giá trị True (đúng) hoặc False (sai).",
+          "Biểu thức trả về một xâu ký tự mô tả kết quả tính toán.",
+          "Biểu thức thực hiện các phép toán đại số cơ bản như cộng, trừ, nhân, chia."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 tr.101 & PDF Bài 19 p.2: Biểu thức lôgic là biểu thức chỉ nhận giá trị True (đúng) hoặc False (sai)."
+      },
+      {
+        q: "Giá trị của các biểu thức lôgic trong Python thuộc kiểu dữ liệu nào?.",
+        options: ["Kiểu int.", "Kiểu float.", "Kiểu str.", "Kiểu bool."],
+        answer: 3,
+        explain: "Đáp án D. Theo SGK Tin học 10 tr.102: Giá trị của các biểu thức lôgic thuộc kiểu dữ liệu bool (kiểu lôgic)."
+      },
+      {
+        q: "Trong ngôn ngữ Python, phép toán so sánh \"bằng nhau\" được biểu diễn bằng ký hiệu nào?.",
+        options: ["=.", "==.", ":=.", "!=."],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 tr.101 (Bảng các phép so sánh): Phép toán so sánh bằng nhau trong Python được viết là ==. Ký hiệu = là phép gán."
+      },
+      {
+        q: "Trong câu lệnh điều kiện dạng thiếu if <điều kiện>:, ngay sau <điều kiện> bắt buộc phải có ký tự nào?.",
+        options: [
+          "Dấu chấm phẩy (;).",
+          "Dấu hai chấm (:).",
+          "Dấu phẩy (,).",
+          "Dấu chấm (.)."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 tr.102 & SGV tr.99: Ngay sau <điều kiện> trong câu lệnh if bắt buộc phải có dấu hai chấm \":\"."
+      },
+      {
+        q: "Theo quy tắc cú pháp của Python, các khối lệnh rẽ nhánh nằm sau dấu hai chấm \":\" của câu lệnh if cần được viết như thế nào?.",
+        options: [
+          "Viết thẳng lề trái cùng hàng với từ khóa if.",
+          "Lùi vào và thẳng hàng với nhau, mặc định là 1 tab hoặc 4 dấu cách.",
+          "Đặt hoàn toàn trong cặp dấu ngoặc nhọn { }.",
+          "Đặt hoàn toàn trong cặp dấu ngoặc đơn ( )."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 tr.102-103: Khối lệnh trong Python sau dấu hai chấm \":\" đều cần viết lùi vào và thẳng hàng, mặc định 1 tab hoặc 4 dấu cách."
+      },
+      {
+        q: "Cho đoạn lệnh Python:\nx = 10\ny = 5\nb = x < 11 and y > 5\nGiá trị của biến lôgic b thu được là gì?.",
+        options: ["True.", "False.", "None.", "Error."],
+        answer: 1,
+        explain: "Đáp án B. Với x = 10, y = 5: Ta có x < 11 (10 < 11) -> True; y > 5 (5 > 5) -> False. Theo bảng phép toán and: True and False cho kết quả False."
+      },
+      {
+        q: "Cho đoạn chương trình Python sau:\nk = 4\nif k % 2 == 0:\n    print(\"Số chẵn\")\nelse:\n    print(\"Số lẻ\")\nKết quả in ra màn hình khi chạy đoạn chương trình trên là gì?.",
+        options: [
+          "Số lẻ.",
+          "Số chẵn.",
+          "Bạn nhập sai rồi.",
+          "Chương trình báo lỗi cú pháp."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Biến k = 4. Phép toán k % 2 trả về 4 % 2 = 0, do đó biểu thức k % 2 == 0 nhận giá trị True. Khối lệnh sau if được thực thi và in ra \"Số chẵn\"."
+      },
+      {
+        q: "Để biểu diễn điều kiện \"Số nguyên x nằm trong khoảng từ 0 đến 10\" (tức 0 < x < 10) dưới dạng biểu thức lôgic chuẩn trong Python, cách viết nào sau đây là đúng?.",
+        options: [
+          "0 < x < 10.",
+          "x > 0 and x < 10.",
+          "x > 0 or x < 10.",
+          "x >= 0 and x <= 10."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 tr.104 (Luyện tập 1a): Để biểu diễn số x nằm trong khoảng (0; 10), ta phải viết x > 0 and x < 10."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Cho các phát biểu về biểu thức lôgic, kiểu dữ liệu lôgic và các phép toán lôgic trong ngôn ngữ lập trình Python.",
+        q: "Biểu thức lôgic đơn giản nhất là các biểu thức so sánh số hoặc xâu ký tự.",
+        answer: true,
+        explain: "a) Đúng."
+      },
+      {
+        context: "Cho các phát biểu về biểu thức lôgic, kiểu dữ liệu lôgic và các phép toán lôgic trong ngôn ngữ lập trình Python.",
+        q: "Phép toán lôgic and chỉ trả về giá trị True khi cả hai biểu thức thành phần đều nhận giá trị True.",
+        answer: true,
+        explain: "b) Đúng."
+      },
+      {
+        context: "Cho các phát biểu về biểu thức lôgic, kiểu dữ liệu lôgic và các phép toán lôgic trong ngôn ngữ lập trình Python.",
+        q: "Phép toán lôgic not nhận giá trị True khi biểu thức được phủ định có giá trị True.",
+        answer: false,
+        explain: "c) Sai vì phép toán not là phép phủ định: not True -> False, not False -> True. Phát biểu c ghi 'not nhận giá trị True khi biểu thức có giá trị True' là sai."
+      },
+      {
+        context: "Cho các phát biểu về biểu thức lôgic, kiểu dữ liệu lôgic và các phép toán lôgic trong ngôn ngữ lập trình Python.",
+        q: "Trong Python, phép so sánh \"khác nhau\" giữa hai giá trị được viết là !=.",
+        answer: true,
+        explain: "d) Đúng."
+      },
+      {
+        context: "Cho đoạn chương trình Python dùng để kiểm tra một số nguyên a nhập từ bàn phím. Xét tính Đúng/Sai của các phát biểu sau về đoạn chương trình trên.",
+        code:
+          "a = int(input(\"Nhập số nguyên a: \"))\n" +
+          "if a > 0:\n" +
+          "    print(\"Số dương\")\n" +
+          "else:\n" +
+          "    if a < 0:\n" +
+          "        print(\"Số âm\")\n" +
+          "    else:\n" +
+          "        print(\"Số bằng 0\")",
+        q: "Đoạn chương trình trên sử dụng cấu trúc rẽ nhánh if...else lồng nhau để phân loại 3 trường hợp của số a.",
+        answer: true,
+        explain: "a) Đúng."
+      },
+      {
+        context: "Cho đoạn chương trình Python dùng để kiểm tra một số nguyên a nhập từ bàn phím. Xét tính Đúng/Sai của các phát biểu sau về đoạn chương trình trên.",
+        code:
+          "a = int(input(\"Nhập số nguyên a: \"))\n" +
+          "if a > 0:\n" +
+          "    print(\"Số dương\")\n" +
+          "else:\n" +
+          "    if a < 0:\n" +
+          "        print(\"Số âm\")\n" +
+          "    else:\n" +
+          "        print(\"Số bằng 0\")",
+        q: "Nếu người dùng nhập a = 0, chương trình sẽ in ra màn hình dòng chữ \"Số dương\".",
+        answer: false,
+        explain: "b) Sai vì khi a = 0, điều kiện a > 0 là False -> nhảy sang else -> điều kiện a < 0 là False -> nhảy sang else của khối lồng -> in ra 'Số bằng 0'."
+      },
+      {
+        context: "Cho đoạn chương trình Python dùng để kiểm tra một số nguyên a nhập từ bàn phím. Xét tính Đúng/Sai của các phát biểu sau về đoạn chương trình trên.",
+        code:
+          "a = int(input(\"Nhập số nguyên a: \"))\n" +
+          "if a > 0:\n" +
+          "    print(\"Số dương\")\n" +
+          "else:\n" +
+          "    if a < 0:\n" +
+          "        print(\"Số âm\")\n" +
+          "    else:\n" +
+          "        print(\"Số bằng 0\")",
+        q: "Từ khóa if và else ở cùng cấp độ rẽ nhánh phải được viết thẳng lề trái với nhau.",
+        answer: true,
+        explain: "c) Đúng."
+      },
+      {
+        context: "Cho đoạn chương trình Python dùng để kiểm tra một số nguyên a nhập từ bàn phím. Xét tính Đúng/Sai của các phát biểu sau về đoạn chương trình trên.",
+        code:
+          "a = int(input(\"Nhập số nguyên a: \"))\n" +
+          "if a > 0:\n" +
+          "    print(\"Số dương\")\n" +
+          "else:\n" +
+          "    if a < 0:\n" +
+          "        print(\"Số âm\")\n" +
+          "    else:\n" +
+          "        print(\"Số bằng 0\")",
+        q: "Nếu viết dòng lệnh print(\"Số âm\") thẳng lề trái với từ khóa if a < 0:, Python sẽ báo lỗi thụt lề (IndentationError).",
+        answer: true,
+        explain: "d) Đúng."
+      }
+    ]
+  },
+  {
+    id: "grade10lesson20",
+    grade: "10",
+    order: 20,
+    kicker: "Bài 20 · Tin học 10",
+    title: "Bài 20: Câu lệnh lặp for",
+    subtitle: "Khối 10 · Chủ đề 5: Vòng lặp với số lần biết trước for, hàm range() và bài toán lặp",
+    summary: "Cú pháp câu lệnh lặp for, hàm range(n) và range(start, stop), quy tắc thụt lề khối lệnh lặp và các bài toán lặp cơ bản.",
+    essay:
+      "Câu 1 (Mức độ: Nhận biết): Em hãy nêu cú pháp chuẩn của câu lệnh lặp for với hàm range() trong Python (dạng 1 tham số) và giải thích rõ ý nghĩa của biến lặp, vùng giá trị do range(n) tạo ra cũng như quy định về khối lệnh lặp.\n\n" +
+      "Câu 2 (Mức độ: Thông hiểu): Cho hai câu lệnh range() sau trong Python:\n" +
+      "1) range(1, 51)\n" +
+      "2) range(0, 15)\n" +
+      "Hãy xác định vùng giá trị (dãy các số nguyên) cụ thể được tạo ra bởi mỗi câu lệnh trên và tính số lượng phần tử có trong từng vùng giá trị đó.\n\n" +
+      "Câu 3 (Mức độ: Vận dụng): Viết đoạn chương trình Python nhập từ bàn phím một số tự nhiên n và sử dụng vòng lặp for để tính và in ra màn hình kết quả tích:\n" +
+      "P = 1 × 2 × 3 × ... × n\n" +
+      "(Giả thiết n >= 1).",
+    essayAnswerGuide:
+      "Câu 1 (1,0 điểm):\n" +
+      "• Cú pháp chuẩn (0,25đ):\n" +
+      "for <biến lặp> in range(n):\n" +
+      "    <khối lệnh lặp>\n" +
+      "• Ý nghĩa biến lặp & range(n) (0,5đ): Ở mỗi vòng lặp, biến lặp tự động nhận lần lượt các giá trị nguyên trong vùng giá trị do range(n) tạo ra. Hàm range(n) trả về vùng giá trị gồm n số nguyên từ 0 đến n - 1.\n" +
+      "• Quy định khối lệnh (0,25đ): Khối lệnh lặp phải thụt lề lùi vào (1 tab hoặc 4 dấu cách) so với dòng lệnh for và có dấu hai chấm (:) ở cuối dòng for.\n\n" +
+      "Câu 2 (1,0 điểm):\n" +
+      "• Ý 1 - range(1, 51) (0,5đ): Vùng giá trị gồm các số nguyên liên tiếp từ 1 đến 50 (1, 2, 3, ..., 50). Số lượng phần tử là 50.\n" +
+      "• Ý 2 - range(0, 15) (0,5đ): Vùng giá trị gồm các số nguyên liên tiếp từ 0 đến 14 (0, 1, 2, ..., 14). Số lượng phần tử là 15.\n\n" +
+      "Câu 3 (1,0 điểm):\n" +
+      "• Đoạn chương trình Python (0,75đ):\n" +
+      "n = int(input('Nhập số tự nhiên n: '))\n" +
+      "P = 1\n" +
+      "for k in range(1, n + 1):\n" +
+      "    P = P * k\n" +
+      "print(P)\n" +
+      "• Giải thích thuật toán (0,25đ): Khởi tạo P = 1. Vòng lặp for k in range(1, n + 1) cho k chạy từ 1 đến n. Tại mỗi bước nhân dồn P = P * k để thu được tích P = 1 × 2 × ... × n.",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Cú pháp chuẩn của câu lệnh lặp với số lần biết trước for trong ngôn ngữ lập trình Python là gì?.",
+        options: [
+          "for <biến lặp> in range(n)",
+          "for <biến lặp> in range(n): <khối lệnh lặp>",
+          "for <biến lặp> in range(n) <khối lệnh lặp>",
+          "for <biến lặp>: range(n) <khối lệnh lặp>"
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 trang 105, cú pháp chuẩn của câu lệnh lặp for với số lần biết trước trong Python là: for <biến lặp> in range(n): <khối lệnh lặp>. Cần lưu ý dấu hai chấm (:) ở cuối dòng lệnh for và khối lệnh lặp phải thụt lề."
+      },
+      {
+        q: "Trong Python, câu lệnh range(n) trả lại vùng giá trị gồm các số nguyên như thế nào?.",
+        options: [
+          "Gồm n số nguyên từ 1 đến n.",
+          "Gồm n số nguyên từ 0 đến n.",
+          "Gồm n số nguyên từ 0 đến n - 1.",
+          "Gồm n số nguyên từ 1 đến n - 1."
+        ],
+        answer: 2,
+        explain: "Đáp án C. Theo SGK Tin học 10 trang 105, hàm range(n) trả lại một vùng giá trị gồm n số nguyên bắt đầu từ 0 đến n - 1."
+      },
+      {
+        q: "Cú pháp của lệnh range(start, stop) trả lại vùng giá trị gồm các số nguyên liên tiếp trong khoảng nào?.",
+        options: [
+          "Từ start đến stop.",
+          "Từ start đến stop - 1.",
+          "Từ start + 1 đến stop.",
+          "Từ start + 1 đến stop - 1."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 trang 106, cú pháp range(start, stop) trả lại vùng giá trị gồm các số nguyên liên tiếp từ start đến stop - 1."
+      },
+      {
+        q: "Trong câu lệnh lặp for của Python, quy định bắt buộc đối với khối lệnh lặp nằm sau dấu hai chấm (:) là gì?.",
+        options: [
+          "Phải được đặt trong cặp ngoặc nhọn {}.",
+          "Phải được viết thụt lề (1 tab hoặc 4 dấu cách).",
+          "Phải được đặt trong cặp ngoặc đơn ().",
+          "Phải viết cùng hàng trên một dòng duy nhất với lệnh for."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 10 trang 105 và SGV trang 101, khối lệnh lặp nằm sau lệnh for bắt buộc phải thụt lề lùi vào (1 tab hoặc 4 dấu cách) để Python nhận diện khối lệnh thuộc vòng lặp."
+      },
+      {
+        q: "Trường hợp gọi lệnh range(start, stop) có hai tham số nhưng start >= stop thì kết quả vùng giá trị trả về là gì?.",
+        options: [
+          "Trả về vùng giá trị gồm duy nhất 1 số start.",
+          "Trả về vùng giá trị gồm các số âm.",
+          "Trả về vùng rỗng.",
+          "Chương trình báo lỗi cú pháp."
+        ],
+        answer: 2,
+        explain: "Đáp án C. Theo SGK Tin học 10 trang 106 và SGV trang 102, trường hợp gọi lệnh dạng range(start, stop) mà start >= stop (ví dụ range(100, 1)) thì kết quả trả về là một vùng rỗng."
+      },
+      {
+        q: "Để biểu diễn dãy các số nguyên liên tiếp 5, 6, 7, 8, 9, 10 bằng câu lệnh range(), cách viết nào sau đây là đúng?.",
+        options: [
+          "range(5, 10)",
+          "range(5, 11)",
+          "range(6, 10)",
+          "range(6, 11)"
+        ],
+        answer: 1,
+        explain: "Đáp án B. Dãy các số nguyên 5, 6, 7, 8, 9, 10 bắt đầu từ start = 5 và kết thúc ở 10. Do cận trên của range(start, stop) lấy đến stop - 1 nên stop phải là 10 + 1 = 11. Vậy cú pháp đúng là range(5, 11)."
+      },
+      {
+        q: "Cho đoạn chương trình Python sau:\nfor k in range(3, 10):\n    print(k, end = \" \")\nKết quả in ra màn hình của đoạn chương trình trên là gì?.",
+        options: [
+          "3 4 5 6 7 8 9 10",
+          "3 4 5 6 7 8 9",
+          "4 5 6 7 8 9 10",
+          "0 1 2 3 4 5 6 7 8 9"
+        ],
+        answer: 1,
+        explain: "Đáp án B. Lệnh range(3, 10) tạo ra vùng giá trị gồm các số nguyên từ 3 đến 9 (3, 4, 5, 6, 7, 8, 9). Lệnh print(k, end = ' ') in các số trên cùng một hàng ngang cách nhau bởi dấu cách."
+      },
+      {
+        q: "Cho đoạn chương trình Python dùng để tính tổng các số tự nhiên chẵn nhỏ hơn n = 10 như sau:\nn = 10\nS = 0\nfor k in range(n):\n    if k % 2 == 0:\n        S = S + k\nprint(S)\nSau khi thực hiện xong đoạn chương trình trên, giá trị của biến S in ra màn hình là bao nhiêu?.",
+        options: ["30.", "25.", "20.", "12."],
+        answer: 2,
+        explain: "Đáp án C. Biến n = 10 nên range(n) tạo các giá trị k từ 0 đến 9. Điều kiện k % 2 == 0 lọc các số chẵn: 0, 2, 4, 6, 8. Biến S tích lũy tổng: S = 0 + 2 + 4 + 6 + 8 = 20 (Ví dụ 1, SGK trang 106)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Xét các phát biểu sau đây về cú pháp và ý nghĩa của câu lệnh lặp for và hàm range() trong ngôn ngữ lập trình Python:",
+        q: "Câu lệnh for trong Python được sử dụng để thực hiện cấu trúc lặp với số lần lặp biết trước.",
+        answer: true,
+        explain: "a) Đúng: Lệnh for được dùng cho cấu trúc lặp với số lần lặp biết trước."
+      },
+      {
+        context: "Xét các phát biểu sau đây về cú pháp và ý nghĩa của câu lệnh lặp for và hàm range() trong ngôn ngữ lập trình Python:",
+        q: "Trong câu lệnh for i in range(n):, biến lặp i sẽ nhận lần lượt các giá trị thực trong vùng giá trị của range(n).",
+        answer: false,
+        explain: "b) Sai: Biến lặp i nhận các giá trị số nguyên trong vùng range(n), không phải số thực."
+      },
+      {
+        context: "Xét các phát biểu sau đây về cú pháp và ý nghĩa của câu lệnh lặp for và hàm range() trong ngôn ngữ lập trình Python:",
+        q: "Hàm range(10) trả lại vùng giá trị gồm 10 số nguyên bắt đầu từ 0 đến 9.",
+        answer: true,
+        explain: "c) Đúng: range(10) gồm 10 số nguyên từ 0 đến 9."
+      },
+      {
+        context: "Xét các phát biểu sau đây về cú pháp và ý nghĩa của câu lệnh lặp for và hàm range() trong ngôn ngữ lập trình Python:",
+        q: "Cuối dòng lệnh chứa từ khóa for bắt buộc phải có dấu hai chấm (:).",
+        answer: true,
+        explain: "d) Đúng: Cuối dòng chứa lệnh for bắt buộc phải có dấu hai chấm (:)."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện đếm số ước số thực sự của số tự nhiên n = 20 (ước số thực sự của n là số tự nhiên k < n và là ước của n). Xét tính đúng/sai của các khẳng định sau về đoạn chương trình trên:",
+        code:
+          "n = 20\n" +
+          "count = 0\n" +
+          "for k in range(1, n):\n" +
+          "    if n % k == 0:\n" +
+          "        count = count + 1\n" +
+          "print(count)",
+        q: "Lệnh range(1, n) tạo vùng giá trị cho biến k kiểm tra lần lượt từ 1 đến 19.",
+        answer: true,
+        explain: "a) Đúng: range(1, n) với n = 20 tạo vùng giá trị từ 1 đến 19."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện đếm số ước số thực sự của số tự nhiên n = 20 (ước số thực sự của n là số tự nhiên k < n và là ước của n). Xét tính đúng/sai của các khẳng định sau về đoạn chương trình trên:",
+        code:
+          "n = 20\n" +
+          "count = 0\n" +
+          "for k in range(1, n):\n" +
+          "    if n % k == 0:\n" +
+          "        count = count + 1\n" +
+          "print(count)",
+        q: "Biến count dùng để lưu trữ tích các ước số thực sự của n.",
+        answer: false,
+        explain: "b) Sai: Biến count dùng để đếm số lượng các ước số thực sự, không phải lưu tích."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện đếm số ước số thực sự của số tự nhiên n = 20 (ước số thực sự của n là số tự nhiên k < n và là ước của n). Xét tính đúng/sai của các khẳng định sau về đoạn chương trình trên:",
+        code:
+          "n = 20\n" +
+          "count = 0\n" +
+          "for k in range(1, n):\n" +
+          "    if n % k == 0:\n" +
+          "        count = count + 1\n" +
+          "print(count)",
+        q: "Khái niệm ước số thực sự của n được kiểm tra bằng điều kiện n % k == 0 với k chạy từ 1 đến n - 1.",
+        answer: true,
+        explain: "c) Đúng: Ước thực sự k < n và n chia hết cho k (n % k == 0)."
+      },
+      {
+        context: "Cho đoạn chương trình Python thực hiện đếm số ước số thực sự của số tự nhiên n = 20 (ước số thực sự của n là số tự nhiên k < n và là ước của n). Xét tính đúng/sai của các khẳng định sau về đoạn chương trình trên:",
+        code:
+          "n = 20\n" +
+          "count = 0\n" +
+          "for k in range(1, n):\n" +
+          "    if n % k == 0:\n" +
+          "        count = count + 1\n" +
+          "print(count)",
+        q: "Kết quả in ra màn hình sau khi chạy đoạn chương trình trên là 5.",
+        answer: true,
+        explain: "d) Đúng: Các ước số thực sự của 20 trong khoảng 1..19 là 1, 2, 4, 5, 10. Có đúng 5 ước nên count = 5 (Nhiệm vụ 2, SGK trang 107)."
+      }
+    ]
+  },
+  {
     id: "grade10assessment1",
     grade: "10",
     order: 101,

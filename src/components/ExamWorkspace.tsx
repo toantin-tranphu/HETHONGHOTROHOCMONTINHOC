@@ -268,7 +268,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                                 }
                                 className="mt-1 h-4 w-4 shrink-0 accent-[#205B8D]"
                               />
-                              <span>
+                              <span className="whitespace-pre-line">
                                 <strong className="mr-1.5 font-semibold text-[#205B8D]">
                                   {optionLetters[optIndex]}.
                                 </strong>
