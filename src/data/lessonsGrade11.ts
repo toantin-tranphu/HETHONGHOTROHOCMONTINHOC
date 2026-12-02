@@ -436,6 +436,348 @@ export const GRADE_11_LESSONS: LessonDefinition[] = [
     ]
   },
   {
+    id: "grade11lesson15",
+    grade: "11",
+    order: 15,
+    kicker: "Bài 15 · Tin học 11",
+    title: "Bài 15: Bảo mật và an toàn hệ cơ sở dữ liệu",
+    subtitle: "Khối 11 · Chủ đề: Chính sách bảo mật, phân quyền truy cập và bảo đảm an toàn dữ liệu",
+    summary: "Chính sách bảo mật CSDL toàn diện, phân quyền truy cập, nhật ký hệ thống (log file), bộ lưu điện (UPS) và sao lưu dữ liệu.",
+    essay:
+      "Câu 1 (Mức độ: Nhận biết): Em hãy trình bày 04 nội dung chính cần có trong một chính sách bảo mật cơ sở dữ liệu toàn diện được nêu trong Sách giáo khoa Tin học 11.\n\n" +
+      "Câu 2 (Mức độ: Thông hiểu): Tại sao trong công tác bảo vệ cơ sở dữ liệu, tổ chức cần phải phân biệt rõ giữa 'Bảo mật hệ CSDL' và 'Bảo đảm an toàn dữ liệu'? Hãy phân tích hậu quả có thể xảy ra nếu một hệ thống chỉ làm tốt công tác bảo mật mà bỏ qua công tác bảo đảm an toàn dữ liệu.\n\n" +
+      "Câu 3 (Mức độ: Vận dụng): Giả sử em được giao nhiệm vụ thiết lập mô hình phân quyền truy cập CSDL 'Quản lý thư viện trường học' gồm 3 bảng: SACH (thông tin sách), DOCGIA (thông tin mượn sách), và MUON_TRA (nhật ký mượn/trả sách). Hệ thống phục vụ 3 nhóm đối tượng: (1) Học sinh toàn trường; (2) Giáo viên thủ thư; (3) Cán bộ quản trị IT. Hãy xây dựng mô hình phân quyền tài khoản (tên tài khoản đại diện, quyền hạn cụ thể trên các bảng) cho 3 nhóm đối tượng trên sao cho bảo mật và hợp lý nhất.",
+    essayAnswerGuide:
+      "Câu 1 Tự luận (Mức độ Nhận biết - 1,0 điểm):\n" +
+      "Học sinh nêu đủ 4 nội dung chính của chính sách bảo mật CSDL toàn diện theo SGK Tin học 11 trang 75 (mỗi ý 0,25 điểm):\n" +
+      "1. Quy định liên quan đến ý thức và trách nhiệm của người dùng đối với tài khoản của mình và dữ liệu trong CSDL.\n" +
+      "2. Quy định về tổ chức đảm bảo an ninh mạng cùng với hệ thống phần cứng và phần mềm cụ thể.\n" +
+      "3. Danh sách các nhóm người dùng và danh sách tài khoản truy xuất CSDL với quyền hạn tương ứng.\n" +
+      "4. Biện pháp giám sát trạng thái hoạt động của hệ thống, người dùng (quy định làm biên bản lưu trữ log file và kế hoạch xử lý tình huống).\n\n" +
+      "Câu 2 Tự luận (Mức độ Thông hiểu - 1,0 điểm):\n" +
+      "• Phân biệt bản chất (0,5 điểm): Bảo mật CSDL nhằm chống lại sự thâm nhập, lấy cắp hoặc rò rỉ dữ liệu trái phép từ con người hoặc phần độc hại (bằng cách phân quyền, bảo vệ tài khoản, an ninh mạng). Bảo đảm an toàn dữ liệu nhằm phòng chống và khắc phục mất mát, sai lệch dữ liệu do sự cố kĩ thuật (nguồn điện, hỏng đĩa cứng).\n" +
+      "• Phân tích hậu quả (0,5 điểm): Nếu hệ thống chỉ làm tốt công tác bảo mật (tường lửa mạnh, phân quyền chặt) mà bỏ qua bảo đảm an toàn dữ liệu (không có bộ lưu điện, không sao lưu định kỳ), khi xảy ra chập điện hoặc hỏng ổ đĩa cứng, toàn bộ CSDL vẫn bị phá hủy hoặc mất sạch hoàn toàn mà không thể khôi phục được.\n\n" +
+      "Câu 3 Tự luận (Mức độ Vận dụng - 1,0 điểm):\n" +
+      "Học sinh xây dựng mô hình phân quyền hợp lý chuẩn theo nguyên tắc SGK (trang 73-74 & SGV trang 88):\n" +
+      "1. Nhóm Học sinh (Tài khoản guest / hocsinh - 0,3 điểm): Được cấp quyền SELECT (xem, tìm kiếm) trên bảng SACH và bảng DOCGIA (xem thông tin sách/cá nhân). Không có quyền thêm, sửa, xóa bất kỳ dữ liệu nào.\n" +
+      "2. Nhóm Giáo viên thủ thư (Tài khoản moderator / thuthu - 0,4 điểm): Được cấp quyền SELECT trên cả 3 bảng; cấp thêm quyền INSERT, UPDATE, DELETE trên bảng MUON_TRA và cập nhật trạng thái sách trong bảng SACH. Không được đổi cấu trúc bảng hoặc xóa CSDL.\n" +
+      "3. Nhóm Quản trị viên IT (Tài khoản admin - 0,3 điểm): Có toàn quyền quản trị (tạo lập, chỉnh sửa cấu trúc bảng, thêm/sửa/xóa dữ liệu và cấp quyền tài khoản) đối với CSDL Thư viện.",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Chính sách bảo mật hệ cơ sở dữ liệu toàn diện bao gồm nội dung nào sau đây?",
+        options: [
+          "Danh sách các nhóm người dùng và tài khoản truy xuất CSDL với quyền hạn tương ứng.",
+          "Thay thế định kỳ tất cả các thiết bị máy tính trong hệ thống sau mỗi sáu tháng.",
+          "Tự động xóa toàn bộ dữ liệu lịch sử truy cập của người dùng sau mỗi ngày làm việc.",
+          "Cung cấp mật khẩu quản trị hệ thống cho tất cả người dùng trong mạng nội bộ."
+        ],
+        answer: 0,
+        explain: "Đáp án A. Theo SGK Tin học 11 (trang 75) & SGV (trang 86), chính sách bảo mật CSDL toàn diện gồm 4 nội dung cốt lõi: Quy định ý thức trách nhiệm người dùng; Quy định an ninh mạng cùng phần cứng/phần mềm; Danh sách nhóm người dùng và tài khoản với quyền tương ứng; Biện pháp giám sát hệ thống (lưu log file). Phương án B, C, D đều là thông tin sai thực tế."
+      },
+      {
+        q: "Trong công tác bảo mật hệ cơ sở dữ liệu, biên bản lưu trữ hoạt động của hệ thống (log file) có chức năng chính nào sau đây?",
+        options: [
+          "Tăng tốc độ xử lý các câu truy vấn dữ liệu của hệ quản trị cơ sở dữ liệu.",
+          "Ghi lại các hoạt động truy xuất của người dùng để kiểm tra và phân tích khi cần thiết.",
+          "Tự động sửa chữa các lỗi cú pháp trong câu lệnh SQL của người dùng.",
+          "Nén dữ liệu trong cơ sở dữ liệu để tiết kiệm dung lượng lưu trữ đĩa cứng."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 11 (trang 74), biên bản lưu trữ hoạt động hệ thống (log file) có chức năng ghi lại các truy xuất của người dùng để cơ quan quản trị có thể kiểm tra, phân tích và phát hiện các hành vi bất thường."
+      },
+      {
+        q: "Trong hệ thống phân quyền của website âm nhạc (Sách giáo khoa Tin học 11), tài khoản thuộc nhóm người dùng không cần đăng nhập (tài khoản guest) có quyền hạn nào sau đây?",
+        options: [
+          "Chỉ được quyền tìm kiếm và xem dữ liệu đã có trong cơ sở dữ liệu.",
+          "Được quyền thêm dữ liệu mới nhưng không được sửa hoặc xóa dữ liệu.",
+          "Được quyền xóa và sửa dữ liệu trong các bảng nhưng không được đổi cấu trúc bảng.",
+          "Có toàn quyền quản trị và thay đổi cấu trúc của các bảng trong cơ sở dữ liệu."
+        ],
+        answer: 0,
+        explain: "Đáp án A. Theo SGK Tin học 11 (trang 73-74) & SGV (trang 86), người dùng nhóm 1 (không đăng nhập, dùng tài khoản guest) chỉ được cấp quyền SELECT - tìm kiếm và xem dữ liệu đã có."
+      },
+      {
+        q: "Theo Sách giáo khoa Tin học 11, bảo đảm an toàn dữ liệu là công việc nào sau đây?",
+        options: [
+          "Ngăn chặn tuyệt đối mọi người dùng truy cập vào mạng Internet của cơ quan.",
+          "Đảm bảo dữ liệu trong CSDL không bị sai lệch, mất mát khi gặp sự cố phần cứng, phần mềm.",
+          "Mã hóa toàn bộ dữ liệu để người quản trị hệ thống cũng không thể đọc được nội dung.",
+          "Phân quyền truy cập để tất cả người dùng đều có quyền chỉnh sửa cấu trúc bảng."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 11 (trang 75), bảo đảm an toàn dữ liệu được định nghĩa chính xác là việc đảm bảo để dữ liệu trong CSDL không bị sai lệch, mất mát khi hệ thống phần cứng, phần mềm gặp sự cố rủi ro."
+      },
+      {
+        q: "Để khắc phục sự cố hệ thống cấp điện bị ngừng đột ngột đối với máy tính chứa CSDL, giải pháp kĩ thuật được Sách giáo khoa khuyến nghị là gì?",
+        options: [
+          "Quản lý thời gian sử dụng thiết bị lưu trữ và thay thế trước khi bị hỏng.",
+          "Thường xuyên kiểm tra hệ thống cấp điện trong những giờ cao điểm.",
+          "Sử dụng bộ lưu điện để duy trì nguồn điện ngay khi mất điện đột ngột.",
+          "Thực hiện thao tác mã hóa toàn bộ dữ liệu trước khi ngắt nguồn điện."
+        ],
+        answer: 2,
+        explain: "Đáp án C. Theo SGK Tin học 11 (trang 75), sự cố nguồn điện bị ngừng đột ngột được giải quyết bằng kĩ thuật sử dụng bộ lưu điện (UPS) để cấp điện ngay cho hệ thống máy tính."
+      },
+      {
+        q: "Phát biểu nào sau đây phân biệt chính xác giữa bảo mật hệ cơ sở dữ liệu và bảo đảm an toàn dữ liệu?",
+        options: [
+          "Bảo mật nhằm phòng chống thâm nhập và rò rỉ dữ liệu trái phép; bảo đảm an toàn nhằm phòng chống sai lệch, mất mát dữ liệu do sự cố kĩ thuật.",
+          "Bảo mật chỉ sử dụng giải pháp phần mềm; bảo đảm an toàn dữ liệu chỉ sử dụng giải pháp phần cứng.",
+          "Bảo mật áp dụng cho người dùng bên ngoài; bảo đảm an toàn dữ liệu áp dụng cho người quản trị hệ thống.",
+          "Bảo mật tập trung vào việc sao lưu dữ liệu; bảo đảm an toàn tập trung vào việc phân quyền tài khoản."
+        ],
+        answer: 0,
+        explain: "Đáp án A. Bảo mật tập trung vào chống thâm nhập, lấy cắp dữ liệu trái phép (kiểm soát quyền truy cập). Bảo đảm an toàn tập trung vào chống mất mát, sai lệch do hỏng hóc thiết bị, nguồn điện (SGK trang 73, 75)."
+      },
+      {
+        q: "Tại sao hiệu quả của giải pháp bảo mật hệ CSDL bằng hình thức phân quyền truy cập lại phụ thuộc trực tiếp vào ý thức trách nhiệm của người dùng?",
+        options: [
+          "Vì hệ quản trị cơ sở dữ liệu không thể tự động phát hiện các thao tác nhập sai dữ liệu của người dùng.",
+          "Vì nếu người dùng để lộ tài khoản và mật khẩu, kẻ xấu có thể mạo danh để truy cập và phá hoại CSDL.",
+          "Vì phân quyền truy cập chỉ có tác dụng khi hệ thống máy tính được kết nối trực tiếp với bộ lưu điện.",
+          "Vì người dùng thông thường có khả năng tự thay đổi cấu trúc bảng của hệ quản trị cơ sở dữ liệu."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo SGK Tin học 11 (trang 74) & SGV (trang 88), nếu người dùng không giữ gìn tài khoản, mật khẩu mà để lộ ra ngoài thì hình thức phân quyền bị hạn chế/vô tác dụng, kẻ xấu có thể mạo danh đăng nhập."
+      },
+      {
+        q: "Một trung tâm ngoại ngữ xây dựng CSDL quản lý điểm mượn gồm 4 bảng: diemnghe, diemnoi, diemdoc, diemviet. Theo nguyên tắc phân quyền tối ưu (Bài tập Vận dụng SGK), giáo viên dạy môn Luyện Nghe cần được cấp nhóm quyền nào?",
+        options: [
+          "Toàn quyền thay đổi cấu trúc và dữ liệu trên cả 4 bảng điểm trong cơ sở dữ liệu.",
+          "Quyền xem tất cả các bảng điểm và quyền thêm, sửa, xóa dữ liệu trên bảng diemnghe.",
+          "Chỉ có quyền xem duy nhất bảng diemnghe và không được xem các bảng điểm khác.",
+          "Quyền thêm, sửa, xóa dữ liệu trên cả 4 bảng điểm nhưng không được quyền xem."
+        ],
+        answer: 1,
+        explain: "Đáp án B. Theo Bài tập Vận dụng SGK (trang 76) & SGV (trang 88), giáo viên dạy môn nào (ví dụ môn Nghe) thì cần xem tất cả các bảng điểm nhưng chỉ có quyền cập nhật (insert, update, delete) trên đúng bảng điểm môn mình dạy (diemnghe)."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Cho các phát biểu sau về bảo mật hệ cơ sở dữ liệu và các biện pháp phân quyền truy cập:",
+        q: "Công tác bảo mật hệ CSDL bao gồm việc quy định ý thức, trách nhiệm của người dùng đối với tài khoản và dữ liệu.",
+        answer: true,
+        explain: "a) ĐÚNG: Nêu đúng nội dung 1 của chính sách bảo mật (SGK trang 75)."
+      },
+      {
+        context: "Cho các phát biểu sau về bảo mật hệ cơ sở dữ liệu và các biện pháp phân quyền truy cập:",
+        q: "Tài khoản admin trong hệ thống CSDL website âm nhạc có toàn quyền đối với tất cả các bảng và các CSDL khác trong cùng hệ QTCSDL.",
+        answer: false,
+        explain: "b) SAI: Người dùng có quyền cao nhất ở nhóm 4 (admin) cũng không thể can thiệp vào các CSDL khác không thuộc phạm vi mình quản trị trong cùng hệ QTCSDL (SGK trang 74, SGV trang 87)."
+      },
+      {
+        context: "Cho các phát biểu sau về bảo mật hệ cơ sở dữ liệu và các biện pháp phân quyền truy cập:",
+        q: "Biện pháp làm biên bản lưu trữ (log file) giúp ghi lại trạng thái hoạt động của hệ thống và các truy xuất của người dùng.",
+        answer: true,
+        explain: "c) ĐÚNG: Nêu đúng chức năng của biên bản lưu trữ log file (SGK trang 74)."
+      },
+      {
+        context: "Cho các phát biểu sau về bảo mật hệ cơ sở dữ liệu và các biện pháp phân quyền truy cập:",
+        q: "Người dùng thuộc nhóm không cần đăng nhập (nhóm guest) được cấp quyền thêm mới và chỉnh sửa dữ liệu trong các bảng.",
+        answer: false,
+        explain: "d) SAI: Nhóm guest chỉ có quyền xem (SELECT), không có quyền thêm mới hoặc sửa dữ liệu (SGK trang 73)."
+      },
+      {
+        context: "Một trường THPT triển khai hệ thống CSDL quản lý học sinh và điểm số. Xét tính đúng/sai của các giải pháp bảo đảm an toàn dữ liệu sau:",
+        q: "Khi hệ thống điện bị quá tải do nhu cầu tăng đột biến, giải pháp khắc phục triệt để là trang bị ngay bộ lưu điện UPS.",
+        answer: false,
+        explain: "a) SAI: Nguồn điện quá tải do nhu cầu tăng đột biến -> Giải pháp là thường xuyên kiểm tra hệ thống cấp điện đặc biệt lúc cao điểm. Sử dụng bộ lưu điện UPS là giải pháp cho sự cố điện ngừng đột ngột (SGK trang 75)."
+      },
+      {
+        context: "Một trường THPT triển khai hệ thống CSDL quản lý học sinh và điểm số. Xét tính đúng/sai của các giải pháp bảo đảm an toàn dữ liệu sau:",
+        q: "Để phòng chống mất mát dữ liệu do thiết bị lưu trữ bị hỏng hóc bất ngờ bởi các nguyên nhân ngoài tuổi thọ, giải pháp bắt buộc là thực hiện sao lưu dữ liệu định kỳ.",
+        answer: true,
+        explain: "b) ĐÚNG: Nêu đúng giải pháp phòng chống sự cố thiết bị lưu trữ hư hỏng do các lý do khác (SGK trang 75-76)."
+      },
+      {
+        context: "Một trường THPT triển khai hệ thống CSDL quản lý học sinh và điểm số. Xét tính đúng/sai của các giải pháp bảo đảm an toàn dữ liệu sau:",
+        q: "Quản lý thời gian sử dụng thiết bị lưu trữ và chủ động thay thế trước khi thiết bị quá tuổi thọ giúp hạn chế sự cố hư hỏng đĩa cứng.",
+        answer: true,
+        explain: "c) ĐÚNG: Nêu đúng giải pháp cho sự cố thiết bị lưu trữ bị hư hỏng vì quá tuổi thọ (SGK trang 75)."
+      },
+      {
+        context: "Một trường THPT triển khai hệ thống CSDL quản lý học sinh và điểm số. Xét tính đúng/sai của các giải pháp bảo đảm an toàn dữ liệu sau:",
+        q: "Khi CSDL bị mất mát do sự cố phần cứng, hệ QTCSDL có thể phục hồi dữ liệu về trạng thái ban đầu mà không cần dựa vào bất kỳ bản sao lưu nào.",
+        answer: false,
+        explain: "d) SAI: Các hệ QTCSDL phục hồi dữ liệu TỪ BẢN SAO LƯU GẦN NHẤT chứ không thể tự phục hồi nếu không có bản sao lưu (SGK trang 76)."
+      }
+    ]
+  },
+  {
+    id: "grade11lesson16",
+    grade: "11",
+    order: 16,
+    kicker: "Bài 16 · Tin học 11",
+    title: "Bài 16: Công việc quản trị cơ sở dữ liệu",
+    subtitle: "Khối 11 · Chủ đề: Nhiệm vụ quản trị CSDL, phân định trách nhiệm và định hướng nghề nghiệp DBA",
+    summary: "Mục đích quản trị CSDL, 4 nhóm nhiệm vụ quản trị CSDL, phân định trách nhiệm dữ liệu, ngôn ngữ SQL và định hướng nghề nghiệp DBA.",
+    essay:
+      "Câu 11 (Mức độ: Nhận biết): Trình bày 4 nhóm nhiệm vụ chính của nhà quản trị cơ sở dữ liệu được quy định trong chương trình môn Tin học.\n\n" +
+      "Câu 12 (Mức độ: Thông hiểu): Phân tích sự khác nhau về trách nhiệm chính trong quản trị dữ liệu giữa 3 nhóm đối tượng: Người làm phần mềm, Người sử dụng phần mềm và Người quản trị cơ sở dữ liệu. Giải thích tại sao lại có sự phân công trách nhiệm này.\n\n" +
+      "Câu 13 (Mức độ: Vận dụng): Giả sử em là nhà quản trị cơ sở dữ liệu của một ngân hàng thương mại. Khi hệ thống máy chủ lưu trữ chính bị hỏng ổ cứng đột ngột vào cuối ngày làm việc, em cần áp dụng những kiến thức và nhiệm vụ nào đã học để giải quyết sự cố, khôi phục dữ liệu an toàn cho ngân hàng?",
+    essayAnswerGuide:
+      "Câu 11 (Tự luận - 1.0 điểm):\n" +
+      "Trình bày đủ 4 nhóm nhiệm vụ chính của Nhà quản trị CSDL (mỗi ý 0.25 điểm):\n" +
+      "1. Cài đặt và cập nhật các hệ QTCSDL.\n" +
+      "2. Tạo lập và điều chỉnh CSDL.\n" +
+      "3. Đảm bảo tài nguyên cho các hoạt động CSDL.\n" +
+      "4. Đảm bảo an toàn, bảo mật cho dữ liệu.\n\n" +
+      "Câu 12 (Tự luận - 1.0 điểm):\n" +
+      "1. Phân định trách nhiệm (0.75 điểm):\n" +
+      "- Người làm phần mềm: Chịu trách nhiệm chính về Thiết kế dữ liệu (0.25đ).\n" +
+      "- Người sử dụng phần mềm: Chịu trách nhiệm chính về Cập nhật dữ liệu hàng ngày (0.25đ).\n" +
+      "- Người quản trị CSDL: Chịu trách nhiệm chính về Sao lưu dữ liệu và bảo đảm tính sẵn sàng, an toàn của CSDL (0.25đ).\n" +
+      "2. Giải thích (0.25 điểm):\n" +
+      "Sự phân công này nhằm phân định rõ chức năng, chuyên môn hóa công việc, giúp hệ thống vận hành chuyên nghiệp, hạn chế rủi ro và tăng cường bảo mật dữ liệu.\n\n" +
+      "Câu 13 (Tự luận - 1.0 điểm):\n" +
+      "1. Nhiệm vụ Đảm bảo an toàn, bảo mật (0.5 điểm):\n" +
+      "Sử dụng bản sao lưu dữ liệu dự phòng (backup) được thực hiện định kỳ trước đó để tiến hành khôi phục (restore) lại toàn bộ CSDL giao dịch của ngân hàng.\n" +
+      "2. Nhiệm vụ Đảm bảo tài nguyên & Cài đặt (0.5 điểm):\n" +
+      "Thay thế ổ cứng mới bị hỏng hoặc kích hoạt máy chủ dự phòng, kiểm tra cấu hình tài nguyên phần cứng, băng thông mạng để đảm bảo toàn bộ hệ thống ngân hàng hoạt động thông suốt trở lại.",
+    isAssessment: false,
+    questions: [
+      {
+        q: "Mục đích chính của công việc quản trị cơ sở dữ liệu là gì?",
+        options: [
+          "Thiết kế giao diện đồ họa cho các phần mềm ứng dụng.",
+          "Đảm bảo cho việc sử dụng cơ sở dữ liệu thông suốt, an toàn và có hiệu quả cao.",
+          "Trực tiếp nhập và chỉnh sửa dữ liệu phát sinh hàng ngày của tổ chức.",
+          "Lập trình và bán các phần mềm thương mại ra thị trường."
+        ],
+        answer: 1,
+        explain: "Đáp án B. SGK trang 77 chỉ rõ: Quản trị CSDL có mục đích đảm bảo cho các hoạt động liên quan đến CSDL thông suốt, an toàn và có hiệu quả cao, luôn ở trạng thái sẵn sàng khi cần."
+      },
+      {
+        q: "Công việc nào sau đây thuộc nhiệm vụ cài đặt và cập nhật các hệ quản trị cơ sở dữ liệu của người quản trị cơ sở dữ liệu?",
+        options: [
+          "Phân quyền truy cập cho từng nhóm người sử dụng trong tổ chức.",
+          "Bổ sung tính năng, vá lỗi và nâng cấp các phiên bản hệ quản trị cơ sở dữ liệu.",
+          "Trang bị máy tính có cấu hình mạnh và mở rộng băng thông mạng.",
+          "Nhập dữ liệu hồ sơ nhân viên mới vào hệ thống quản lý."
+        ],
+        answer: 1,
+        explain: "Đáp án B. SGK trang 77-78 nêu rõ: Cài đặt và cập nhật các hệ QTCSDL bao gồm cài đặt phần mềm hệ QTCSDL, sửa lỗi, nâng cấp phiên bản mới, vá lỗi và chuyển đổi CSDL."
+      },
+      {
+        q: "Theo phân định trách nhiệm trong công tác dữ liệu của một tổ chức, nhóm đối tượng nào chịu trách nhiệm chính đối với công việc sao lưu dữ liệu?",
+        options: [
+          "Người làm phần mềm.",
+          "Người sử dụng phần mềm.",
+          "Người quản trị cơ sở dữ liệu.",
+          "Người bán phần mềm."
+        ],
+        answer: 2,
+        explain: "Đáp án C. SGK trang 78 và SGV trang 90 phân định: Người làm phần mềm chịu trách nhiệm chính về Thiết kế dữ liệu; Người sử dụng phần mềm chịu trách nhiệm chính về Cập nhật dữ liệu; Người quản trị CSDL chịu trách nhiệm chính về Sao lưu dữ liệu."
+      },
+      {
+        q: "Để quản trị cơ sở dữ liệu và thực hiện các truy vấn trên hầu hết các hệ quản trị cơ sở dữ liệu hiện đại, người quản trị cơ sở dữ liệu cần sử dụng thành thạo ngôn ngữ nào sau đây?",
+        options: [
+          "Ngôn ngữ SQL.",
+          "Ngôn ngữ HTML.",
+          "Ngôn ngữ Python.",
+          "Ngôn ngữ Pascal."
+        ],
+        answer: 0,
+        explain: "Đáp án A. SGK trang 79 nhấn mạnh: Điều quan trọng nhất để quản trị CSDL là phải thành thạo ngôn ngữ truy vấn SQL - ngôn ngữ có thể làm việc với hầu hết tất cả các hệ QTCSDL hiện đại."
+      },
+      {
+        q: "Yếu tố nào sau đây là phẩm chất cá nhân quan trọng giúp nhà quản trị cơ sở dữ liệu dễ dàng phát hiện và xử lý kịp thời các sự cố kỹ thuật?",
+        options: [
+          "Tính cẩn thận, tỉ mỉ và kiên trì.",
+          "Khả năng thiết kế đồ họa truyền thông.",
+          "Tốc độ gõ bàn phím nhanh chóng.",
+          "Tinh thần mạo hiểm trong công việc."
+        ],
+        answer: 0,
+        explain: "Đáp án A. SGK trang 79 ghi rõ: Cẩn thận, tỉ mỉ, kiên trì cùng với khả năng phân tích giúp nhà quản trị CSDL phát hiện và xử lý sự cố tốt hơn."
+      },
+      {
+        q: "Tại sao công việc quản trị cơ sở dữ liệu được gọi là một \"hoạt động hỗ trợ\"?",
+        options: [
+          "Vì công việc này không cần đến trình độ chuyên môn tin học cao.",
+          "Vì công việc này chỉ được thực hiện khi tổ chức nâng cấp phần mềm mới.",
+          "Vì công việc này hỗ trợ cho hoạt động cơ bản là khai thác cơ sở dữ liệu diễn ra thông suốt và an toàn.",
+          "Vì người làm quản trị cơ sở dữ liệu luôn phải làm việc dưới quyền của người lập trình ứng dụng."
+        ],
+        answer: 2,
+        explain: "Đáp án C. SGK trang 77 giải thích khái niệm Quản trị: Quản trị là hoạt động hỗ trợ song song với một hoạt động cơ bản. Khi khai thác CSDL là hoạt động cơ bản thì quản trị CSDL là các hoạt động hỗ trợ nhằm đảm bảo cho việc khai thác diễn ra thông suốt, an toàn."
+      },
+      {
+        q: "Nguyên nhân chính dẫn đến nhu cầu nhân lực quản trị cơ sở dữ liệu gia tăng mạnh mẽ trong giai đoạn hiện nay là gì?",
+        options: [
+          "Do chi phí mua sắm thiết bị máy tính cá nhân ngày càng giảm sâu.",
+          "Do quá trình chuyển đổi số và sự phát triển của các hệ thống thông tin quy mô lớn, phức tạp.",
+          "Do việc bảo mật dữ liệu hiện nay đã được tự động hóa hoàn toàn bởi trí tuệ nhân tạo.",
+          "Do các môn học về cơ sở dữ liệu bị cắt giảm trong chương trình đại học."
+        ],
+        answer: 1,
+        explain: "Đáp án B. SGK trang 80 và SGV trang 91-92 nhấn mạnh: Nhu cầu nhân lực quản trị CSDL tăng mạnh do sự phát triển của cuộc Cách mạng công nghiệp 4.0, quá trình chuyển đổi số và các hệ thống CSDL lớn, phức tạp trong các ngân hàng, sàn thương mại điện tử, mạng xã hội..."
+      },
+      {
+        q: "Khi sử dụng máy tìm kiếm Google để tìm kiếm thông tin tuyển dụng nhà quản trị cơ sở dữ liệu, cách sử dụng từ khóa nào sau đây giúp mở rộng phạm vi tìm kiếm hiệu quả nhất theo hướng dẫn của sách giáo khoa?",
+        options: [
+          "Đặt cụm từ khóa trong cặp dấu nháy kép: \"tuyển dụng quản trị cơ sở dữ liệu\".",
+          "Gõ cụm từ khóa tuyển dụng quản trị cơ sở dữ liệu không sử dụng cặp dấu nháy kép.",
+          "Chỉ gõ duy nhất một từ đơn: \"quản trị\".",
+          "Tìm kiếm bằng một câu văn dài đầy đủ các thành phần ngữ pháp."
+        ],
+        answer: 1,
+        explain: "Đáp án B. SGK trang 80 và SGV trang 91 lưu ý: Khi dùng máy tìm kiếm Google, không đặt cụm từ khóa trong cặp dấu nháy kép để không bị hiểu nhầm là tìm kiếm chính xác nguyên văn, qua đó mở rộng phạm vi kết quả tìm kiếm thông tin hướng nghiệp."
+      }
+    ],
+    trueFalse: [
+      {
+        context: "Trong một cơ quan nhà nước đã tin học hóa, nhà quản trị cơ sở dữ liệu được giao thực hiện các công việc kỹ thuật hàng ngày. Mỗi phát biểu sau đây về nhiệm vụ chuyên môn của nhà quản trị cơ sở dữ liệu là Đúng hay Sai?",
+        q: "Nhập và cập nhật thông tin hồ sơ của các cán bộ mới tuyển dụng vào cơ sở dữ liệu là nhiệm vụ chính của nhà quản trị cơ sở dữ liệu.",
+        answer: false,
+        explain: "A Sai vì việc nhập và cập nhật dữ liệu hồ sơ hàng ngày thuộc trách nhiệm chính của Người sử dụng phần mềm (SGK trang 78)."
+      },
+      {
+        context: "Trong một cơ quan nhà nước đã tin học hóa, nhà quản trị cơ sở dữ liệu được giao thực hiện các công việc kỹ thuật hàng ngày. Mỗi phát biểu sau đây về nhiệm vụ chuyên môn của nhà quản trị cơ sở dữ liệu là Đúng hay Sai?",
+        q: "Định kỳ thực hiện việc sao lưu dữ liệu dự phòng (backup) để khôi phục hệ thống khi gặp sự cố phần cứng thuộc nhiệm vụ đảm bảo an toàn, bảo mật.",
+        answer: true,
+        explain: "B Đúng vì tạo bản sao lưu dữ liệu dự phòng (backup) giúp khôi phục khi hỏng thiết bị, thuộc nhiệm vụ đảm bảo an toàn, bảo mật (SGK trang 78)."
+      },
+      {
+        context: "Trong một cơ quan nhà nước đã tin học hóa, nhà quản trị cơ sở dữ liệu được giao thực hiện các công việc kỹ thuật hàng ngày. Mỗi phát biểu sau đây về nhiệm vụ chuyên môn của nhà quản trị cơ sở dữ liệu là Đúng hay Sai?",
+        q: "Theo dõi mức độ tăng trưởng dữ liệu để lập kế hoạch mở rộng dung lượng ổ đĩa lưu trữ và nâng cấp máy chủ thuộc nhiệm vụ đảm bảo tài nguyên.",
+        answer: true,
+        explain: "C Đúng vì lập kế hoạch và nâng cấp ổ đĩa, máy chủ thuộc nhiệm vụ đảm bảo tài nguyên cho CSDL (SGK trang 78)."
+      },
+      {
+        context: "Trong một cơ quan nhà nước đã tin học hóa, nhà quản trị cơ sở dữ liệu được giao thực hiện các công việc kỹ thuật hàng ngày. Mỗi phát biểu sau đây về nhiệm vụ chuyên môn của nhà quản trị cơ sở dữ liệu là Đúng hay Sai?",
+        q: "Việc nâng cấp phiên bản hệ quản trị cơ sở dữ liệu mới để vá các lỗ hổng bảo mật thuộc nhiệm vụ cài đặt và cập nhật hệ quản trị cơ sở dữ liệu.",
+        answer: true,
+        explain: "D Đúng vì vá lỗi và nâng cấp phiên bản hệ QTCSDL thuộc nhiệm vụ cài đặt và cập nhật hệ QTCSDL (SGK trang 77)."
+      },
+      {
+        context: "Xét các phát biểu về con đường phát triển nghề nghiệp, năng lực và phẩm chất cần thiết của một nhà quản trị cơ sở dữ liệu (DBA). Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Ngữ pháp và cú pháp ngôn ngữ SQL chỉ cần thiết đối với người lập trình phần mềm, nhà quản trị cơ sở dữ liệu không cần thành thạo SQL.",
+        answer: false,
+        explain: "A Sai vì nhà quản trị CSDL bắt buộc phải thành thạo ngôn ngữ truy vấn SQL (SGK trang 79)."
+      },
+      {
+        context: "Xét các phát biểu về con đường phát triển nghề nghiệp, năng lực và phẩm chất cần thiết của một nhà quản trị cơ sở dữ liệu (DBA). Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Cẩn thận và tỉ mỉ là các phẩm chất quan trọng giúp nhà quản trị cơ sở dữ liệu hạn chế sai sót và xử lý hiệu quả các tình huống sự cố dữ liệu.",
+        answer: true,
+        explain: "B Đúng vì cẩn thận, tỉ mỉ giúp phát hiện và xử lý sự cố tốt hơn (SGK trang 79)."
+      },
+      {
+        context: "Xét các phát biểu về con đường phát triển nghề nghiệp, năng lực và phẩm chất cần thiết của một nhà quản trị cơ sở dữ liệu (DBA). Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Để trở thành một nhà quản trị cơ sở dữ liệu giỏi, con đường tốt nhất là được đào tạo bài bản tại các trường đại học chuyên ngành và rèn luyện qua thực tế công việc.",
+        answer: true,
+        explain: "C Đúng vì muốn thành DBA giỏi cần được đào tạo bài bản ở đại học chuyên ngành và rèn luyện qua thực tế công việc (SGK trang 79)."
+      },
+      {
+        context: "Xét các phát biểu về con đường phát triển nghề nghiệp, năng lực và phẩm chất cần thiết của một nhà quản trị cơ sở dữ liệu (DBA). Mỗi phát biểu sau đây là Đúng hay Sai?",
+        q: "Việc phân quyền truy cập chi tiết cho từng tài khoản người dùng chỉ là công việc của bộ phận bảo vệ cơ quan chứ không liên quan đến nhà quản trị cơ sở dữ liệu.",
+        answer: false,
+        explain: "D Sai vì phân quyền truy cập chi tiết cho từng tài khoản người dùng là công việc bảo mật của nhà quản trị CSDL (SGK trang 78)."
+      }
+    ]
+  },
+  {
     id: "grade11assessment1",
     grade: "11",
     order: 101,
