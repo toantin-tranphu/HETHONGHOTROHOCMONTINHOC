@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import type { User } from "firebase/auth";
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   FileSpreadsheet,
   Link2,
@@ -12,6 +14,7 @@ import {
   ShieldAlert,
   X
 } from "lucide-react";
+import firebaseConfig from "../../firebase-applet-config.json";
 import type { SubmissionRecord } from "../types/curriculum";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 import {
@@ -33,6 +36,7 @@ interface GoogleSheetsBackupCardProps {
   accessToken: string | null;
   isSigningIn: boolean;
   authError: string;
+  unauthorizedDomain?: string;
   compact?: boolean;
   onGoogleSignIn: () => Promise<void>;
   onGoogleLogout: () => Promise<void>;
@@ -45,6 +49,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
   accessToken,
   isSigningIn,
   authError,
+  unauthorizedDomain = "",
   compact = false,
   onGoogleSignIn,
   onGoogleLogout,
@@ -53,6 +58,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
   const [linkedSheet, setLinkedSheet] = useState<LinkedSpreadsheetInfo | null>(
     null
   );
+  const [copiedDomain, setCopiedDomain] = useState(false);
   const [showCustomLink, setShowCustomLink] = useState(false);
   const [customSheetInput, setCustomSheetInput] = useState("");
   const [isLinkingSheet, setIsLinkingSheet] = useState(false);
@@ -184,6 +190,17 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
     clearLinkedSpreadsheet(googleUser.uid);
     setLinkedSheet(null);
     setActionError("");
+  };
+
+  const handleCopyDomain = async () => {
+    if (!unauthorizedDomain) return;
+    try {
+      await navigator.clipboard.writeText(unauthorizedDomain);
+      setCopiedDomain(true);
+      setTimeout(() => setCopiedDomain(false), 2000);
+    } catch {
+      // Ignore clipboard error
+    }
   };
 
   return (
@@ -386,10 +403,62 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
           {(authError || actionError) && (
             <div
               role="status"
-              className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-700"
+              className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{actionError || authError}</span>
+              <div className="flex items-start gap-2.5 font-semibold">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                <span>{actionError || authError}</span>
+              </div>
+
+              {unauthorizedDomain && !actionError && (
+                <div className="mt-3 space-y-2 border-t border-red-200/80 pt-3 text-xs leading-relaxed text-slate-700">
+                  <p className="font-semibold text-[#182B49]">
+                    Cách khắc phục nhanh (chỉ mất 30 giây khi chạy trên GitHub Pages):
+                  </p>
+                  <ol className="list-decimal space-y-1.5 pl-4">
+                    <li>
+                      Sao chép tên miền đang chạy:{" "}
+                      <code className="mono-font rounded bg-white px-1.5 py-0.5 font-semibold text-[#182B49] border border-red-200">
+                        {unauthorizedDomain}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyDomain()}
+                        className="ml-2 inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#205B8D] hover:bg-slate-50"
+                      >
+                        {copiedDomain ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-600" />
+                            <span>Đã chép</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            <span>Sao chép</span>
+                          </>
+                        )}
+                      </button>
+                    </li>
+                    <li>
+                      Mở mục{" "}
+                      <a
+                        href={`https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-[#205B8D] underline hover:text-[#17476F]"
+                      >
+                        <span>Authorized domains trong Firebase Console</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>{" "}
+                      → chọn <strong>Authorized domains</strong> → bấm <strong>Add domain</strong> → dán{" "}
+                      <code className="mono-font font-semibold">{unauthorizedDomain}</code> → bấm <strong>Add</strong>.
+                    </li>
+                    <li>
+                      Quay lại trang này, tải lại trang (F5) và bấm <strong>Sign in with Google</strong>.
+                    </li>
+                  </ol>
+                </div>
+              )}
             </div>
           )}
 

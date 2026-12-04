@@ -16,6 +16,7 @@ interface SubmissionsLedgerProps {
   googleAccessToken: string | null;
   isSigningInGoogle: boolean;
   googleAuthError: string;
+  unauthorizedDomain?: string;
   onGoogleSignIn: () => Promise<void>;
   onGoogleLogout: () => Promise<void>;
   onGoogleTokenExpired: () => void;
@@ -31,6 +32,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
   googleAccessToken,
   isSigningInGoogle,
   googleAuthError,
+  unauthorizedDomain,
   onGoogleSignIn,
   onGoogleLogout,
   onGoogleTokenExpired,
@@ -124,6 +126,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
           accessToken={googleAccessToken}
           isSigningIn={isSigningInGoogle}
           authError={googleAuthError}
+          unauthorizedDomain={unauthorizedDomain}
           onGoogleSignIn={onGoogleSignIn}
           onGoogleLogout={onGoogleLogout}
           onTokenExpired={onGoogleTokenExpired}

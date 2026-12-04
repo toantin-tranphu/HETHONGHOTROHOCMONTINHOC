@@ -58,6 +58,18 @@ export function initGoogleAuth(
   });
 }
 
+export class GoogleAuthError extends Error {
+  code: string;
+  hostname: string;
+
+  constructor(code: string, message: string, hostname = "") {
+    super(message);
+    this.name = "GoogleAuthError";
+    this.code = code;
+    this.hostname = hostname;
+  }
+}
+
 export async function googleSignIn(): Promise<{
   user: User;
   accessToken: string;
@@ -68,7 +80,8 @@ export async function googleSignIn(): Promise<{
     const result = await signInWithPopup(auth, provider);
     const credential = GoogleAuthProvider.credentialFromResult(result);
     if (!credential?.accessToken) {
-      throw new Error(
+      throw new GoogleAuthError(
+        "auth/missing-access-token",
         "Không lấy được mã truy cập Google Sheets từ tài khoản vừa đăng nhập."
       );
     }
@@ -77,6 +90,45 @@ export async function googleSignIn(): Promise<{
       user: result.user,
       accessToken: cachedAccessToken
     };
+  } catch (err: unknown) {
+    if (err instanceof GoogleAuthError) {
+      throw err;
+    }
+    const firebaseErr = err as { code?: string; message?: string };
+    const code = firebaseErr?.code || "auth/unknown";
+    const hostname =
+      typeof window !== "undefined" ? window.location.hostname : "";
+
+    if (code === "auth/unauthorized-domain") {
+      throw new GoogleAuthError(
+        code,
+        `Tên miền hiện tại (${hostname}) chưa được cấp quyền đăng nhập Google trong cấu hình Firebase Authentication.`,
+        hostname
+      );
+    }
+    if (code === "auth/popup-blocked") {
+      throw new GoogleAuthError(
+        code,
+        "Trình duyệt đang chặn cửa sổ bật lên (pop-up) đăng nhập Google. Vui lòng cho phép pop-up cho trang web này rồi thử lại.",
+        hostname
+      );
+    }
+    if (
+      code === "auth/popup-closed-by-user" ||
+      code === "auth/cancelled-popup-request"
+    ) {
+      throw new GoogleAuthError(
+        code,
+        "Bạn đã đóng cửa sổ đăng nhập Google trước khi hoàn tất.",
+        hostname
+      );
+    }
+    throw new GoogleAuthError(
+      code,
+      firebaseErr?.message ||
+        "Đăng nhập Google không thành công. Vui lòng thử lại.",
+      hostname
+    );
   } finally {
     isSigningIn = false;
   }

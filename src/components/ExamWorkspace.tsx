@@ -26,6 +26,7 @@ interface ExamWorkspaceProps {
   googleAccessToken: string | null;
   isSigningInGoogle: boolean;
   googleAuthError: string;
+  unauthorizedDomain?: string;
   onGoogleSignIn: () => Promise<void>;
   onGoogleLogout: () => Promise<void>;
   onGoogleTokenExpired: () => void;
@@ -43,6 +44,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
   googleAccessToken,
   isSigningInGoogle,
   googleAuthError,
+  unauthorizedDomain,
   onGoogleSignIn,
   onGoogleLogout,
   onGoogleTokenExpired,
@@ -507,6 +509,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                   accessToken={googleAccessToken}
                   isSigningIn={isSigningInGoogle}
                   authError={googleAuthError}
+                  unauthorizedDomain={unauthorizedDomain}
                   onGoogleSignIn={onGoogleSignIn}
                   onGoogleLogout={onGoogleLogout}
                   onTokenExpired={onGoogleTokenExpired}

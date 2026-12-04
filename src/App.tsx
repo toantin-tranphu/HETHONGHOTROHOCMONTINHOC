@@ -15,6 +15,7 @@ import {
 import {
   clearCachedAccessToken,
   getCachedAccessToken,
+  GoogleAuthError,
   googleLogout,
   googleSignIn,
   initGoogleAuth
@@ -41,6 +42,7 @@ export default function App() {
   );
   const [isSigningInGoogle, setIsSigningInGoogle] = useState(false);
   const [googleAuthError, setGoogleAuthError] = useState("");
+  const [unauthorizedDomain, setUnauthorizedDomain] = useState("");
 
   useEffect(() => {
     const unsubscribe = initGoogleAuth(
@@ -48,6 +50,7 @@ export default function App() {
         setGoogleUser(user);
         setGoogleAccessToken(token);
         setGoogleAuthError("");
+        setUnauthorizedDomain("");
       },
       (user) => {
         setGoogleUser(user);
@@ -59,12 +62,16 @@ export default function App() {
 
   const handleGoogleSignIn = async () => {
     setGoogleAuthError("");
+    setUnauthorizedDomain("");
     setIsSigningInGoogle(true);
     try {
       const res = await googleSignIn();
       setGoogleUser(res.user);
       setGoogleAccessToken(res.accessToken);
     } catch (err) {
+      if (err instanceof GoogleAuthError && err.code === "auth/unauthorized-domain") {
+        setUnauthorizedDomain(err.hostname);
+      }
       const msg =
         err instanceof Error
           ? err.message
@@ -241,6 +248,7 @@ export default function App() {
             googleAccessToken={googleAccessToken}
             isSigningInGoogle={isSigningInGoogle}
             googleAuthError={googleAuthError}
+            unauthorizedDomain={unauthorizedDomain}
             onGoogleSignIn={handleGoogleSignIn}
             onGoogleLogout={handleGoogleLogout}
             onGoogleTokenExpired={handleGoogleTokenExpired}
@@ -256,6 +264,7 @@ export default function App() {
             googleAccessToken={googleAccessToken}
             isSigningInGoogle={isSigningInGoogle}
             googleAuthError={googleAuthError}
+            unauthorizedDomain={unauthorizedDomain}
             onGoogleSignIn={handleGoogleSignIn}
             onGoogleLogout={handleGoogleLogout}
             onGoogleTokenExpired={handleGoogleTokenExpired}
