@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { User } from "firebase/auth";
 import { TopBar, type AppView } from "./components/TopBar";
 import { StudentGate } from "./components/StudentGate";
 import { ExamWorkspace } from "./components/ExamWorkspace";
@@ -11,6 +12,13 @@ import {
   loadSubmissions,
   saveSubmission
 } from "./utils/storage";
+import {
+  clearCachedAccessToken,
+  getCachedAccessToken,
+  googleLogout,
+  googleSignIn,
+  initGoogleAuth
+} from "./utils/googleAuth";
 import type { GradeKey, LessonDefinition, SubmissionRecord } from "./types/curriculum";
 
 export default function App() {
@@ -26,6 +34,65 @@ export default function App() {
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>(() =>
     loadSubmissions()
   );
+
+  const [googleUser, setGoogleUser] = useState<User | null>(null);
+  const [googleAccessToken, setGoogleAccessToken] = useState<string | null>(() =>
+    getCachedAccessToken()
+  );
+  const [isSigningInGoogle, setIsSigningInGoogle] = useState(false);
+  const [googleAuthError, setGoogleAuthError] = useState("");
+
+  useEffect(() => {
+    const unsubscribe = initGoogleAuth(
+      (user, token) => {
+        setGoogleUser(user);
+        setGoogleAccessToken(token);
+        setGoogleAuthError("");
+      },
+      (user) => {
+        setGoogleUser(user);
+        setGoogleAccessToken(null);
+      }
+    );
+    return () => unsubscribe();
+  }, []);
+
+  const handleGoogleSignIn = async () => {
+    setGoogleAuthError("");
+    setIsSigningInGoogle(true);
+    try {
+      const res = await googleSignIn();
+      setGoogleUser(res.user);
+      setGoogleAccessToken(res.accessToken);
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Đăng nhập Google không thành công. Vui lòng thử lại.";
+      setGoogleAuthError(msg);
+    } finally {
+      setIsSigningInGoogle(false);
+    }
+  };
+
+  const handleGoogleLogout = async () => {
+    setGoogleAuthError("");
+    try {
+      await googleLogout();
+      setGoogleUser(null);
+      setGoogleAccessToken(null);
+    } catch {
+      setGoogleAuthError("Không thể đăng xuất tài khoản Google lúc này.");
+    }
+  };
+
+  const handleGoogleTokenExpired = () => {
+    clearCachedAccessToken();
+    setGoogleAccessToken(null);
+    setGoogleAuthError(
+      "Phiên cấp quyền Google đã hết hạn. Vui lòng bấm Kết nối lại với Google."
+    );
+  };
 
   const handleSelectGrade = (grade: GradeKey | "") => {
     setSelectedGrade(grade);
@@ -146,6 +213,8 @@ export default function App() {
             gateError={gateError}
             passwordError={passwordError}
             submissionCount={submissions.length}
+            googleEmail={googleUser?.email || null}
+            isGoogleConnected={Boolean(googleUser && googleAccessToken)}
             onSelectGrade={handleSelectGrade}
             onSelectClass={handleSelectClass}
             onSelectStudent={handleSelectStudent}
@@ -167,6 +236,14 @@ export default function App() {
             grade={selectedGrade}
             studentClass={selectedClass}
             studentName={selectedStudent}
+            allSubmissions={submissions}
+            googleUser={googleUser}
+            googleAccessToken={googleAccessToken}
+            isSigningInGoogle={isSigningInGoogle}
+            googleAuthError={googleAuthError}
+            onGoogleSignIn={handleGoogleSignIn}
+            onGoogleLogout={handleGoogleLogout}
+            onGoogleTokenExpired={handleGoogleTokenExpired}
             onBackToGate={() => handleNavigate("gate")}
             onSubmitResult={handleSubmitResult}
           />
@@ -175,6 +252,13 @@ export default function App() {
         {view === "ledger" && (
           <SubmissionsLedger
             records={submissions}
+            googleUser={googleUser}
+            googleAccessToken={googleAccessToken}
+            isSigningInGoogle={isSigningInGoogle}
+            googleAuthError={googleAuthError}
+            onGoogleSignIn={handleGoogleSignIn}
+            onGoogleLogout={handleGoogleLogout}
+            onGoogleTokenExpired={handleGoogleTokenExpired}
             onExportCsv={() => exportSubmissionsCsv(submissions)}
             onDeleteRecord={handleDeleteRecord}
             onClearAll={handleClearSavedData}

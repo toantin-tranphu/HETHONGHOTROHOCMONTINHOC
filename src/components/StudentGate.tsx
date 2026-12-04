@@ -3,6 +3,7 @@ import {
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
+  FileSpreadsheet,
   GraduationCap,
   Lock,
   Search,
@@ -22,6 +23,8 @@ interface StudentGateProps {
   gateError: string;
   passwordError: string;
   submissionCount: number;
+  googleEmail: string | null;
+  isGoogleConnected: boolean;
   onSelectGrade: (grade: GradeKey | "") => void;
   onSelectClass: (className: string) => void;
   onSelectStudent: (studentName: string) => void;
@@ -43,6 +46,8 @@ export const StudentGate: React.FC<StudentGateProps> = ({
   gateError,
   passwordError,
   submissionCount,
+  googleEmail,
+  isGoogleConnected,
   onSelectGrade,
   onSelectClass,
   onSelectStudent,
@@ -263,6 +268,19 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                   {submissionCount} bài nộp
                 </button>
               </div>
+
+              <button
+                type="button"
+                onClick={onOpenLedger}
+                className="flex w-full min-h-[42px] items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
+              >
+                <FileSpreadsheet className="h-4 w-4 shrink-0" />
+                <span className="truncate">
+                  {isGoogleConnected && googleEmail
+                    ? `Sao lưu Google Sheets (${googleEmail})`
+                    : "Bảng kết quả & Sao lưu Google Sheets"}
+                </span>
+              </button>
 
               {!confirmClear ? (
                 <button

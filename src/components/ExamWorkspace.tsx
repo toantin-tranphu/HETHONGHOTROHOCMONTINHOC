@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from "react";
+import type { User } from "firebase/auth";
 import {
   ArrowLeft,
   BookOpenCheck,
@@ -13,12 +14,21 @@ import type {
   ResultDetail,
   SubmissionRecord
 } from "../types/curriculum";
+import { GoogleSheetsBackupCard } from "./GoogleSheetsBackupCard";
 
 interface ExamWorkspaceProps {
   lesson: LessonDefinition;
   grade: GradeKey;
   studentClass: string;
   studentName: string;
+  allSubmissions: SubmissionRecord[];
+  googleUser: User | null;
+  googleAccessToken: string | null;
+  isSigningInGoogle: boolean;
+  googleAuthError: string;
+  onGoogleSignIn: () => Promise<void>;
+  onGoogleLogout: () => Promise<void>;
+  onGoogleTokenExpired: () => void;
   onBackToGate: () => void;
   onSubmitResult: (record: SubmissionRecord) => { ok: boolean; reason?: string };
 }
@@ -28,6 +38,14 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
   grade,
   studentClass,
   studentName,
+  allSubmissions,
+  googleUser,
+  googleAccessToken,
+  isSigningInGoogle,
+  googleAuthError,
+  onGoogleSignIn,
+  onGoogleLogout,
+  onGoogleTokenExpired,
   onBackToGate,
   onSubmitResult
 }) => {
@@ -481,6 +499,18 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                     {saveMessage.text}
                   </div>
                 )}
+
+                <GoogleSheetsBackupCard
+                  compact
+                  records={allSubmissions.length > 0 ? allSubmissions : [submittedRecord]}
+                  googleUser={googleUser}
+                  accessToken={googleAccessToken}
+                  isSigningIn={isSigningInGoogle}
+                  authError={googleAuthError}
+                  onGoogleSignIn={onGoogleSignIn}
+                  onGoogleLogout={onGoogleLogout}
+                  onTokenExpired={onGoogleTokenExpired}
+                />
 
                 <div className="rounded-2xl border border-slate-200 bg-white p-6">
                   <h3 className="display-font text-lg font-bold text-[#182B49]">

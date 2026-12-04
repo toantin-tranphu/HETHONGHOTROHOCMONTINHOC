@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import type { User } from "firebase/auth";
 import {
   ArrowLeft,
   Download,
@@ -7,9 +8,17 @@ import {
   Trash2
 } from "lucide-react";
 import type { GradeKey, SubmissionRecord } from "../types/curriculum";
+import { GoogleSheetsBackupCard } from "./GoogleSheetsBackupCard";
 
 interface SubmissionsLedgerProps {
   records: SubmissionRecord[];
+  googleUser: User | null;
+  googleAccessToken: string | null;
+  isSigningInGoogle: boolean;
+  googleAuthError: string;
+  onGoogleSignIn: () => Promise<void>;
+  onGoogleLogout: () => Promise<void>;
+  onGoogleTokenExpired: () => void;
   onExportCsv: () => void;
   onDeleteRecord: (id: string) => void;
   onClearAll: () => void;
@@ -18,6 +27,13 @@ interface SubmissionsLedgerProps {
 
 export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
   records,
+  googleUser,
+  googleAccessToken,
+  isSigningInGoogle,
+  googleAuthError,
+  onGoogleSignIn,
+  onGoogleLogout,
+  onGoogleTokenExpired,
   onExportCsv,
   onDeleteRecord,
   onClearAll,
@@ -74,7 +90,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
             Bảng kết quả đã lưu
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">
-            Theo dõi điểm số trắc nghiệm, bài tự luận của học sinh và xuất dữ liệu ra tệp CSV.
+            Theo dõi điểm số trắc nghiệm, bài tự luận của học sinh, xuất tệp CSV hoặc sao lưu theo từng lớp lên Google Sheets.
           </p>
         </div>
 
@@ -98,6 +114,20 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
             <span>Xuất CSV</span>
           </button>
         </div>
+      </div>
+
+      {/* Google Sheets Per-Class Backup */}
+      <div className="mt-6">
+        <GoogleSheetsBackupCard
+          records={records}
+          googleUser={googleUser}
+          accessToken={googleAccessToken}
+          isSigningIn={isSigningInGoogle}
+          authError={googleAuthError}
+          onGoogleSignIn={onGoogleSignIn}
+          onGoogleLogout={onGoogleLogout}
+          onTokenExpired={onGoogleTokenExpired}
+        />
       </div>
 
       {/* Summary KPI Row */}
