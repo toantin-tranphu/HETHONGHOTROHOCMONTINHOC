@@ -24,7 +24,7 @@ class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F8FAFC] p-8 text-[#182B49]">
+        <div className="min-h-screen bg-[#FAF8F5] p-8 text-[#132A20]">
           <div className="mx-auto max-w-xl rounded-2xl border border-red-200 bg-white p-6">
             <h1 className="text-lg font-bold text-red-700">
               Không thể hiển thị ứng dụng

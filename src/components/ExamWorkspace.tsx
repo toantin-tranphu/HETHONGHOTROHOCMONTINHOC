@@ -2,10 +2,15 @@ import React, { useMemo, useRef, useState } from "react";
 import type { User } from "firebase/auth";
 import {
   ArrowLeft,
+  Award,
   BookOpenCheck,
   CheckCircle2,
+  Gift,
   RotateCcw,
   Send,
+  Snowflake,
+  Star,
+  TreePine,
   XCircle
 } from "lucide-react";
 import type {
@@ -183,10 +188,18 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
   return (
     <div>
       {/* Exam Header Banner */}
-      <section className="border-b border-slate-200 bg-[#182B49] text-white">
-        <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-end">
+      <section className="relative overflow-hidden border-b border-[#DCE5DF] bg-gradient-to-br from-[#143D2B] via-[#184A35] to-[#1D573E] text-white">
+        <div className="pointer-events-none absolute -right-4 top-2 opacity-15" aria-hidden="true">
+          <Snowflake className="h-24 w-24 text-white" />
+        </div>
+        <div className="pointer-events-none absolute right-24 bottom-2 opacity-15 hidden sm:block" aria-hidden="true">
+          <TreePine className="h-16 w-16 text-amber-200" />
+        </div>
+
+        <div className="relative mx-auto flex max-w-[1200px] flex-col justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
               <span>{lesson.kicker}</span>
               <span aria-hidden="true">·</span>
               <span>Khối {grade}</span>
@@ -196,16 +209,17 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
             <h1 className="display-font mt-2 text-2xl font-bold leading-tight sm:text-3xl [text-wrap:balance]">
               {lesson.title}
             </h1>
-            <p className="mt-2 text-sm text-slate-200 tracking-wide">
+            <p className="mt-2 text-sm text-emerald-100 tracking-wide">
               Học sinh: <strong className="font-semibold text-white">{studentName}</strong>
-              <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
+              <span className="mx-2 text-emerald-300/70" aria-hidden="true">·</span>
               <span>{lesson.subtitle}</span>
             </p>
           </div>
 
-          <div className="shrink-0 rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-left md:text-right">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
-              Thang điểm đánh giá
+          <div className="shrink-0 rounded-xl border border-amber-300/30 bg-white/10 px-5 py-3 text-left backdrop-blur-xs md:text-right">
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-emerald-100">
+              <Award className="h-3.5 w-3.5 text-amber-300" />
+              <span>Thang điểm đánh giá</span>
             </p>
             <p className="mono-font mt-0.5 text-2xl font-bold text-amber-300 tabular-nums">
               {submittedRecord
@@ -220,10 +234,10 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Main Exam Content */}
           <div className="space-y-10 lg:col-span-8">
-            <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-5">
-              <BookOpenCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#205B8D]" />
+            <div className="flex items-start gap-3.5 rounded-xl border border-[#DCE5DF] bg-white p-5">
+              <BookOpenCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#143D2B]" />
               <div>
-                <h2 className="text-sm font-bold text-[#182B49]">
+                <h2 className="text-sm font-bold text-[#132A20]">
                   Hướng dẫn làm bài
                 </h2>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -237,13 +251,13 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
             <form id="exam-form" onSubmit={handleSubmit} className="space-y-10">
               {/* Part I */}
               <section aria-labelledby="part1-heading">
-                <div className="mb-4 border-b border-slate-200 pb-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#205B8D]">
+                <div className="mb-4 border-b border-[#DCE5DF] pb-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
                     Phần I · {totalMc} câu hỏi · 1 điểm / câu
                   </p>
                   <h2
                     id="part1-heading"
-                    className="display-font mt-1 text-xl font-bold text-[#182B49]"
+                    className="display-font mt-1 text-xl font-bold text-[#132A20]"
                   >
                     Trắc nghiệm nhiều lựa chọn
                   </h2>
@@ -254,10 +268,10 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                     <article
                       key={qIndex}
                       id={`mc-${qIndex}`}
-                      className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+                      className="rounded-xl border border-[#DCE5DF] bg-white p-5 sm:p-6"
                     >
-                      <p className="whitespace-pre-line text-base font-semibold leading-relaxed text-[#182B49]">
-                        <span className="mono-font mr-1.5 text-sm font-bold text-[#205B8D]">
+                      <p className="whitespace-pre-line text-base font-semibold leading-relaxed text-[#132A20]">
+                        <span className="mono-font mr-1.5 text-sm font-bold text-[#B91C1C]">
                           Câu {qIndex + 1}.
                         </span>
                         {question.q}
@@ -271,8 +285,8 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                               key={optIndex}
                               className={`flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border px-3.5 py-2.5 text-sm leading-relaxed transition-colors ${
                                 checked
-                                  ? "border-[#205B8D] bg-sky-50/80 text-[#182B49] font-medium"
-                                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                                  ? "border-[#143D2B] bg-emerald-50/70 text-[#132A20] font-medium"
+                                  : "border-[#DCE5DF] bg-white text-slate-700 hover:border-emerald-200 hover:bg-[#F7FAF8]"
                               }`}
                             >
                               <input
@@ -286,10 +300,10 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                                     [qIndex]: optIndex
                                   }))
                                 }
-                                className="mt-1 h-4 w-4 shrink-0 accent-[#205B8D]"
+                                className="mt-1 h-4 w-4 shrink-0 accent-[#143D2B]"
                               />
                               <span className="whitespace-pre-line">
-                                <strong className="mr-1.5 font-semibold text-[#205B8D]">
+                                <strong className="mr-1.5 font-semibold text-[#143D2B]">
                                   {optionLetters[optIndex]}.
                                 </strong>
                                 {opt}
@@ -305,14 +319,14 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
 
               {/* Part II */}
               <section aria-labelledby="part2-heading">
-                <div className="mb-4 border-b border-slate-200 pb-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#205B8D]">
+                <div className="mb-4 border-b border-[#DCE5DF] pb-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
                     Phần II · {totalTf} nhận định ·{" "}
                     {lesson.isAssessment ? "0.25 điểm / ý" : "1 điểm / ý"}
                   </p>
                   <h2
                     id="part2-heading"
-                    className="display-font mt-1 text-xl font-bold text-[#182B49]"
+                    className="display-font mt-1 text-xl font-bold text-[#132A20]"
                   >
                     Trắc nghiệm Đúng / Sai
                   </h2>
@@ -331,14 +345,14 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                     return (
                       <React.Fragment key={tfIndex}>
                         {showContext && (
-                          <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-5">
+                          <div className="rounded-xl border border-[#DCE5DF] bg-[#F7FAF8] p-5">
                             {item.context && (
-                              <p className="text-sm font-semibold leading-relaxed text-[#182B49]">
+                              <p className="text-sm font-semibold leading-relaxed text-[#132A20]">
                                 {item.context}
                               </p>
                             )}
                             {item.code && (
-                              <pre className="mono-font mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white p-4 text-xs leading-relaxed text-[#182B49]">
+                              <pre className="mono-font mt-3 overflow-x-auto rounded-lg border border-[#DCE5DF] bg-white p-4 text-xs leading-relaxed text-[#132A20]">
                                 <code>{item.code}</code>
                               </pre>
                             )}
@@ -347,10 +361,10 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
 
                         <article
                           id={`tf-${tfIndex}`}
-                          className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+                          className="rounded-xl border border-[#DCE5DF] bg-white p-5 sm:p-6"
                         >
-                          <p className="text-base font-semibold leading-relaxed text-[#182B49]">
-                            <span className="mono-font mr-1.5 text-sm font-bold text-[#205B8D]">
+                          <p className="text-base font-semibold leading-relaxed text-[#132A20]">
+                            <span className="mono-font mr-1.5 text-sm font-bold text-[#B91C1C]">
                               Nhận định {tfIndex + 1}.
                             </span>
                             {item.q}
@@ -367,8 +381,8 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                                   key={label}
                                   className={`flex min-h-[44px] min-w-[120px] cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
                                     checked
-                                      ? "border-[#205B8D] bg-sky-50/80 text-[#182B49]"
-                                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                                      ? "border-[#143D2B] bg-emerald-50/70 text-[#132A20]"
+                                      : "border-[#DCE5DF] bg-white text-slate-700 hover:border-emerald-200 hover:bg-[#F7FAF8]"
                                   }`}
                                 >
                                   <input
@@ -381,7 +395,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                                         [tfIndex]: val
                                       }))
                                     }
-                                    className="h-4 w-4 accent-[#205B8D]"
+                                    className="h-4 w-4 accent-[#143D2B]"
                                   />
                                   <span>{label}</span>
                                 </label>
@@ -398,20 +412,20 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
               {/* Part III Essay */}
               {!lesson.isAssessment && lesson.essay && (
                 <section aria-labelledby="part3-heading">
-                  <div className="mb-4 border-b border-slate-200 pb-3">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#205B8D]">
+                  <div className="mb-4 border-b border-[#DCE5DF] pb-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
                       Phần III · Tự luận ôn tập
                     </p>
                     <h2
                       id="part3-heading"
-                      className="display-font mt-1 text-xl font-bold text-[#182B49]"
+                      className="display-font mt-1 text-xl font-bold text-[#132A20]"
                     >
                       Câu hỏi tự luận
                     </h2>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-                    <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-sm font-semibold leading-relaxed text-[#182B49] whitespace-pre-line">
+                  <div className="rounded-xl border border-[#DCE5DF] bg-white p-5 sm:p-6">
+                    <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-sm font-semibold leading-relaxed text-[#132A20] whitespace-pre-line">
                       {lesson.essay}
                     </div>
 
@@ -427,7 +441,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                       value={essayAnswer}
                       onChange={(e) => setEssayAnswer(e.target.value)}
                       placeholder="Nhập câu trả lời tự luận rõ ràng, đầy đủ ý..."
-                      className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-4 text-sm leading-relaxed text-[#182B49] placeholder:text-slate-400 focus:border-[#205B8D] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-[#DCE5DF] bg-white p-4 text-sm leading-relaxed text-[#132A20] placeholder:text-slate-400 focus:border-[#143D2B] focus:outline-none"
                     />
                     <p className="mt-2 text-xs text-slate-500">
                       Câu trả lời tự luận được lưu kèm kết quả để giáo viên đối chiếu và nhận xét.
@@ -437,24 +451,24 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
               )}
 
               {/* Bottom Mobile/Inline Actions */}
-              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-6 lg:hidden">
+              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#DCE5DF] pt-6 lg:hidden">
                 <button
                   type="button"
                   onClick={onBackToGate}
-                  className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="min-h-[44px] rounded-xl border border-[#DCE5DF] bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#F7FAF8]"
                 >
                   Quay lại
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="min-h-[44px] rounded-xl border border-[#DCE5DF] bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#F7FAF8]"
                 >
                   Làm lại
                 </button>
                 <button
                   type="submit"
-                  className="min-h-[44px] rounded-xl bg-[#205B8D] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#17476F]"
+                  className="min-h-[44px] rounded-xl bg-[#B91C1C] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B]"
                 >
                   Nộp bài và chấm điểm
                 </button>
@@ -466,20 +480,24 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
               <section
                 ref={resultsRef}
                 aria-live="polite"
-                className="space-y-6 border-t border-slate-200 pt-8"
+                className="space-y-6 border-t border-[#DCE5DF] pt-8"
               >
-                <div className="rounded-2xl bg-[#182B49] p-6 text-white sm:p-7">
-                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#143D2B] via-[#184A35] to-[#1D573E] p-6 text-white sm:p-7">
+                  <div className="pointer-events-none absolute -right-3 -top-3 opacity-15" aria-hidden="true">
+                    <Gift className="h-24 w-24 text-amber-200" />
+                  </div>
+                  <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-                        Kết quả chấm điểm tự động
+                      <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
+                        <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
+                        <span>Kết quả chấm điểm tự động</span>
                       </p>
                       <h2 className="display-font mt-1 text-2xl font-bold">
                         Hoàn thành bài làm
                       </h2>
-                      <p className="mt-1.5 text-sm text-slate-200">
+                      <p className="mt-1.5 text-sm text-emerald-100">
                         Phần I: {submittedRecord.part1_correct}/{submittedRecord.part1_total} câu
-                        <span className="mx-2 text-slate-400">·</span>
+                        <span className="mx-2 text-emerald-300/70">·</span>
                         Phần II: {submittedRecord.part2_correct}/{submittedRecord.part2_total} ý
                       </p>
                     </div>
@@ -515,26 +533,26 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                   onTokenExpired={onGoogleTokenExpired}
                 />
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-6">
-                  <h3 className="display-font text-lg font-bold text-[#182B49]">
+                <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6">
+                  <h3 className="display-font text-lg font-bold text-[#132A20]">
                     Bảng thông báo kết quả
                   </h3>
                   <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    <div className="rounded-xl bg-slate-50 p-3.5">
+                    <div className="rounded-xl bg-[#F7FAF8] p-3.5">
                       <dt className="text-xs font-semibold text-slate-500">Khối · Lớp</dt>
-                      <dd className="mt-1 font-bold text-[#182B49]">
+                      <dd className="mt-1 font-bold text-[#132A20]">
                         Khối {submittedRecord.grade} · {submittedRecord.student_class}
                       </dd>
                     </div>
-                    <div className="rounded-xl bg-slate-50 p-3.5">
+                    <div className="rounded-xl bg-[#F7FAF8] p-3.5">
                       <dt className="text-xs font-semibold text-slate-500">Họ và tên học sinh</dt>
-                      <dd className="mt-1 font-bold text-[#182B49]">
+                      <dd className="mt-1 font-bold text-[#132A20]">
                         {submittedRecord.student_name}
                       </dd>
                     </div>
-                    <div className="rounded-xl bg-slate-50 p-3.5">
+                    <div className="rounded-xl bg-[#F7FAF8] p-3.5">
                       <dt className="text-xs font-semibold text-slate-500">Bài học / Đánh giá</dt>
-                      <dd className="mt-1 font-bold text-[#182B49]">
+                      <dd className="mt-1 font-bold text-[#132A20]">
                         {submittedRecord.lesson_title}
                       </dd>
                     </div>
@@ -550,9 +568,9 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                         {submittedRecord.wrong_count} / {totalObjective}
                       </dd>
                     </div>
-                    <div className="rounded-xl bg-sky-50/70 p-3.5">
-                      <dt className="text-xs font-semibold text-[#205B8D]">Điểm trắc nghiệm</dt>
-                      <dd className="mono-font mt-1 text-xl font-bold text-[#182B49] tabular-nums">
+                    <div className="rounded-xl bg-amber-50/80 p-3.5">
+                      <dt className="text-xs font-semibold text-amber-800">Điểm trắc nghiệm</dt>
+                      <dd className="mono-font mt-1 text-xl font-bold text-[#132A20] tabular-nums">
                         {submittedRecord.score} / {submittedRecord.total_possible}
                       </dd>
                     </div>
@@ -560,7 +578,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="display-font text-lg font-bold text-[#182B49]">
+                  <h3 className="display-font text-lg font-bold text-[#132A20]">
                     Đáp án và giải thích chi tiết
                   </h3>
                   {details.map((detail, idx) => (
@@ -585,14 +603,14 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                           </span>
                         )}
                         <span className="text-slate-400">·</span>
-                        <span className="text-[#182B49]">
+                        <span className="text-[#132A20]">
                           {detail.part === "multiple"
                             ? `Phần I - Câu ${detail.index}`
                             : `Phần II - Nhận định ${detail.index}`}
                         </span>
                       </div>
 
-                      <p className="mt-2 whitespace-pre-line font-semibold text-[#182B49]">
+                      <p className="mt-2 whitespace-pre-line font-semibold text-[#132A20]">
                         {detail.question}
                       </p>
 
@@ -610,7 +628,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                       )}
 
                       <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                        <span className="font-semibold text-[#182B49]">Giải thích:</span>{" "}
+                        <span className="font-semibold text-[#132A20]">Giải thích:</span>{" "}
                         {detail.explain}
                       </p>
                     </article>
@@ -618,11 +636,11 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                 </div>
 
                 {!lesson.isAssessment && lesson.essayAnswerGuide && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-6">
-                    <h3 className="display-font text-lg font-bold text-[#182B49]">
+                  <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6">
+                    <h3 className="display-font text-lg font-bold text-[#132A20]">
                       Gợi ý đáp án và hướng dẫn phần Tự luận
                     </h3>
-                    <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-sm leading-relaxed text-[#182B49]">
+                    <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-[#DCE5DF] bg-[#F7FAF8] p-4 font-sans text-sm leading-relaxed text-[#132A20]">
                       {lesson.essayAnswerGuide}
                     </pre>
                   </div>
@@ -632,22 +650,23 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
           </div>
 
           {/* Right Sticky Question Navigator & Controls */}
-          <aside className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-4 lg:sticky lg:top-20">
-            <div className="border-b border-slate-100 pb-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Tiến độ làm bài
+          <aside className="rounded-2xl border border-[#DCE5DF] bg-white p-5 lg:col-span-4 lg:sticky lg:top-20">
+            <div className="border-b border-[#EDF3EE] pb-4">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+                <TreePine className="h-3.5 w-3.5 text-[#143D2B]" />
+                <span>Tiến độ làm bài</span>
               </p>
               <div className="mt-1 flex items-baseline justify-between">
-                <p className="display-font text-lg font-bold text-[#182B49]">
+                <p className="display-font text-lg font-bold text-[#132A20]">
                   Bảng theo dõi câu hỏi
                 </p>
-                <span className="mono-font text-sm font-bold text-[#205B8D] tabular-nums">
+                <span className="mono-font text-sm font-bold text-[#143D2B] tabular-nums">
                   {answeredCount}/{totalObjective}
                 </span>
               </div>
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#EDF3EE]">
                 <div
-                  className="h-full bg-[#205B8D] transition-all duration-200"
+                  className="h-full bg-[#B91C1C] transition-all duration-200"
                   style={{
                     width: `${totalObjective > 0 ? Math.round((answeredCount / totalObjective) * 100) : 0}%`
                   }}
@@ -670,8 +689,8 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                         onClick={() => scrollToQuestion(`mc-${i}`)}
                         className={`mono-font min-h-[38px] rounded-lg border text-xs font-semibold tabular-nums transition-colors ${
                           answered
-                            ? "border-[#205B8D] bg-[#205B8D] text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
+                            ? "border-[#143D2B] bg-[#143D2B] text-white"
+                            : "border-[#DCE5DF] bg-[#F7FAF8] text-slate-700 hover:border-emerald-200"
                         }`}
                       >
                         {i + 1}
@@ -695,8 +714,8 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                         onClick={() => scrollToQuestion(`tf-${i}`)}
                         className={`mono-font min-h-[38px] rounded-lg border text-xs font-semibold tabular-nums transition-colors ${
                           answered
-                            ? "border-[#205B8D] bg-[#205B8D] text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
+                            ? "border-[#143D2B] bg-[#143D2B] text-white"
+                            : "border-[#DCE5DF] bg-[#F7FAF8] text-slate-700 hover:border-emerald-200"
                         }`}
                       >
                         ĐS {i + 1}
@@ -707,11 +726,11 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
               </div>
             </div>
 
-            <div className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
+            <div className="mt-6 space-y-2.5 border-t border-[#EDF3EE] pt-5">
               <button
                 type="submit"
                 form="exam-form"
-                className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#205B8D] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17476F]"
+                className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#B91C1C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B]"
               >
                 <Send className="h-4 w-4" />
                 <span>Nộp bài và chấm điểm</span>
@@ -721,7 +740,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE5DF] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F7FAF8]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Làm lại</span>
@@ -729,7 +748,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={onBackToGate}
-                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE5DF] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F7FAF8]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Chọn bài khác</span>

@@ -1,14 +1,17 @@
 import React, { useMemo, useState } from "react";
 import {
+  AlertCircle,
+  Bell,
   BookOpen,
   CheckCircle2,
-  ClipboardCheck,
   FileSpreadsheet,
-  GraduationCap,
+  Gift,
   Lock,
   Search,
+  Snowflake,
+  Star,
   Trash2,
-  AlertCircle
+  TreePine
 } from "lucide-react";
 import { STUDENTS } from "../data/students";
 import { getLessonsForGrade } from "../data/lessons";
@@ -98,40 +101,61 @@ export const StudentGate: React.FC<StudentGateProps> = ({
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:py-10">
-      <section className="mb-8 border-b border-slate-200 pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#205B8D]">
-          <span>Trường THPT Trần Phú</span>
-          <span aria-hidden="true">·</span>
-          <span>Môn Tin học THPT</span>
-          <span aria-hidden="true">·</span>
-          <span>Khối 10 · 11 · 12</span>
+      <section className="relative mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-[#143D2B] via-[#184A35] to-[#1D573E] px-6 py-7 text-white sm:px-8 sm:py-8">
+        {/* Subtle festive snowfall and winter accents in banner */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <Snowflake className="christmas-snow-particle absolute right-10 top-3 h-7 w-7 text-white/20" />
+          <Snowflake
+            className="christmas-snow-particle absolute right-36 top-2 h-4 w-4 text-amber-200/30"
+            style={{ animationDelay: "1.8s" }}
+          />
+          <Snowflake
+            className="christmas-snow-particle absolute right-64 top-4 h-5 w-5 text-white/15"
+            style={{ animationDelay: "3.4s" }}
+          />
+          <TreePine className="absolute -bottom-3 right-6 hidden h-28 w-28 text-white/8 sm:block" />
+          <Gift className="absolute bottom-3 right-36 hidden h-12 w-12 text-amber-300/15 sm:block" />
         </div>
-        <h1 className="display-font mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[#182B49] sm:text-4xl [text-wrap:balance]">
-          Hệ thống ôn tập và kiểm tra đánh giá môn Tin học
-        </h1>
-        <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-slate-600">
-          Chọn đúng khối, lớp và họ tên học sinh để vào bài ôn tập theo từng bài học hoặc tham gia kiểm tra đánh giá thường xuyên.
-        </p>
+
+        <div className="relative z-10">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider text-amber-300">
+            <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Giáng Sinh An Lành</span>
+            <span aria-hidden="true">·</span>
+            <span>Trường THPT Trần Phú</span>
+            <span aria-hidden="true">·</span>
+            <span>Khối 10 · 11 · 12</span>
+          </div>
+          <h1 className="display-font mt-2.5 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+            Hệ thống ôn tập và kiểm tra đánh giá môn Tin học
+          </h1>
+          <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-emerald-50/90">
+            Chọn đúng khối, lớp và họ tên học sinh để vào bài ôn tập theo từng bài học hoặc tham gia kiểm tra đánh giá thường xuyên.
+          </p>
+        </div>
       </section>
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         {/* Left Column: Student Identity Panel */}
-        <aside className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-          <div className="border-b border-slate-100 pb-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Bước 1 · Xác nhận thông tin
-            </p>
-            <h2 className="display-font mt-1 text-xl font-bold text-[#182B49]">
-              Hồ sơ học sinh
-            </h2>
+        <aside className="rounded-2xl border border-[#DCE5DF] bg-white p-6 lg:col-span-5">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-[#B91C1C]">
+                Bước 1 · Xác nhận thông tin
+              </p>
+              <h2 className="display-font mt-1 text-xl font-bold text-[#132A20]">
+                Hồ sơ học sinh
+              </h2>
+            </div>
+            <TreePine className="h-5 w-5 text-[#143D2B]/70" aria-hidden="true" />
           </div>
 
           <div className="mt-5 space-y-5">
             <div>
-              <span className="block text-sm font-semibold text-[#182B49]">
+              <span className="block text-sm font-semibold text-[#132A20]">
                 Chọn khối học
               </span>
-              <div className="mt-2 grid grid-cols-3 gap-2 rounded-xl bg-slate-100 p-1">
+              <div className="mt-2 grid grid-cols-3 gap-2 rounded-xl bg-[#F2F6F3] p-1">
                 {(["10", "11", "12"] as GradeKey[]).map((grade) => {
                   const active = selectedGrade === grade;
                   return (
@@ -144,8 +168,8 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                       }}
                       className={`min-h-[42px] rounded-lg px-3 py-2 text-sm font-semibold transition-all whitespace-nowrap ${
                         active
-                          ? "bg-[#182B49] text-white shadow-sm"
-                          : "text-slate-600 hover:text-[#182B49]"
+                          ? "bg-[#143D2B] text-white shadow-sm"
+                          : "text-slate-600 hover:text-[#143D2B]"
                       }`}
                     >
                       Khối {grade}
@@ -158,7 +182,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
             <div>
               <label
                 htmlFor="class-select"
-                className="block text-sm font-semibold text-[#182B49]"
+                className="block text-sm font-semibold text-[#132A20]"
               >
                 Chọn lớp
               </label>
@@ -170,7 +194,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                   setStudentQuery("");
                   onSelectClass(e.target.value);
                 }}
-                className="mt-2 w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#182B49] disabled:bg-slate-50 disabled:text-slate-400 focus:border-[#205B8D] focus:outline-none"
+                className="mt-2 w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#132A20] disabled:bg-slate-50 disabled:text-slate-400 focus:border-[#143D2B] focus:outline-none"
               >
                 <option value="">-- Chọn lớp --</option>
                 {classList.map((cls) => (
@@ -185,7 +209,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="student-select"
-                  className="block text-sm font-semibold text-[#182B49]"
+                  className="block text-sm font-semibold text-[#132A20]"
                 >
                   Họ và tên học sinh
                 </label>
@@ -205,7 +229,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                     onChange={(e) => setStudentQuery(e.target.value)}
                     placeholder="Tìm nhanh theo tên học sinh..."
                     aria-label="Tìm nhanh theo tên học sinh"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-[#182B49] placeholder:text-slate-400 focus:border-[#205B8D] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-[#132A20] placeholder:text-slate-400 focus:border-[#143D2B] focus:bg-white focus:outline-none"
                   />
                 </div>
               )}
@@ -215,7 +239,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                 disabled={!selectedClass}
                 value={selectedStudent}
                 onChange={(e) => onSelectStudent(e.target.value)}
-                className="mt-2 w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#182B49] disabled:bg-slate-50 disabled:text-slate-400 focus:border-[#205B8D] focus:outline-none"
+                className="mt-2 w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#132A20] disabled:bg-slate-50 disabled:text-slate-400 focus:border-[#143D2B] focus:outline-none"
               >
                 <option value="">-- Chọn họ và tên học sinh --</option>
                 {studentList.map((name) => (
@@ -227,16 +251,16 @@ export const StudentGate: React.FC<StudentGateProps> = ({
             </div>
 
             {selectedStudent && (
-              <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#205B8D] text-white">
-                    <GraduationCap className="h-5 w-5" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B91C1C] text-white">
+                    <Gift className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#205B8D]">
+                    <p className="text-xs font-semibold tracking-wider text-[#143D2B]">
                       Đã xác nhận học sinh
                     </p>
-                    <p className="display-font mt-0.5 truncate text-lg font-bold text-[#182B49]">
+                    <p className="display-font mt-0.5 truncate text-lg font-bold text-[#132A20]">
                       {selectedStudent}
                     </p>
                     <p className="mt-0.5 text-sm font-medium text-slate-600">
@@ -263,7 +287,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                 <button
                   type="button"
                   onClick={onOpenLedger}
-                  className="font-semibold text-[#205B8D] hover:underline tabular-nums"
+                  className="font-semibold text-[#B91C1C] hover:underline tabular-nums"
                 >
                   {submissionCount} bài nộp
                 </button>
@@ -320,19 +344,19 @@ export const StudentGate: React.FC<StudentGateProps> = ({
         </aside>
 
         {/* Right Column: Lesson & Assessment Catalog */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7">
+        <section className="rounded-2xl border border-[#DCE5DF] bg-white p-6 lg:col-span-7">
           <div className="flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-semibold tracking-wider text-[#B91C1C]">
                 Bước 2 · Chọn nội dung
               </p>
-              <h2 className="display-font mt-1 text-xl font-bold text-[#182B49]">
+              <h2 className="display-font mt-1 text-xl font-bold text-[#132A20]">
                 Bài học và kiểm tra đánh giá
               </h2>
             </div>
 
             {selectedGrade && (
-              <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+              <div className="flex items-center gap-1 rounded-lg bg-[#F2F6F3] p-1">
                 {(
                   [
                     ["all", "Tất cả"],
@@ -346,8 +370,8 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                     onClick={() => setLessonFilter(key)}
                     className={`rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                       lessonFilter === key
-                        ? "bg-white text-[#182B49] shadow-sm"
-                        : "text-slate-600 hover:text-[#182B49]"
+                        ? "bg-white text-[#143D2B] shadow-sm"
+                        : "text-slate-600 hover:text-[#143D2B]"
                     }`}
                   >
                     {label}
@@ -358,12 +382,12 @@ export const StudentGate: React.FC<StudentGateProps> = ({
           </div>
 
           {!selectedGrade ? (
-            <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-              <BookOpen className="mx-auto h-8 w-8 text-slate-400" />
-              <p className="mt-3 text-base font-semibold text-[#182B49]">
+            <div className="mt-6 rounded-xl border border-dashed border-[#C7D7CD] bg-[#F7FAF8] p-10 text-center">
+              <Snowflake className="mx-auto h-8 w-8 text-[#143D2B]/60" />
+              <p className="mt-3 text-base font-semibold text-[#132A20]">
                 Chưa chọn khối lớp
               </p>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-600">
                 Vui lòng chọn Khối 10, Khối 11 hoặc Khối 12 ở bảng bên trái để hiển thị danh sách bài học tương ứng.
               </p>
             </div>
@@ -380,13 +404,13 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                       aria-pressed={isSelected}
                       className={`group w-full rounded-xl border p-4 text-left transition-all ${
                         isSelected
-                          ? "border-[#205B8D] bg-sky-50/70 ring-1 ring-[#205B8D]"
-                          : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60"
+                          ? "border-[#B91C1C] bg-red-50/45 ring-1 ring-[#B91C1C]"
+                          : "border-[#E3EAE5] bg-white hover:border-[#B7C9BE] hover:bg-[#F7FAF8]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#205B8D]">
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#143D2B]">
                             <span>{lesson.kicker}</span>
                             <span aria-hidden="true">·</span>
                             <span className="text-slate-500 font-medium">
@@ -395,7 +419,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                                 : "8 trắc nghiệm · 8 đúng/sai · 1 tự luận"}
                             </span>
                           </div>
-                          <h3 className="display-font mt-1 text-base font-bold text-[#182B49]">
+                          <h3 className="display-font mt-1 text-base font-bold text-[#132A20]">
                             {lesson.title}
                           </h3>
                           <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -405,11 +429,11 @@ export const StudentGate: React.FC<StudentGateProps> = ({
 
                         <div className="shrink-0 pt-1">
                           {isSelected ? (
-                            <CheckCircle2 className="h-5 w-5 text-[#205B8D]" />
+                            <CheckCircle2 className="h-5 w-5 text-[#B91C1C]" />
                           ) : lesson.isAssessment ? (
-                            <ClipboardCheck className="h-5 w-5 text-amber-600" />
+                            <Bell className="h-5 w-5 text-amber-600" />
                           ) : (
-                            <BookOpen className="h-5 w-5 text-slate-300 group-hover:text-slate-500" />
+                            <BookOpen className="h-5 w-5 text-emerald-700/40 group-hover:text-[#143D2B]" />
                           )}
                         </div>
                       </div>
@@ -420,7 +444,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
 
               {selectedLesson?.isAssessment && (
                 <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#182B49]">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#132A20]">
                     <Lock className="h-4 w-4 text-amber-700" />
                     <label htmlFor="assessment-password">
                       Mật khẩu mở đề kiểm tra đánh giá thường xuyên
@@ -434,7 +458,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                     value={assessmentPassword}
                     onChange={(e) => onPasswordChange(e.target.value)}
                     placeholder="Nhập mã mật khẩu do giáo viên cung cấp..."
-                    className="mono-font mt-2.5 w-full min-h-[44px] rounded-xl border border-amber-300 bg-white px-4 py-2.5 text-sm text-[#182B49] focus:border-[#205B8D] focus:outline-none"
+                    className="mono-font mt-2.5 w-full min-h-[44px] rounded-xl border border-amber-300 bg-white px-4 py-2.5 text-sm text-[#132A20] focus:border-[#B91C1C] focus:outline-none"
                   />
                   <p className="mt-1.5 text-xs text-slate-600">
                     Đề kiểm tra sẽ trộn ngẫu nhiên câu hỏi từ các bài học thuộc phạm vi đánh giá.
@@ -454,9 +478,10 @@ export const StudentGate: React.FC<StudentGateProps> = ({
                 <button
                   type="button"
                   onClick={onStartExam}
-                  className="w-full min-h-[48px] rounded-xl bg-[#205B8D] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#17476F]"
+                  className="inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#B91C1C] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#991B1B]"
                 >
-                  Bắt đầu làm bài
+                  <Star className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                  <span>Bắt đầu làm bài</span>
                 </button>
               </div>
             </>

@@ -207,22 +207,22 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
     <>
       <section
         aria-label="Sao lưu kết quả bằng Google Sheets"
-        className={`rounded-2xl border border-slate-200 bg-white ${
+        className={`rounded-2xl border border-[#DCE5DF] bg-white ${
           compact ? "p-5" : "p-6"
         }`}
       >
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#EDF3EE] pb-4 lg:flex-row lg:items-center">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#143D2B]">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="display-font text-lg font-bold text-[#182B49]">
+              <h2 className="display-font text-lg font-bold text-[#132A20]">
                 Sao lưu kết quả lên Google Sheets
               </h2>
               <p className="mt-0.5 text-sm text-slate-600">
                 Đồng bộ toàn bộ kết quả bài học đã làm vào một tệp Google Sheet theo tài khoản Google đang sử dụng;{" "}
-                <strong className="font-semibold text-[#182B49]">
+                <strong className="font-semibold text-[#132A20]">
                   mỗi lớp được lưu trên một sheet riêng biệt
                 </strong>
                 .
@@ -249,7 +249,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                   type="button"
                   onClick={() => void handleOpenBackupConfirm()}
                   disabled={isPreparing || isBackingUp || records.length === 0}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#143D2B] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F2F21] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 whitespace-nowrap"
                 >
                   {isPreparing ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -290,22 +290,22 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
         {/* Account & Target Spreadsheet Info */}
         <div className="mt-4 space-y-3">
           {googleUser && (
-            <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#DCE5DF] bg-[#F7FAF8] p-3.5 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3 min-w-0">
                 {googleUser.photoURL ? (
                   <img
                     src={googleUser.photoURL}
                     alt={googleUser.displayName || "Tài khoản Google"}
                     referrerPolicy="no-referrer"
-                    className="h-9 w-9 shrink-0 rounded-full border border-slate-200 object-cover"
+                    className="h-9 w-9 shrink-0 rounded-full border border-[#DCE5DF] object-cover"
                   />
                 ) : (
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#205B8D] text-xs font-bold text-white">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#143D2B] text-xs font-bold text-white">
                     {(googleUser.email || "G").charAt(0).toUpperCase()}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-[#182B49]">
+                  <p className="truncate text-sm font-bold text-[#132A20]">
                     {googleUser.displayName || "Tài khoản Google"}
                   </p>
                   <p className="truncate text-xs text-slate-600">
@@ -333,7 +333,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                       <button
                         type="button"
                         onClick={handleResetLinkedSheet}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-100"
+                        className="rounded-lg border border-[#DCE5DF] bg-white px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-100"
                       >
                         Gỡ liên kết
                       </button>
@@ -341,7 +341,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                   ) : (
                     <span className="text-slate-500">
                       Sẽ tự tìm hoặc tạo tệp{" "}
-                      <strong className="text-[#182B49]">
+                      <strong className="text-[#132A20]">
                         Sao lưu kết quả Tin học - THPT Trần Phú
                       </strong>
                     </span>
@@ -350,7 +350,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowCustomLink((prev) => !prev)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-[#205B8D] hover:bg-sky-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#DCE5DF] bg-white px-2.5 py-1.5 font-semibold text-[#143D2B] hover:bg-emerald-50"
                   >
                     <Link2 className="h-3.5 w-3.5" />
                     <span>{showCustomLink ? "Đóng" : "Chọn file Sheet khác"}</span>
@@ -363,19 +363,19 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
           {isConnected && showCustomLink && (
             <form
               onSubmit={handleLinkCustomSheet}
-              className="flex flex-col gap-2.5 rounded-xl border border-sky-200 bg-sky-50/50 p-3.5 sm:flex-row sm:items-center"
+              className="flex flex-col gap-2.5 rounded-xl border border-[#DCE5DF] bg-[#F7FAF8] p-3.5 sm:flex-row sm:items-center"
             >
               <input
                 type="text"
                 value={customSheetInput}
                 onChange={(e) => setCustomSheetInput(e.target.value)}
                 placeholder="Dán link hoặc ID Google Sheet có sẵn của bạn..."
-                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#182B49] focus:border-[#205B8D] focus:outline-none"
+                className="flex-1 rounded-lg border border-[#DCE5DF] bg-white px-3 py-2 text-sm text-[#132A20] focus:border-[#143D2B] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={isLinkingSheet || !customSheetInput.trim()}
-                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#205B8D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#17476F] disabled:opacity-50"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#143D2B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F2F21] disabled:opacity-50"
               >
                 {isLinkingSheet && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>Liên kết file này</span>
@@ -391,10 +391,10 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
               {classSummary.map((cls) => (
                 <span
                   key={cls.className}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-semibold text-[#182B49] tabular-nums"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE5DF] bg-[#F7FAF8] px-2.5 py-1 font-semibold text-[#132A20] tabular-nums"
                 >
                   <span>Lớp {cls.className}</span>
-                  <span className="text-[#205B8D]">({cls.count} bài)</span>
+                  <span className="text-[#B91C1C]">({cls.count} bài)</span>
                 </span>
               ))}
             </div>
@@ -412,19 +412,19 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
 
               {unauthorizedDomain && !actionError && (
                 <div className="mt-3 space-y-2 border-t border-red-200/80 pt-3 text-xs leading-relaxed text-slate-700">
-                  <p className="font-semibold text-[#182B49]">
+                  <p className="font-semibold text-[#132A20]">
                     Cách khắc phục nhanh (chỉ mất 30 giây khi chạy trên GitHub Pages):
                   </p>
                   <ol className="list-decimal space-y-1.5 pl-4">
                     <li>
                       Sao chép tên miền đang chạy:{" "}
-                      <code className="mono-font rounded bg-white px-1.5 py-0.5 font-semibold text-[#182B49] border border-red-200">
+                      <code className="mono-font rounded bg-white px-1.5 py-0.5 font-semibold text-[#132A20] border border-red-200">
                         {unauthorizedDomain}
                       </code>
                       <button
                         type="button"
                         onClick={() => void handleCopyDomain()}
-                        className="ml-2 inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#205B8D] hover:bg-slate-50"
+                        className="ml-2 inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#143D2B] hover:bg-slate-50"
                       >
                         {copiedDomain ? (
                           <>
@@ -445,7 +445,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                         href={`https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-[#205B8D] underline hover:text-[#17476F]"
+                        className="inline-flex items-center gap-1 font-semibold text-[#143D2B] underline hover:text-[#0F2F21]"
                       >
                         <span>Authorized domains trong Firebase Console</span>
                         <ExternalLink className="h-3 w-3" />
@@ -487,7 +487,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                 href={backupResult.spreadsheetUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#143D2B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0F2F21]"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>Xem Google Sheet</span>
@@ -505,8 +505,8 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
           aria-labelledby="backup-confirm-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-xl">
+            <div className="flex items-start justify-between gap-4 border-b border-[#EDF3EE] pb-4">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                   <ShieldAlert className="h-5 w-5" />
@@ -514,7 +514,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                 <div>
                   <h3
                     id="backup-confirm-title"
-                    className="display-font text-lg font-bold text-[#182B49]"
+                    className="display-font text-lg font-bold text-[#132A20]"
                   >
                     Xác nhận sao lưu lên Google Sheets
                   </h3>
@@ -535,15 +535,15 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
             </div>
 
             <div className="mt-4 space-y-3 text-sm text-slate-700">
-              <div className="rounded-xl bg-slate-50 p-3.5 space-y-1.5">
+              <div className="rounded-xl bg-[#F7FAF8] p-3.5 space-y-1.5">
                 <p>
-                  <span className="font-semibold text-[#182B49]">Tài khoản Google:</span>{" "}
+                  <span className="font-semibold text-[#132A20]">Tài khoản Google:</span>{" "}
                   {googleUser?.email}
                 </p>
                 <p>
-                  <span className="font-semibold text-[#182B49]">Tệp Google Sheet:</span>{" "}
+                  <span className="font-semibold text-[#132A20]">Tệp Google Sheet:</span>{" "}
                   {pendingConfirm.plan.spreadsheetTitle}{" "}
-                  <span className="text-xs font-semibold text-[#205B8D]">
+                  <span className="text-xs font-semibold text-[#B91C1C]">
                     (
                     {pendingConfirm.plan.targetIsNew
                       ? "Tạo tệp mới trên Google Drive"
@@ -554,21 +554,21 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
               </div>
 
               <div>
-                <p className="font-semibold text-[#182B49]">
+                <p className="font-semibold text-[#132A20]">
                   Chi tiết {pendingConfirm.plan.classPlans.length} sheet lớp sẽ được tạo/cập nhật ({pendingConfirm.plan.totalLocalRecords} bài trên thiết bị):
                 </p>
-                <ul className="mt-2 max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-3">
+                <ul className="mt-2 max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-[#DCE5DF] p-3">
                   {pendingConfirm.plan.classPlans.map((cls) => (
                     <li
                       key={cls.className}
                       className="flex items-center justify-between text-xs"
                     >
-                      <span className="font-semibold text-[#182B49]">
+                      <span className="font-semibold text-[#132A20]">
                         Sheet "{cls.className}"
                       </span>
                       <span className="text-slate-600">
                         {cls.willCreateTab ? "Tạo sheet mới" : "Gộp & cập nhật dữ liệu"} ·{" "}
-                        <strong className="text-[#205B8D]">{cls.localCount} bài</strong>
+                        <strong className="text-[#143D2B]">{cls.localCount} bài</strong>
                       </span>
                     </li>
                   ))}
@@ -580,12 +580,12 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap justify-end gap-2.5 border-t border-slate-100 pt-4">
+            <div className="mt-6 flex flex-wrap justify-end gap-2.5 border-t border-[#EDF3EE] pt-4">
               <button
                 type="button"
                 disabled={isBackingUp}
                 onClick={() => setPendingConfirm(null)}
-                className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="min-h-[40px] rounded-xl border border-[#DCE5DF] bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
               >
                 Hủy
               </button>
@@ -593,7 +593,7 @@ export const GoogleSheetsBackupCard: React.FC<GoogleSheetsBackupCardProps> = ({
                 type="button"
                 disabled={isBackingUp}
                 onClick={() => void handleConfirmBackup()}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#143D2B] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0F2F21] disabled:opacity-60"
               >
                 {isBackingUp && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{isBackingUp ? "Đang sao lưu..." : "Xác nhận sao lưu"}</span>

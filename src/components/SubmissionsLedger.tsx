@@ -5,7 +5,9 @@ import {
   Download,
   FileText,
   Search,
-  Trash2
+  Snowflake,
+  Trash2,
+  TreePine
 } from "lucide-react";
 import type { GradeKey, SubmissionRecord } from "../types/curriculum";
 import { GoogleSheetsBackupCard } from "./GoogleSheetsBackupCard";
@@ -83,13 +85,15 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:py-10">
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#DCE5DF] pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#205B8D]">
-            Lưu trữ kết quả học tập
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#B91C1C]">
+            <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Lưu trữ kết quả học tập</span>
           </p>
-          <h1 className="display-font mt-1 text-3xl font-bold text-[#182B49]">
-            Bảng kết quả đã lưu
+          <h1 className="display-font mt-1 flex items-center gap-2.5 text-3xl font-bold text-[#132A20]">
+            <span>Bảng kết quả đã lưu</span>
+            <TreePine className="h-6 w-6 text-[#143D2B]" aria-hidden="true" />
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">
             Theo dõi điểm số trắc nghiệm, bài tự luận của học sinh, xuất tệp CSV hoặc sao lưu theo từng lớp lên Google Sheets.
@@ -110,7 +114,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
             type="button"
             onClick={onExportCsv}
             disabled={records.length === 0}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#205B8D] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17476F] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 whitespace-nowrap"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#B91C1C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#991B1B] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 whitespace-nowrap"
           >
             <Download className="h-4 w-4" />
             <span>Xuất CSV</span>
@@ -135,34 +139,34 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
 
       {/* Summary KPI Row */}
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-[#DCE5DF] bg-white p-4">
           <p className="text-xs font-semibold text-slate-500">Tổng lượt nộp bài</p>
-          <p className="mono-font mt-1 text-2xl font-bold text-[#182B49] tabular-nums">
+          <p className="mono-font mt-1 text-2xl font-bold text-[#132A20] tabular-nums">
             {stats.total}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-[#DCE5DF] bg-white p-4">
           <p className="text-xs font-semibold text-slate-500">Số học sinh đã làm</p>
-          <p className="mono-font mt-1 text-2xl font-bold text-[#182B49] tabular-nums">
+          <p className="mono-font mt-1 text-2xl font-bold text-[#132A20] tabular-nums">
             {stats.uniqueStudents}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-[#DCE5DF] bg-white p-4">
           <p className="text-xs font-semibold text-slate-500">Tỷ lệ đạt trung bình</p>
-          <p className="mono-font mt-1 text-2xl font-bold text-[#205B8D] tabular-nums">
+          <p className="mono-font mt-1 text-2xl font-bold text-[#B91C1C] tabular-nums">
             {stats.avgPct}%
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-[#DCE5DF] bg-white p-4">
           <p className="text-xs font-semibold text-slate-500">Lượt kiểm tra ĐGTX</p>
-          <p className="mono-font mt-1 text-2xl font-bold text-[#182B49] tabular-nums">
+          <p className="mono-font mt-1 text-2xl font-bold text-[#143D2B] tabular-nums">
             {stats.assessments}
           </p>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#DCE5DF] bg-white p-4 sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
@@ -178,8 +182,8 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
               onClick={() => setGradeFilter(key)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                 gradeFilter === key
-                  ? "bg-[#182B49] text-white"
-                  : "bg-slate-100 text-slate-600 hover:text-[#182B49]"
+                  ? "bg-[#143D2B] text-white"
+                  : "bg-[#F2F6F3] text-slate-600 hover:text-[#143D2B]"
               }`}
             >
               {label}
@@ -196,7 +200,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm tên học sinh, lớp, bài học..."
               aria-label="Tìm kiếm kết quả đã lưu"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-[#182B49] focus:border-[#205B8D] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-[#132A20] focus:border-[#143D2B] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -238,9 +242,9 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
 
       {/* Table */}
       {filtered.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <FileText className="mx-auto h-9 w-9 text-slate-400" />
-          <p className="mt-3 text-base font-semibold text-[#182B49]">
+        <div className="mt-6 rounded-2xl border border-dashed border-[#DCE5DF] bg-white p-12 text-center">
+          <FileText className="mx-auto h-9 w-9 text-[#143D2B]/60" />
+          <p className="mt-3 text-base font-semibold text-[#132A20]">
             Chưa có bài làm nào được lưu
           </p>
           <p className="mt-1 text-sm text-slate-500">
@@ -248,10 +252,10 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
           </p>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#DCE5DF] bg-white">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <tr className="border-b border-[#DCE5DF] bg-[#F7FAF8] text-xs font-semibold uppercase tracking-wider text-slate-600">
                 <th className="px-4 py-3.5">Học sinh</th>
                 <th className="px-4 py-3.5">Lớp</th>
                 <th className="px-4 py-3.5">Bài học / Đánh giá</th>
@@ -268,7 +272,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
                 return (
                   <React.Fragment key={item.id}>
                     <tr className="hover:bg-slate-50/70">
-                      <td className="px-4 py-3.5 font-semibold text-[#182B49]">
+                      <td className="px-4 py-3.5 font-semibold text-[#132A20]">
                         {item.student_name}
                       </td>
                       <td className="px-4 py-3.5 text-slate-600 whitespace-nowrap">
@@ -283,7 +287,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
                       <td className="mono-font px-4 py-3.5 text-right text-slate-700 tabular-nums whitespace-nowrap">
                         {item.part2_correct}/{item.part2_total}
                       </td>
-                      <td className="mono-font px-4 py-3.5 text-right font-bold text-[#205B8D] tabular-nums whitespace-nowrap">
+                      <td className="mono-font px-4 py-3.5 text-right font-bold text-[#B91C1C] tabular-nums whitespace-nowrap">
                         {item.score}/{item.total_possible}
                       </td>
                       <td className="px-4 py-3.5 text-xs text-slate-500 tabular-nums whitespace-nowrap">
@@ -297,7 +301,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
                               onClick={() =>
                                 setExpandedId(isExpanded ? null : item.id)
                               }
-                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-[#205B8D] hover:bg-sky-50"
+                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-[#143D2B] hover:bg-emerald-50"
                             >
                               {isExpanded ? "Ẩn tự luận" : "Xem tự luận"}
                             </button>
@@ -319,7 +323,7 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
                           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                             Bài làm tự luận của {item.student_name}
                           </p>
-                          <p className="mt-1.5 text-sm leading-relaxed text-[#182B49] whitespace-pre-line">
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#132A20] whitespace-pre-line">
                             {item.essay_answer}
                           </p>
                         </td>

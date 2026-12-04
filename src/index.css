@@ -2,11 +2,14 @@
 
 @layer base {
   :root {
-    --ink: #182b49;
-    --cobalt: #205b8d;
-    --gold: #d9a441;
-    --canvas: #f8fafc;
-    --line: #e2e8f0;
+    --ink: #132a20;
+    --pine: #143d2b;
+    --pine-soft: #1b4d3e;
+    --crimson: #b91c1c;
+    --crimson-dark: #991b1b;
+    --gold: #d97706;
+    --canvas: #faf8f5;
+    --line: #dce5df;
   }
 
   body {
@@ -24,4 +27,32 @@
 
 .mono-font {
   font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@keyframes snow-drift {
+  0% {
+    transform: translateY(-10px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(110px) translateX(14px);
+    opacity: 0;
+  }
+}
+
+.christmas-snow-particle {
+  animation: snow-drift 6.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow-particle {
+    animation: none;
+    opacity: 0.35;
+  }
 }

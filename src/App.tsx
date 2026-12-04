@@ -200,7 +200,7 @@ export default function App() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#182B49]">
+    <div className="flex min-h-screen flex-col bg-[#FAF8F5] text-[#132A20]">
       <TopBar
         currentView={view}
         submissionCount={submissions.length}
@@ -276,10 +276,12 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6">
+      <footer className="border-t border-[#DCE5DF] bg-white">
+        <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-2 px-4 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:px-6">
           <span>Hệ Thống Hỗ Trợ Môn Tin Học · Trường THPT Trần Phú</span>
-          <span>Ôn tập kiến thức và đánh giá thường xuyên Khối 10, 11, 12</span>
+          <span className="font-medium text-[#143D2B]">
+            Giáng Sinh An Lành · Ôn tập kiến thức và đánh giá thường xuyên Khối 10, 11, 12
+          </span>
         </div>
       </footer>
     </div>
