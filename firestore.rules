@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'toantin@tranphudlk.edu.vn' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprints
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll([
+          'id', 'student_name', 'student_class', 'grade', 'lesson_id', 'lesson_title',
+          'part1_correct', 'part1_total', 'part1_score',
+          'part2_correct', 'part2_total', 'part2_score',
+          'score', 'total_possible', 'correct_count', 'wrong_count',
+          'multiple_answers', 'truefalse_answers', 'essay_answer',
+          'submitted_at', 'createdAt', 'uid'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'student_name', 'student_class', 'grade', 'lesson_id', 'lesson_title',
+          'part1_correct', 'part1_total', 'part1_score',
+          'part2_correct', 'part2_total', 'part2_score',
+          'score', 'total_possible', 'correct_count', 'wrong_count',
+          'multiple_answers', 'truefalse_answers', 'essay_answer',
+          'submitted_at', 'createdAt', 'uid'
+        ]) &&
+        data.id is string && data.id.size() >= 1 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.student_name is string && data.student_name.size() >= 1 && data.student_name.size() <= 120 &&
+        data.student_class is string && data.student_class.size() >= 1 && data.student_class.size() <= 20 &&
+        data.grade is string && data.grade.size() <= 4 && (data.grade == '10' || data.grade == '11' || data.grade == '12') &&
+        data.lesson_id is string && data.lesson_id.size() >= 1 && data.lesson_id.size() <= 64 && data.lesson_id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.lesson_title is string && data.lesson_title.size() >= 1 && data.lesson_title.size() <= 200 &&
+        data.part1_correct is int && data.part1_correct >= 0 && data.part1_correct <= 100 &&
+        data.part1_total is int && data.part1_total >= 0 && data.part1_total <= 100 &&
+        data.part1_score is number && data.part1_score >= 0 && data.part1_score <= 100 &&
+        data.part2_correct is int && data.part2_correct >= 0 && data.part2_correct <= 100 &&
+        data.part2_total is int && data.part2_total >= 0 && data.part2_total <= 100 &&
+        data.part2_score is number && data.part2_score >= 0 && data.part2_score <= 100 &&
+        data.score is number && data.score >= 0 && data.score <= 100 &&
+        data.total_possible is number && data.total_possible >= 0 && data.total_possible <= 100 &&
+        data.correct_count is int && data.correct_count >= 0 && data.correct_count <= 200 &&
+        data.wrong_count is int && data.wrong_count >= 0 && data.wrong_count <= 200 &&
+        data.multiple_answers is list && data.multiple_answers.size() <= 30 && data.multiple_answers.hasOnly([-1, 0, 1, 2, 3]) &&
+        data.truefalse_answers is list && data.truefalse_answers.size() <= 30 && data.truefalse_answers.hasOnly(['T', 'F', 'N']) &&
+        data.essay_answer is string && data.essay_answer.size() <= 5000 &&
+        data.submitted_at is string && data.submitted_at.size() >= 10 && data.submitted_at.size() <= 40 &&
+        data.createdAt is timestamp && data.createdAt == request.time &&
+        data.uid is string && data.uid.size() <= 128 &&
+        (isSignedIn() ? data.uid == request.auth.uid : data.uid == '');
+    }
+
+    // Teacher Administrators
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) && isValidAdminUser(incoming());
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId) && userId != request.auth.uid;
+    }
+
+    // Student Exam & Exercise Submissions
+    match /submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create: if isValidId(submissionId) && incoming().id == submissionId && isValidSubmission(incoming());
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(submissionId);
+    }
+  }
+}

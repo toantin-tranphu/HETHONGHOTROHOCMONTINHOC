@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "Submission": {
+      "title": "Submission",
+      "description": "A student's submitted informatics quiz or assessment result.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "student_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "student_class": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "grade": {
+          "type": "string",
+          "enum": ["10", "11", "12"],
+          "maxLength": 4
+        },
+        "lesson_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lesson_title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "part1_correct": {
+          "type": "number"
+        },
+        "part1_total": {
+          "type": "number"
+        },
+        "part1_score": {
+          "type": "number"
+        },
+        "part2_correct": {
+          "type": "number"
+        },
+        "part2_total": {
+          "type": "number"
+        },
+        "part2_score": {
+          "type": "number"
+        },
+        "score": {
+          "type": "number"
+        },
+        "total_possible": {
+          "type": "number"
+        },
+        "correct_count": {
+          "type": "number"
+        },
+        "wrong_count": {
+          "type": "number"
+        },
+        "multiple_answers": {
+          "type": "array",
+          "description": "Bounded list of selected option indices (-1 to 3)"
+        },
+        "truefalse_answers": {
+          "type": "array",
+          "description": "Bounded list of true/false choice codes ('T', 'F', 'N')"
+        },
+        "essay_answer": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "submitted_at": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp validated against request.time"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "student_name",
+        "student_class",
+        "grade",
+        "lesson_id",
+        "lesson_title",
+        "part1_correct",
+        "part1_total",
+        "part1_score",
+        "part2_correct",
+        "part2_total",
+        "part2_score",
+        "score",
+        "total_possible",
+        "correct_count",
+        "wrong_count",
+        "multiple_answers",
+        "truefalse_answers",
+        "essay_answer",
+        "submitted_at",
+        "createdAt",
+        "uid"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized teacher administrator account record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Centralized student exam and exercise submissions saved across all devices."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Teacher administrator accounts allowed to read and manage all submissions."
+    }
+  }
+}

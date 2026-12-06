@@ -2,15 +2,19 @@ import React, { useMemo, useState } from "react";
 import type { User } from "firebase/auth";
 import {
   ArrowLeft,
+  Cloud,
   Download,
   FileText,
+  Loader2,
   Search,
   Snowflake,
   Trash2,
   TreePine
 } from "lucide-react";
 import type { GradeKey, SubmissionRecord } from "../types/curriculum";
+import { ADMIN_EMAIL } from "../utils/firestoreSubmissions";
 import { GoogleSheetsBackupCard } from "./GoogleSheetsBackupCard";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 
 interface SubmissionsLedgerProps {
   records: SubmissionRecord[];
@@ -19,6 +23,9 @@ interface SubmissionsLedgerProps {
   isSigningInGoogle: boolean;
   googleAuthError: string;
   unauthorizedDomain?: string;
+  isAdminUser: boolean;
+  isLoadingCloud: boolean;
+  cloudSyncError: string;
   onGoogleSignIn: () => Promise<void>;
   onGoogleLogout: () => Promise<void>;
   onGoogleTokenExpired: () => void;
@@ -35,6 +42,9 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
   isSigningInGoogle,
   googleAuthError,
   unauthorizedDomain,
+  isAdminUser,
+  isLoadingCloud,
+  cloudSyncError,
   onGoogleSignIn,
   onGoogleLogout,
   onGoogleTokenExpired,
@@ -122,8 +132,65 @@ export const SubmissionsLedger: React.FC<SubmissionsLedgerProps> = ({
         </div>
       </div>
 
-      {/* Google Sheets Per-Class Backup */}
+      {/* Cloud Sync Banner for Teacher Viewing Student Submissions Across Devices */}
       <div className="mt-6">
+        {!googleUser ? (
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B91C1C] text-white">
+                <Cloud className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="display-font text-base font-bold text-[#132A20]">
+                  Đăng nhập tài khoản giáo viên để xem bài học sinh từ mọi thiết bị
+                </h2>
+                <p className="mt-0.5 text-sm text-slate-700">
+                  Các bài học sinh nộp qua link GitHub đã được lưu trực tuyến trên hệ thống. Giáo viên vui lòng đăng nhập bằng tài khoản{" "}
+                  <strong className="font-semibold text-[#143D2B]">{ADMIN_EMAIL}</strong>{" "}
+                  để tải danh sách kết quả toàn trường.
+                </p>
+              </div>
+            </div>
+            <div className="shrink-0">
+              <GoogleSignInButton
+                onClick={() => void onGoogleSignIn()}
+                disabled={isSigningInGoogle}
+                label={isSigningInGoogle ? "Đang đăng nhập..." : "Đăng nhập Google giáo viên"}
+              />
+            </div>
+          </div>
+        ) : (
+          <div
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
+              cloudSyncError
+                ? "border-red-200 bg-red-50 text-red-800"
+                : isAdminUser
+                  ? "border-emerald-200 bg-emerald-50/70 text-emerald-900"
+                  : "border-amber-200 bg-amber-50 text-amber-900"
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              {isLoadingCloud ? (
+                <Loader2 className="h-4 w-4 animate-spin text-[#143D2B]" />
+              ) : (
+                <Cloud className="h-4 w-4 shrink-0" />
+              )}
+              <span>
+                {isLoadingCloud
+                  ? "Đang tải kết quả bài làm của học sinh từ hệ thống trực tuyến..."
+                  : cloudSyncError
+                    ? cloudSyncError
+                    : isAdminUser
+                      ? `Đã kết nối dữ liệu trực tuyến (${googleUser.email}) · Hiển thị bài nộp của học sinh từ tất cả thiết bị.`
+                      : `Đang đăng nhập bằng ${googleUser.email}. Chỉ hiển thị bài nộp từ tài khoản này; để xem kết quả toàn trường vui lòng đổi sang ${ADMIN_EMAIL}.`}
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Google Sheets Per-Class Backup */}
+      <div className="mt-4">
         <GoogleSheetsBackupCard
           records={records}
           googleUser={googleUser}

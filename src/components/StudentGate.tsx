@@ -283,7 +283,7 @@ export const StudentGate: React.FC<StudentGateProps> = ({
 
             <div className="border-t border-slate-100 pt-4 space-y-2.5">
               <div className="flex items-center justify-between text-sm text-slate-600">
-                <span>Bài đã lưu trên thiết bị</span>
+                <span>Kết quả bài làm đã lưu</span>
                 <button
                   type="button"
                   onClick={onOpenLedger}

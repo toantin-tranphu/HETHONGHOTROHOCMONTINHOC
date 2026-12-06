@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { User } from "firebase/auth";
 import { TopBar, type AppView } from "./components/TopBar";
 import { StudentGate } from "./components/StudentGate";
@@ -20,6 +20,13 @@ import {
   googleSignIn,
   initGoogleAuth
 } from "./utils/googleAuth";
+import {
+  checkIsTeacherAdmin,
+  clearSubmissionsFromFirestore,
+  deleteSubmissionFromFirestore,
+  saveSubmissionToFirestore,
+  subscribeSubmissionsFromFirestore
+} from "./utils/firestoreSubmissions";
 import type { GradeKey, LessonDefinition, SubmissionRecord } from "./types/curriculum";
 
 export default function App() {
@@ -32,9 +39,13 @@ export default function App() {
   const [gateError, setGateError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [activeLesson, setActiveLesson] = useState<LessonDefinition | null>(null);
-  const [submissions, setSubmissions] = useState<SubmissionRecord[]>(() =>
+  const [localSubmissions, setLocalSubmissions] = useState<SubmissionRecord[]>(() =>
     loadSubmissions()
   );
+  const [cloudSubmissions, setCloudSubmissions] = useState<SubmissionRecord[]>([]);
+  const [isAdminUser, setIsAdminUser] = useState(false);
+  const [isLoadingCloud, setIsLoadingCloud] = useState(false);
+  const [cloudSyncError, setCloudSyncError] = useState("");
 
   const [googleUser, setGoogleUser] = useState<User | null>(null);
   const [googleAccessToken, setGoogleAccessToken] = useState<string | null>(() =>
@@ -59,6 +70,68 @@ export default function App() {
     );
     return () => unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!googleUser) {
+      setCloudSubmissions([]);
+      setIsAdminUser(false);
+      setIsLoadingCloud(false);
+      setCloudSyncError("");
+      return;
+    }
+
+    let cancelled = false;
+    let unsubscribeSnapshot: (() => void) | null = null;
+    setIsLoadingCloud(true);
+    setCloudSyncError("");
+
+    void (async () => {
+      const admin = await checkIsTeacherAdmin(googleUser);
+      if (cancelled) return;
+      setIsAdminUser(admin);
+
+      unsubscribeSnapshot = subscribeSubmissionsFromFirestore(
+        googleUser,
+        admin,
+        (records) => {
+          if (cancelled) return;
+          setCloudSubmissions(records);
+          setIsLoadingCloud(false);
+          setCloudSyncError("");
+        },
+        (err) => {
+          if (cancelled) return;
+          setIsLoadingCloud(false);
+          setCloudSyncError(
+            err.message.includes("Missing or insufficient permissions")
+              ? "Tài khoản hiện tại chưa được cấp quyền xem toàn bộ kết quả trên máy chủ."
+              : "Không thể tải dữ liệu trực tuyến từ máy chủ. Vui lòng kiểm tra kết nối mạng."
+          );
+        }
+      );
+    })();
+
+    return () => {
+      cancelled = true;
+      unsubscribeSnapshot?.();
+    };
+  }, [googleUser]);
+
+  const submissions = useMemo(() => {
+    const map = new Map<string, SubmissionRecord>();
+    for (const item of cloudSubmissions) {
+      map.set(item.id, item);
+    }
+    for (const item of localSubmissions) {
+      if (!map.has(item.id)) {
+        map.set(item.id, item);
+      }
+    }
+    return [...map.values()].sort(
+      (a, b) =>
+        new Date(b.submitted_at).getTime() - new Date(a.submitted_at).getTime()
+    );
+  }, [cloudSubmissions, localSubmissions]);
 
   const handleGoogleSignIn = async () => {
     setGoogleAuthError("");
@@ -88,6 +161,8 @@ export default function App() {
       await googleLogout();
       setGoogleUser(null);
       setGoogleAccessToken(null);
+      setCloudSubmissions([]);
+      setIsAdminUser(false);
     } catch {
       setGoogleAuthError("Không thể đăng xuất tài khoản Google lúc này.");
     }
@@ -164,19 +239,59 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleSubmitResult = (record: SubmissionRecord) => {
+  const handleSubmitResult = async (
+    record: SubmissionRecord
+  ): Promise<{ ok: boolean; cloudSaved: boolean; reason?: string }> => {
     const res = saveSubmission(record);
-    setSubmissions(res.records);
-    return { ok: res.ok, reason: res.reason };
+    setLocalSubmissions(res.records);
+
+    try {
+      await saveSubmissionToFirestore(record);
+      return { ok: true, cloudSaved: true };
+    } catch {
+      return {
+        ok: res.ok,
+        cloudSaved: false,
+        reason: res.ok
+          ? "Đã lưu trên thiết bị, nhưng chưa đồng bộ được lên máy chủ trực tuyến. Vui lòng kiểm tra mạng và bấm Gửi lại."
+          : res.reason || "Không thể lưu kết quả."
+      };
+    }
   };
 
-  const handleDeleteRecord = (id: string) => {
-    setSubmissions(deleteSubmissionById(id));
+  const handleRetryCloudSave = async (
+    record: SubmissionRecord
+  ): Promise<boolean> => {
+    try {
+      await saveSubmissionToFirestore(record);
+      return true;
+    } catch {
+      return false;
+    }
   };
 
-  const handleClearSavedData = () => {
-    setSubmissions(clearAllSubmissions());
-    setGateError("Đã xóa toàn bộ dữ liệu đã lưu trên thiết bị.");
+  const handleDeleteRecord = async (id: string) => {
+    setLocalSubmissions(deleteSubmissionById(id));
+    if (isAdminUser) {
+      try {
+        await deleteSubmissionFromFirestore(id);
+      } catch {
+        setCloudSyncError("Không thể xóa bản ghi này trên máy chủ.");
+      }
+    }
+  };
+
+  const handleClearSavedData = async () => {
+    const cloudIds = cloudSubmissions.map((item) => item.id);
+    setLocalSubmissions(clearAllSubmissions());
+    if (isAdminUser && cloudIds.length > 0) {
+      try {
+        await clearSubmissionsFromFirestore(cloudIds);
+      } catch {
+        setCloudSyncError("Không thể xóa toàn bộ dữ liệu trên máy chủ.");
+      }
+    }
+    setGateError("Đã xóa dữ liệu bài làm đã lưu.");
   };
 
   const handleNavigate = (target: AppView) => {
@@ -231,7 +346,7 @@ export default function App() {
               setPasswordError("");
             }}
             onStartExam={handleStartExam}
-            onClearSavedData={handleClearSavedData}
+            onClearSavedData={() => void handleClearSavedData()}
             onOpenLedger={() => handleNavigate("ledger")}
           />
         )}
@@ -254,6 +369,7 @@ export default function App() {
             onGoogleTokenExpired={handleGoogleTokenExpired}
             onBackToGate={() => handleNavigate("gate")}
             onSubmitResult={handleSubmitResult}
+            onRetryCloudSave={handleRetryCloudSave}
           />
         )}
 
@@ -265,12 +381,15 @@ export default function App() {
             isSigningInGoogle={isSigningInGoogle}
             googleAuthError={googleAuthError}
             unauthorizedDomain={unauthorizedDomain}
+            isAdminUser={isAdminUser}
+            isLoadingCloud={isLoadingCloud}
+            cloudSyncError={cloudSyncError}
             onGoogleSignIn={handleGoogleSignIn}
             onGoogleLogout={handleGoogleLogout}
             onGoogleTokenExpired={handleGoogleTokenExpired}
             onExportCsv={() => exportSubmissionsCsv(submissions)}
-            onDeleteRecord={handleDeleteRecord}
-            onClearAll={handleClearSavedData}
+            onDeleteRecord={(id) => void handleDeleteRecord(id)}
+            onClearAll={() => void handleClearSavedData()}
             onBackToGate={() => handleNavigate("gate")}
           />
         )}

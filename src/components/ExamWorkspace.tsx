@@ -36,7 +36,10 @@ interface ExamWorkspaceProps {
   onGoogleLogout: () => Promise<void>;
   onGoogleTokenExpired: () => void;
   onBackToGate: () => void;
-  onSubmitResult: (record: SubmissionRecord) => { ok: boolean; reason?: string };
+  onSubmitResult: (
+    record: SubmissionRecord
+  ) => Promise<{ ok: boolean; cloudSaved: boolean; reason?: string }>;
+  onRetryCloudSave: (record: SubmissionRecord) => Promise<boolean>;
 }
 
 export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
@@ -54,14 +57,20 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
   onGoogleLogout,
   onGoogleTokenExpired,
   onBackToGate,
-  onSubmitResult
+  onSubmitResult,
+  onRetryCloudSave
 }) => {
   const [mcAnswers, setMcAnswers] = useState<Record<number, number>>({});
   const [tfAnswers, setTfAnswers] = useState<Record<number, boolean>>({});
   const [essayAnswer, setEssayAnswer] = useState("");
   const [submittedRecord, setSubmittedRecord] = useState<SubmissionRecord | null>(null);
   const [details, setDetails] = useState<ResultDetail[]>([]);
-  const [saveMessage, setSaveMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [saveMessage, setSaveMessage] = useState<{
+    ok: boolean;
+    cloudSaved: boolean;
+    text: string;
+  } | null>(null);
+  const [isRetryingSave, setIsRetryingSave] = useState(false);
 
   const resultsRef = useRef<HTMLElement | null>(null);
 
@@ -169,18 +178,55 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
       submitted_at: new Date().toISOString()
     };
 
-    const saveStatus = onSubmitResult(record);
     setSubmittedRecord(record);
     setDetails(computedDetails);
-    setSaveMessage(
-      saveStatus.ok
-        ? { ok: true, text: "Đã lưu kết quả bài làm vào bảng điểm trên thiết bị." }
-        : { ok: false, text: saveStatus.reason || "Không thể lưu kết quả." }
-    );
+    setSaveMessage({
+      ok: true,
+      cloudSaved: false,
+      text: "Đang lưu kết quả bài làm lên hệ thống trực tuyến..."
+    });
 
     setTimeout(() => {
       resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 60);
+
+    void onSubmitResult(record).then((saveStatus) => {
+      setSaveMessage(
+        saveStatus.cloudSaved
+          ? {
+              ok: true,
+              cloudSaved: true,
+              text: "Đã lưu kết quả bài làm lên hệ thống trực tuyến và thiết bị."
+            }
+          : {
+              ok: false,
+              cloudSaved: false,
+              text:
+                saveStatus.reason ||
+                "Đã lưu trên thiết bị, nhưng chưa gửi được lên hệ thống trực tuyến."
+            }
+      );
+    });
+  };
+
+  const handleRetryCloud = async () => {
+    if (!submittedRecord || isRetryingSave) return;
+    setIsRetryingSave(true);
+    const ok = await onRetryCloudSave(submittedRecord);
+    setIsRetryingSave(false);
+    setSaveMessage(
+      ok
+        ? {
+            ok: true,
+            cloudSaved: true,
+            text: "Đã đồng bộ kết quả bài làm lên hệ thống trực tuyến thành công."
+          }
+        : {
+            ok: false,
+            cloudSaved: false,
+            text: "Chưa thể kết nối máy chủ trực tuyến. Vui lòng kiểm tra lại kết nối mạng và thử lại."
+          }
+    );
   };
 
   const optionLetters = ["A", "B", "C", "D"];
@@ -510,13 +556,23 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                 {saveMessage && (
                   <div
                     role="status"
-                    className={`rounded-xl border px-4 py-3 text-sm font-semibold ${
+                    className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-semibold ${
                       saveMessage.ok
                         ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                         : "border-amber-200 bg-amber-50 text-amber-800"
                     }`}
                   >
-                    {saveMessage.text}
+                    <span>{saveMessage.text}</span>
+                    {!saveMessage.ok && !saveMessage.cloudSaved && (
+                      <button
+                        type="button"
+                        onClick={() => void handleRetryCloud()}
+                        disabled={isRetryingSave}
+                        className="rounded-lg bg-[#B91C1C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#991B1B] disabled:opacity-60"
+                      >
+                        {isRetryingSave ? "Đang gửi lại..." : "Gửi lại lên hệ thống"}
+                      </button>
+                    )}
                   </div>
                 )}
 

@@ -1,13 +1,11 @@
-import { getApp, getApps, initializeApp } from "firebase/app";
 import {
   GoogleAuthProvider,
-  getAuth,
   onAuthStateChanged,
   signInWithPopup,
   signOut,
   type User
 } from "firebase/auth";
-import firebaseConfig from "../../firebase-applet-config.json";
+import { auth } from "./firebaseClient";
 
 export const GOOGLE_SCOPES = [
   "https://www.googleapis.com/auth/spreadsheets",
@@ -16,9 +14,6 @@ export const GOOGLE_SCOPES = [
   "https://www.googleapis.com/auth/drive.readonly",
   "https://www.googleapis.com/auth/drive"
 ];
-
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
 
 function buildGoogleProvider(): GoogleAuthProvider {
   const provider = new GoogleAuthProvider();
