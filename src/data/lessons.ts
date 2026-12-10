@@ -1,4 +1,9 @@
-import type { GradeKey, LessonDefinition } from "../types/curriculum";
+import type {
+  GradeKey,
+  LessonDefinition,
+  MultipleChoiceQuestion,
+  TrueFalseQuestion
+} from "../types/curriculum";
 import { GRADE_10_LESSONS } from "./lessonsGrade10";
 import { GRADE_11_LESSONS } from "./lessonsGrade11";
 import { GRADE_12_LESSONS } from "./lessonsGrade12";
@@ -28,6 +33,108 @@ function shuffleItems<T>(items: T[]): T[] {
   return copy;
 }
 
+function shuffleDistinct<T>(items: T[]): T[] {
+  if (items.length <= 1) return [...items];
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const candidate = shuffleItems(items);
+    const identical = candidate.every((item, idx) => item === items[idx]);
+    if (!identical) return candidate;
+  }
+  const fallback = shuffleItems(items);
+  [fallback[0], fallback[1]] = [fallback[1], fallback[0]];
+  return fallback;
+}
+
+const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
+
+function remapExplanationLetters(
+  explain: string,
+  newAnswerIndex: number
+): string {
+  const newLetter = OPTION_LETTERS[newAnswerIndex];
+  if (!newLetter) return explain;
+
+  let updated = explain.replace(
+    /^Đáp án\s+[A-D](?=[\s.:–-]|$)/i,
+    `Đáp án ${newLetter}`
+  );
+  updated = updated.replace(
+    /Các phương án\s+[A-D],\s*[A-D],\s*[A-D]\s+sai/gi,
+    "Các phương án còn lại sai"
+  );
+  updated = updated.replace(
+    /Phương án\s+[A-D],\s*[A-D],\s*[A-D]\s+đều/gi,
+    "Các phương án còn lại đều"
+  );
+  return updated;
+}
+
+export function shuffleMultipleChoiceQuestion(
+  question: MultipleChoiceQuestion
+): MultipleChoiceQuestion {
+  const indexed = question.options.map((text, origIdx) => ({
+    text,
+    origIdx
+  }));
+  const shuffled = shuffleDistinct(indexed);
+  const newOptions = shuffled.map((item) => item.text);
+  const newAnswer = shuffled.findIndex(
+    (item) => item.origIdx === question.answer
+  );
+
+  if (newAnswer < 0) {
+    return {
+      ...question,
+      options: [...question.options]
+    };
+  }
+
+  return {
+    ...question,
+    options: newOptions,
+    answer: newAnswer,
+    explain: remapExplanationLetters(question.explain, newAnswer)
+  };
+}
+
+function splitTrueFalseIntoGroups(
+  items: TrueFalseQuestion[]
+): TrueFalseQuestion[][] {
+  const groups: TrueFalseQuestion[][] = [];
+  for (let i = 0; i < items.length; i++) {
+    const current = items[i];
+    const hasContext = Boolean(current.context || current.code);
+    if (!hasContext) {
+      groups.push([{ ...current }]);
+      continue;
+    }
+
+    const lastGroup = groups[groups.length - 1];
+    const prev = lastGroup?.[0];
+    if (
+      lastGroup &&
+      prev &&
+      Boolean(prev.context || prev.code) &&
+      (prev.context || "") === (current.context || "") &&
+      (prev.code || "") === (current.code || "")
+    ) {
+      lastGroup.push({ ...current });
+    } else {
+      groups.push([{ ...current }]);
+    }
+  }
+  return groups;
+}
+
+export function shuffleTrueFalseItems(
+  items: TrueFalseQuestion[]
+): TrueFalseQuestion[] {
+  const groups = splitTrueFalseIntoGroups(items).map((group) =>
+    group.length > 1 ? shuffleDistinct(group) : group
+  );
+  return shuffleDistinct(groups).flat();
+}
+
 const ASSESSMENT_SOURCE_IDS: Record<string, string[]> = {
   grade10assessment1: ["grade10lesson1", "grade10lesson2"],
   grade10assessment2: ["grade10lesson7", "grade10lesson8"],
@@ -48,7 +155,13 @@ export function prepareExamLesson(lessonId: string): LessonDefinition {
 
   const sourceIds = ASSESSMENT_SOURCE_IDS[lessonId];
   if (!base.isAssessment || !sourceIds) {
-    return base;
+    return {
+      ...base,
+      questions: shuffleDistinct(base.questions).map(
+        shuffleMultipleChoiceQuestion
+      ),
+      trueFalse: shuffleTrueFalseItems(base.trueFalse)
+    };
   }
 
   const sourceLessons = sourceIds
@@ -57,13 +170,19 @@ export function prepareExamLesson(lessonId: string): LessonDefinition {
 
   const multipleChoicePool = sourceLessons.flatMap((item) => item.questions);
   const trueFalseGroups = sourceLessons.flatMap((item) => [
-    item.trueFalse.slice(0, 4),
-    item.trueFalse.slice(4, 8)
+    item.trueFalse.slice(0, 4).map((tf) => ({ ...tf })),
+    item.trueFalse.slice(4, 8).map((tf) => ({ ...tf }))
   ]);
+
+  const pickedTfGroups = shuffleItems(trueFalseGroups)
+    .slice(0, 2)
+    .map((group) => shuffleDistinct(group));
 
   return {
     ...base,
-    questions: shuffleItems(multipleChoicePool).slice(0, 8),
-    trueFalse: shuffleItems(trueFalseGroups).slice(0, 2).flat()
+    questions: shuffleItems(multipleChoicePool)
+      .slice(0, 8)
+      .map(shuffleMultipleChoiceQuestion),
+    trueFalse: pickedTfGroups.flat()
   };
 }

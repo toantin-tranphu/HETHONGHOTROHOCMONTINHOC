@@ -36,6 +36,7 @@ interface ExamWorkspaceProps {
   onGoogleLogout: () => Promise<void>;
   onGoogleTokenExpired: () => void;
   onBackToGate: () => void;
+  onResetExam: () => void;
   onSubmitResult: (
     record: SubmissionRecord
   ) => Promise<{ ok: boolean; cloudSaved: boolean; reason?: string }>;
@@ -57,6 +58,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
   onGoogleLogout,
   onGoogleTokenExpired,
   onBackToGate,
+  onResetExam,
   onSubmitResult,
   onRetryCloudSave
 }) => {
@@ -101,7 +103,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
     setSubmittedRecord(null);
     setDetails([]);
     setSaveMessage(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    onResetExam();
   };
 
   const handleSubmit = (e: React.FormEvent) => {

@@ -5,6 +5,7 @@ import {
   getDocFromServer,
   getFirestore,
   initializeFirestore,
+  setLogLevel,
   type Firestore
 } from "firebase/firestore";
 import firebaseConfig from "../../firebase-applet-config.json";
@@ -16,11 +17,15 @@ export const auth = getAuth(app);
 
 function createFirestoreInstance(): Firestore {
   if (typeof window !== "undefined") {
+    setLogLevel("silent");
     try {
       return initializeFirestore(
         app,
         {
-          experimentalForceLongPolling: true
+          experimentalForceLongPolling: true,
+          experimentalLongPollingOptions: {
+            timeoutSeconds: 15
+          }
         },
         firebaseConfig.firestoreDatabaseId
       );

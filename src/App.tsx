@@ -39,6 +39,7 @@ export default function App() {
   const [gateError, setGateError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [activeLesson, setActiveLesson] = useState<LessonDefinition | null>(null);
+  const [examSessionId, setExamSessionId] = useState(0);
   const [localSubmissions, setLocalSubmissions] = useState<SubmissionRecord[]>(() =>
     loadSubmissions()
   );
@@ -235,7 +236,16 @@ export default function App() {
 
     const prepared = prepareExamLesson(selectedLessonId);
     setActiveLesson(prepared);
+    setExamSessionId((prev) => prev + 1);
     setView("exam");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleResetExam = () => {
+    if (!activeLesson) return;
+    const prepared = prepareExamLesson(activeLesson.id);
+    setActiveLesson(prepared);
+    setExamSessionId((prev) => prev + 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -353,7 +363,7 @@ export default function App() {
 
         {view === "exam" && activeLesson && selectedGrade && (
           <ExamWorkspace
-            key={`${activeLesson.id}-${selectedStudent}`}
+            key={`${activeLesson.id}-${selectedStudent}-${examSessionId}`}
             lesson={activeLesson}
             grade={selectedGrade}
             studentClass={selectedClass}
@@ -368,6 +378,7 @@ export default function App() {
             onGoogleLogout={handleGoogleLogout}
             onGoogleTokenExpired={handleGoogleTokenExpired}
             onBackToGate={() => handleNavigate("gate")}
+            onResetExam={handleResetExam}
             onSubmitResult={handleSubmitResult}
             onRetryCloudSave={handleRetryCloudSave}
           />
